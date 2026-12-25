@@ -20,15 +20,16 @@ class NotificationsModel {
 }
 
 class NotificationModel {
-  NotificationModel(
-      {this.id,
-      this.isRead,
-      this.dateOfAlert,
-      this.overflowValue,
-      this.meterId,
-      this.meterName,
-      this.alertType,
-      this.alertTypeName});
+  NotificationModel({
+    this.id,
+    this.isRead,
+    this.dateOfAlert,
+    this.overflowValue,
+    this.meterId,
+    this.meterName,
+    this.alertType,
+    this.alertTypeName,
+  });
   int? id;
   bool? isRead;
   String? dateOfAlert;
@@ -41,8 +42,9 @@ class NotificationModel {
   NotificationModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     isRead = json['isRead'] ?? false;
-    dateOfAlert = DateFormat(' dd/MM/y - kk:mm:ss')
-        .format(DateTime.parse(json['dateOfAlert']));
+    dateOfAlert = DateFormat(
+      ' dd/MM/y - kk:mm:ss',
+    ).format(DateTime.parse(json['dateOfAlert']));
     overflowValue = json['overflowValue'] / 1 ?? 0.0;
     meterId = json['meterId'] ?? 0;
     meterName = json['meterName'] ?? '-';

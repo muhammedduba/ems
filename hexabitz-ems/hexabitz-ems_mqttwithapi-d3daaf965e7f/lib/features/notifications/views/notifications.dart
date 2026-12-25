@@ -1,3 +1,5 @@
+import 'package:ems/core/design/ems_motion.dart';
+import 'package:ems/core/design/ems_panel.dart';
 import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/credit_footer.dart';
@@ -34,8 +36,9 @@ class NotificationsScreen extends StatelessWidget {
                 return const LoadingScreen();
               } else if (state is NotificationsLoaded) {
                 if (state.rebuildNUmber == 1) {
-                  BlocProvider.of<NotificationsBloc>(context)
-                      .add(FetchNotificationsData());
+                  BlocProvider.of<NotificationsBloc>(
+                    context,
+                  ).add(FetchNotificationsData());
                   return const SizedBox();
                 }
                 return NotificationsView(
@@ -47,8 +50,9 @@ class NotificationsScreen extends StatelessWidget {
                   body: state.error.msg,
                   canClose: false,
                   tryAgainFunction: () {
-                    BlocProvider.of<NotificationsBloc>(context)
-                        .add(FetchNotificationsData());
+                    BlocProvider.of<NotificationsBloc>(
+                      context,
+                    ).add(FetchNotificationsData());
                   },
                 );
               }
@@ -63,7 +67,7 @@ class NotificationsScreen extends StatelessWidget {
 
 class NotificationsView extends StatefulWidget {
   const NotificationsView({Key? key, required this.notificationsModel})
-      : super(key: key);
+    : super(key: key);
   final NotificationsModel notificationsModel;
   @override
   State<NotificationsView> createState() => _NotificationsViewState();
@@ -79,8 +83,9 @@ class _NotificationsViewState extends State<NotificationsView> {
   }
 
   void markAsRead(int id) {
-    BlocProvider.of<NotificationsBloc>(context)
-        .add(SetNotificationAsReadData(alertId: id));
+    BlocProvider.of<NotificationsBloc>(
+      context,
+    ).add(SetNotificationAsReadData(alertId: id));
   }
 
   @override
@@ -94,81 +99,42 @@ class _NotificationsViewState extends State<NotificationsView> {
   Widget build(BuildContext context) {
     getScreenSize(context);
     return Padding(
-      padding:
-          EdgeInsets.only(bottom: 30.h, top: 10.h, left: 10.w, right: 10.w),
-      child: SizedBox(
-        child: DecoratedBox(
-          decoration: const BoxDecoration(
-            color: Colors.blue,
-            borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(4), topRight: Radius.circular(4)),
-          ),
-          child: Padding(
-            padding: EdgeInsets.only(top: 3.0.h),
-            child: SizedBox(
-              child: DecoratedBox(
-                decoration: const BoxDecoration(
-                    color: Colors.white,
-                    border: Border(
-                      bottom: BorderSide(color: Colors.black12),
-                      left: BorderSide(color: Colors.black12),
-                      right: BorderSide(color: Colors.black12),
-                    )),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding:
-                          EdgeInsets.symmetric(vertical: 8.h, horizontal: 5.w),
-                      child:  Text(
-                        StringsManager.meter.tr(),
-                        style: TextStyle(
-                            color: Colors.blue,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 20.0),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      child: EmsPanel(
+        title: StringsManager.meter.tr(),
+        icon: Icons.notifications_none_rounded,
+        expandChild: true,
+        padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            NotificationsFilter(
+              allNotifications: widget.notificationsModel.result!,
+              filterAndUpdate: filterData,
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              child: AnimatedSwitcher(
+                duration: EmsMotion.base,
+                switchInCurve: EmsMotion.settle,
+                child: ListView.builder(
+                  // A new key per filter result lets the list fade through.
+                  key: ValueKey(Object.hashAll(notifications.map((e) => e.id))),
+                  padding: const EdgeInsets.only(bottom: 8),
+                  itemCount: notifications.length,
+                  itemBuilder: (ctx, index) {
+                    return EmsEntrance(
+                      index: index < 12 ? index : 12,
+                      child: NotificationTile(
+                        notification: notifications[index],
+                        markAsRead: markAsRead,
                       ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 4.0.w),
-                      child: const Divider(color: Colors.black26),
-                    ),
-                    NotificationsFilter(
-                      allNotifications: widget.notificationsModel.result!,
-                      filterAndUpdate: filterData,
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 10.0.w, vertical: 5.0.h),
-                        child: SizedBox(
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: Colors.grey[100],
-                              borderRadius: const BorderRadius.all(
-                                Radius.circular(5),
-                              ),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 5, vertical: 5),
-                              child: ListView.builder(
-                                itemCount: notifications.length,
-                                itemBuilder: (ctx, index) {
-                                  return NotificationTile(
-                                      notification: notifications[index],markAsRead: markAsRead);
-                                },
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+                    );
+                  },
                 ),
               ),
             ),
-          ),
+          ],
         ),
       ),
     );

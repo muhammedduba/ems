@@ -17,9 +17,10 @@ class PermissionServices {
   static String setPermissionDataName = 'sePermissionDataName';
   static Future<FinalResult> setPermissionData({RoleModel? roleModel}) async {
     FinalResult finalResult = await ApiService.sendRequest(
-        url: ApiUrls.SET_PERMISSION_DATA,
-        method: httpMethods.post,
-        body: roleModel?.toJson() ?? {});
+      url: ApiUrls.SET_PERMISSION_DATA,
+      method: httpMethods.post,
+      body: roleModel?.toJson() ?? {},
+    );
     return finalResult;
   }
 }

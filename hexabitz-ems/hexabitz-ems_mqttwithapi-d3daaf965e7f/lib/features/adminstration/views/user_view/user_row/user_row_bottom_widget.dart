@@ -25,39 +25,48 @@ class _UserRowButtomWidgetState extends State<UserRowButtomWidget> {
       children: [
         if (widget.isEdit)
           ElevatedButton(
-              child: Text(StringsManager.end_apartment_ownership.tr(),
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontSize: Responsive.isMobile(context) ? 14 : 18)),
-              onPressed: () {
-                widget.endOwnerShip();
-              },
-              style: ButtonStyle(
-                backgroundColor:
-                    MaterialStateProperty.all(Colors.orangeAccent[400]),
-              )),
+            child: Text(
+              StringsManager.end_apartment_ownership.tr(),
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: Responsive.isMobile(context) ? 14 : 18,
+              ),
+            ),
+            onPressed: () {
+              widget.endOwnerShip();
+            },
+            style: ButtonStyle(
+              backgroundColor: MaterialStateProperty.all(
+                Colors.orangeAccent[400],
+              ),
+            ),
+          ),
         Expanded(child: SizedBox()),
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             ElevatedButton(
-              child: Text(StringsManager.ok.tr(),
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontSize: Responsive.isMobile(context) ? 14 : 18)),
+              child: Text(
+                StringsManager.ok.tr(),
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: Responsive.isMobile(context) ? 14 : 18,
+                ),
+              ),
               onPressed: () {
                 widget.addFunction();
               },
             ),
-            const SizedBox(
-              width: 5,
-            ),
+            const SizedBox(width: 5),
             ElevatedButton(
-              child: Text(StringsManager.cancel.tr(),
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontSize: Responsive.isMobile(context) ? 14 : 18)),
+              child: Text(
+                StringsManager.cancel.tr(),
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: Responsive.isMobile(context) ? 14 : 18,
+                ),
+              ),
               onPressed: () {
                 Navigator.pop(context);
               },

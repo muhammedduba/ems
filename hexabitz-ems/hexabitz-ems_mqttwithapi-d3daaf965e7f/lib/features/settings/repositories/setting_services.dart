@@ -15,12 +15,14 @@ class SettingServices {
   }
 
   static String setSettingsDataName = 'setSettingsDataName';
-  static Future<FinalResult> setSettingsData(
-      {SettingModel? settingModel}) async {
+  static Future<FinalResult> setSettingsData({
+    SettingModel? settingModel,
+  }) async {
     FinalResult finalResult = await ApiService.sendRequest(
-        url: ApiUrls.SET_SETTINGS_DATA,
-        method: httpMethods.post,
-        body: settingModel?.toJson() ?? {});
+      url: ApiUrls.SET_SETTINGS_DATA,
+      method: httpMethods.post,
+      body: settingModel?.toJson() ?? {},
+    );
     return finalResult;
   }
 }

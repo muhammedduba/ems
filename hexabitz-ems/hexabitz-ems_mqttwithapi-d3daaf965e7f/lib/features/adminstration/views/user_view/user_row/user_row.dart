@@ -20,24 +20,26 @@ import 'package:form_field_validator/form_field_validator.dart';
 import '../../../../../core/ui_helpers/platform.dart';
 
 class UserRow extends StatefulWidget {
-  const UserRow(
-      {required this.hight,
-      required this.viewContext,
-      required this.buildingsList,
-      required this.apartmentsList,
-      this.isEdit = false,
-      this.user = const UserModel(
-          id: 0,
-          userName: '',
-          role: 1,
-          roleName: '',
-          password: '',
-          firstName: '',
-          lastName: '',
-          buildingId: 0,
-          buildingName: '',
-          apartmentId: 0,
-          apartmentName: '')});
+  const UserRow({
+    required this.hight,
+    required this.viewContext,
+    required this.buildingsList,
+    required this.apartmentsList,
+    this.isEdit = false,
+    this.user = const UserModel(
+      id: 0,
+      userName: '',
+      role: 1,
+      roleName: '',
+      password: '',
+      firstName: '',
+      lastName: '',
+      buildingId: 0,
+      buildingName: '',
+      apartmentId: 0,
+      apartmentName: '',
+    ),
+  });
   final double hight;
   final BuildContext viewContext;
   final BuildingsModel buildingsList;
@@ -65,39 +67,52 @@ class _UserRowState extends State<UserRow> {
   final _formKey = GlobalKey<FormState>();
   Map<int, String> buildings = <int, String>{};
   Map<int, String> apartments = <int, String>{};
-  Map<int, String> roles = {1: StringsManager.admin.tr(), 2: StringsManager.operator.tr(), 3: StringsManager.owner.tr(), 4: StringsManager.renter.tr()};
+  Map<int, String> roles = {
+    1: StringsManager.admin.tr(),
+    2: StringsManager.operator.tr(),
+    3: StringsManager.owner.tr(),
+    4: StringsManager.renter.tr(),
+  };
   //String pattern = r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$';
 
   final passwordValidator = MultiValidator([
     RequiredValidator(errorText: StringsManager.password_is_required.tr()),
-    MinLengthValidator(6, errorText: StringsManager.password_must_be_at_least_6_digits_long.tr()),
-    PatternValidator(r'(?=.*?[0-9])',
-        errorText: StringsManager.password_must_have_at_least_one_digit.tr())
+    MinLengthValidator(
+      6,
+      errorText: StringsManager.password_must_be_at_least_6_digits_long.tr(),
+    ),
+    PatternValidator(
+      r'(?=.*?[0-9])',
+      errorText: StringsManager.password_must_have_at_least_one_digit.tr(),
+    ),
   ]);
 
   void setUserData() {
     if (_formKey.currentState!.validate()) {
-      if ((buildingName == StringsManager.non.tr() && roleName == StringsManager.operator.tr()) ||
+      if ((buildingName == StringsManager.non.tr() &&
+              roleName == StringsManager.operator.tr()) ||
           ((apartmentName == StringsManager.non.tr() &&
-              (roleName == StringsManager.owner.tr() || roleName == StringsManager.renter.tr())))) {
+              (roleName == StringsManager.owner.tr() ||
+                  roleName == StringsManager.renter.tr())))) {
         roleName == StringsManager.operator.tr()
-            ? showMessage(
-            StringsManager.buildings_cannot_be_added.tr())
-            : showMessage(
-            StringsManager.apartments_cannot_be_added.tr());
+            ? showMessage(StringsManager.buildings_cannot_be_added.tr())
+            : showMessage(StringsManager.apartments_cannot_be_added.tr());
       } else {
         var userName = _userNameController.text;
         var userFirstName = _userFirstNameController.text;
         var userLastName = _userLastNameController.text;
 
-        var buildingId = buildings.keys
-            .firstWhere((element) => buildings[element] == buildingName);
+        var buildingId = buildings.keys.firstWhere(
+          (element) => buildings[element] == buildingName,
+        );
 
-        var apartmentId = apartments.keys
-            .firstWhere((element) => apartments[element] == apartmentName);
+        var apartmentId = apartments.keys.firstWhere(
+          (element) => apartments[element] == apartmentName,
+        );
 
-        var roleId =
-            roles.keys.firstWhere((element) => roles[element] == roleName);
+        var roleId = roles.keys.firstWhere(
+          (element) => roles[element] == roleName,
+        );
 
         var userModel = UserModel(
           id: widget.isEdit ? widget.user.id : 0,
@@ -112,8 +127,9 @@ class _UserRowState extends State<UserRow> {
           apartmentId: (roleId == 3 || roleId == 4) ? apartmentId : 0,
           apartmentName: (roleId == 3 || roleId == 4) ? apartmentName : '',
         );
-        BlocProvider.of<UserBloc>(widget.viewContext)
-            .add(SetUserData(userModel: userModel));
+        BlocProvider.of<UserBloc>(
+          widget.viewContext,
+        ).add(SetUserData(userModel: userModel));
       }
     }
   }
@@ -134,13 +150,16 @@ class _UserRowState extends State<UserRow> {
 
   void showMessage(String message) {
     ScaffoldMessenger.of(context).removeCurrentSnackBar();
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(5))),
-      duration: Duration(milliseconds: 2000),
-      content: Text(message),
-    ));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(5)),
+        ),
+        duration: Duration(milliseconds: 2000),
+        content: Text(message),
+      ),
+    );
   }
 
   @override
@@ -152,37 +171,45 @@ class _UserRowState extends State<UserRow> {
     _userLastNameController = TextEditingController();
     _userPassowrdController = TextEditingController();
     _userNameController.text = widget.isEdit ? widget.user.userName : '';
-    _userFirstNameController.text =
-        widget.isEdit ? widget.user.firstName.toString() : '';
-    _userLastNameController.text =
-        widget.isEdit ? widget.user.lastName.toString() : '';
-    _userPassowrdController.text =
-        widget.isEdit ? widget.user.password.toString() : '';
+    _userFirstNameController.text = widget.isEdit
+        ? widget.user.firstName.toString()
+        : '';
+    _userLastNameController.text = widget.isEdit
+        ? widget.user.lastName.toString()
+        : '';
+    _userPassowrdController.text = widget.isEdit
+        ? widget.user.password.toString()
+        : '';
 
     buildings = widget.buildingsList.result!.isEmpty
         ? {0: StringsManager.non.tr()}
         : Map.fromIterables(
             widget.buildingsList.result!.map((e) => e.id).toList(),
-            widget.buildingsList.result!.map((e) => e.name).toList());
+            widget.buildingsList.result!.map((e) => e.name).toList(),
+          );
     startBuildingindex = widget.isEdit
         ? buildings.keys.toList().indexOf(widget.user.buildingId!)
         : 0;
-    buildingName = buildings.values
-        .elementAt(startBuildingindex == -1 ? 0 : startBuildingindex);
+    buildingName = buildings.values.elementAt(
+      startBuildingindex == -1 ? 0 : startBuildingindex,
+    );
 
     apartments = widget.apartmentsList.result!.isEmpty
         ? {0: StringsManager.non.tr()}
         : Map.fromIterables(
             widget.apartmentsList.result!.map((e) => e.id).toList(),
-            widget.apartmentsList.result!.map((e) => e.name).toList());
+            widget.apartmentsList.result!.map((e) => e.name).toList(),
+          );
     startapartmentindex = widget.isEdit
         ? apartments.keys.toList().indexOf(widget.user.apartmentId!)
         : 0;
-    apartmentName = apartments.values
-        .elementAt(startapartmentindex == -1 ? 0 : startapartmentindex);
+    apartmentName = apartments.values.elementAt(
+      startapartmentindex == -1 ? 0 : startapartmentindex,
+    );
 
-    startRoleindex =
-        widget.isEdit ? roles.keys.toList().indexOf(widget.user.role) : 0;
+    startRoleindex = widget.isEdit
+        ? roles.keys.toList().indexOf(widget.user.role)
+        : 0;
     roleName = roles.values.elementAt(startRoleindex);
   }
 
@@ -193,171 +220,192 @@ class _UserRowState extends State<UserRow> {
 
   @override
   Widget build(BuildContext context) {
-    return EmsFormCard(child: LayoutBuilder(
-      builder: (context, constraints) {
-        return Column(
-          children: [
-            EmsFormCard(
-              child: Form(
-                key: _formKey,
-                autovalidateMode: AutovalidateMode.always,
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      RowTextfield(
-                        controller: _userNameController,
-                        label: StringsManager.username_with_two_dots.tr(),
-                        parentContext: context,
-                        validator: (value) {
-                          if (value!.isEmpty || value == '') {
-                            return StringsManager.this_field_cannot_be_empty.tr();
-                          }
-                          return null;
-                        },
-                      ),
-                      const Divider(),
-                      RowTextfield(
-                        controller: _userFirstNameController,
-                        label: StringsManager.first_name_with_two_dots.tr(),
-                        parentContext: context,
-                        validator: (value) {
-                          if (value!.isEmpty || value == '') {
-                            return StringsManager.this_field_cannot_be_empty.tr();
-                          }
-                          return null;
-                        },
-                      ),
-                      const Divider(),
-                      RowTextfield(
-                        controller: _userLastNameController,
-                        label: StringsManager.last_name_with_two_dots.tr(),
-                        parentContext: context,
-                        validator: (value) {
-                          if (value!.isEmpty || value == '') {
-                            return StringsManager.this_field_cannot_be_empty.tr();
-                          }
-                          return null;
-                        },
-                      ),
-                      const Divider(),
-                      RowTextfield(
-                        controller: _userPassowrdController,
-                        label: StringsManager.password_with_two_dots.tr(),
-                        parentContext: context,
-                        validator: passwordValidator,
-                      ),
-                      const Divider(),
-                      RowDropdown(
-                        label: StringsManager.user_role_with_two_dots.tr(),
-                        items: roles.values.toList(),
-                        onSelect: onchangeRoleNameDropdown,
-                        startIndex: startRoleindex,
-                      ),
-                      if (roleName == StringsManager.operator.tr()) const Divider(),
-                      if (roleName == StringsManager.operator.tr())
-                        RowDropdown(
-                          label: StringsManager.building_name_with_two_dots.tr(),
-                          items: buildings.values.toList(),
-                          onSelect: onchangeBuildingNameDropdown,
-                          startIndex: startBuildingindex,
+    return EmsFormCard(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return Column(
+            children: [
+              EmsFormCard(
+                child: Form(
+                  key: _formKey,
+                  autovalidateMode: AutovalidateMode.always,
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        RowTextfield(
+                          controller: _userNameController,
+                          label: StringsManager.username_with_two_dots.tr(),
+                          parentContext: context,
+                          validator: (value) {
+                            if (value!.isEmpty || value == '') {
+                              return StringsManager.this_field_cannot_be_empty
+                                  .tr();
+                            }
+                            return null;
+                          },
                         ),
-                      if (roleName == StringsManager.renter.tr() || roleName == StringsManager.owner.tr())
                         const Divider(),
-                      if (roleName == StringsManager.renter.tr() || roleName == StringsManager.owner.tr())
-                        RowDropdown(
-                          label: StringsManager.apartment_name_with_two_dots.tr(),
-                          items: apartments.values.toList(),
-                          onSelect: onchangeApartmentNameDropdown,
-                          startIndex: startapartmentindex,
+                        RowTextfield(
+                          controller: _userFirstNameController,
+                          label: StringsManager.first_name_with_two_dots.tr(),
+                          parentContext: context,
+                          validator: (value) {
+                            if (value!.isEmpty || value == '') {
+                              return StringsManager.this_field_cannot_be_empty
+                                  .tr();
+                            }
+                            return null;
+                          },
                         ),
-                    ],
+                        const Divider(),
+                        RowTextfield(
+                          controller: _userLastNameController,
+                          label: StringsManager.last_name_with_two_dots.tr(),
+                          parentContext: context,
+                          validator: (value) {
+                            if (value!.isEmpty || value == '') {
+                              return StringsManager.this_field_cannot_be_empty
+                                  .tr();
+                            }
+                            return null;
+                          },
+                        ),
+                        const Divider(),
+                        RowTextfield(
+                          controller: _userPassowrdController,
+                          label: StringsManager.password_with_two_dots.tr(),
+                          parentContext: context,
+                          validator: passwordValidator,
+                        ),
+                        const Divider(),
+                        RowDropdown(
+                          label: StringsManager.user_role_with_two_dots.tr(),
+                          items: roles.values.toList(),
+                          onSelect: onchangeRoleNameDropdown,
+                          startIndex: startRoleindex,
+                        ),
+                        if (roleName == StringsManager.operator.tr())
+                          const Divider(),
+                        if (roleName == StringsManager.operator.tr())
+                          RowDropdown(
+                            label: StringsManager.building_name_with_two_dots
+                                .tr(),
+                            items: buildings.values.toList(),
+                            onSelect: onchangeBuildingNameDropdown,
+                            startIndex: startBuildingindex,
+                          ),
+                        if (roleName == StringsManager.renter.tr() ||
+                            roleName == StringsManager.owner.tr())
+                          const Divider(),
+                        if (roleName == StringsManager.renter.tr() ||
+                            roleName == StringsManager.owner.tr())
+                          RowDropdown(
+                            label: StringsManager.apartment_name_with_two_dots
+                                .tr(),
+                            items: apartments.values.toList(),
+                            onSelect: onchangeApartmentNameDropdown,
+                            startIndex: startapartmentindex,
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            SizedBox(
-              child: BlocListener(
-                bloc: BlocProvider.of<UserBloc>(widget.viewContext),
-                listener: (context, UserState state) {
-                  if (state is UserLoaded && state.rebuildNUmber == 1) {
-                    Navigator.pop(context);
-                  }
-                },
-                child: BlocBuilder(
+              SizedBox(
+                child: BlocListener(
                   bloc: BlocProvider.of<UserBloc>(widget.viewContext),
-                  builder: (context, state) {
-                    if (state is UserLoading) {
-                      return Center(
-                        child: CircularProgressIndicator(),
-                      );
-                    } else if (state is UserLoadError) {
-                      return SizedBox(
-                        width: double.infinity,
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 12, bottom: 12),
-                          child: Flex(
-                            direction: Responsive.isMobile(context)
-                                ? Axis.vertical
-                                : Axis.horizontal,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              SizedBox(
-                                width: 200,
-                                child: Padding(
-                                  padding: const EdgeInsets.only(left: 5),
-                                  child: AutoSizeText(
-                                    _userNameController.text.isNotEmpty
-                                        ? state.error.msg
-                                        : '',
-                                    style: TextStyle(
-                                        color: Colors.red[600],
-                                        fontWeight: FontWeight.w500),
-                                  ),
-                                ),
-                              ),
-                              SizedBox(
-                                  width: 150,
-                                  child: UserRowButtomWidget(
-                                      isEdit: widget.isEdit,
-                                      addFunction: setUserData,
-                                      endOwnerShip: endApartmentOwnership)),
-                            ],
-                          ),
-                        ),
-                      );
-                    } else {
-                      return SizedBox(
-                        child: Padding(
-                          padding: const EdgeInsets.only(
-                              right: 5, top: 12, bottom: 12),
-                          child: UserRowButtomWidget(
-                              isEdit: widget.isEdit,
-                              addFunction: setUserData,
-                              endOwnerShip: endApartmentOwnership),
-                        ),
-                      );
+                  listener: (context, UserState state) {
+                    if (state is UserLoaded && state.rebuildNUmber == 1) {
+                      Navigator.pop(context);
                     }
                   },
+                  child: BlocBuilder(
+                    bloc: BlocProvider.of<UserBloc>(widget.viewContext),
+                    builder: (context, state) {
+                      if (state is UserLoading) {
+                        return Center(child: CircularProgressIndicator());
+                      } else if (state is UserLoadError) {
+                        return SizedBox(
+                          width: double.infinity,
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 12, bottom: 12),
+                            child: Flex(
+                              direction: Responsive.isMobile(context)
+                                  ? Axis.vertical
+                                  : Axis.horizontal,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                SizedBox(
+                                  width: 200,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(left: 5),
+                                    child: AutoSizeText(
+                                      _userNameController.text.isNotEmpty
+                                          ? state.error.msg
+                                          : '',
+                                      style: TextStyle(
+                                        color: Colors.red[600],
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: 150,
+                                  child: UserRowButtomWidget(
+                                    isEdit: widget.isEdit,
+                                    addFunction: setUserData,
+                                    endOwnerShip: endApartmentOwnership,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      } else {
+                        return SizedBox(
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                              right: 5,
+                              top: 12,
+                              bottom: 12,
+                            ),
+                            child: UserRowButtomWidget(
+                              isEdit: widget.isEdit,
+                              addFunction: setUserData,
+                              endOwnerShip: endApartmentOwnership,
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                  ),
                 ),
               ),
-            ),
-          ],
-        );
-      },
-    ));
+            ],
+          );
+        },
+      ),
+    );
   }
 
   Future<void> endApartmentOwnership() async {
-    if (await EmsDialog.confirm(context,
-          title: StringsManager.end_user_property.tr(),
-          message: StringsManager.are_you_sure_you_want_to_end_apartment_ownership.tr(),
-          confirmLabel: StringsManager.delete.tr(),
-          cancelLabel: StringsManager.cancel.tr())) {
-          BlocProvider.of<UserBloc>(widget.viewContext).add(EndConsumerProperty(
-              consumerId: widget.user.id,
-              apartmentId: widget.user.apartmentId));
-          Navigator.of(context).pop();
-        }
+    if (await EmsDialog.confirm(
+      context,
+      title: StringsManager.end_user_property.tr(),
+      message: StringsManager.are_you_sure_you_want_to_end_apartment_ownership
+          .tr(),
+      confirmLabel: StringsManager.delete.tr(),
+      cancelLabel: StringsManager.cancel.tr(),
+    )) {
+      BlocProvider.of<UserBloc>(widget.viewContext).add(
+        EndConsumerProperty(
+          consumerId: widget.user.id,
+          apartmentId: widget.user.apartmentId,
+        ),
+      );
+      Navigator.of(context).pop();
+    }
   }
 }

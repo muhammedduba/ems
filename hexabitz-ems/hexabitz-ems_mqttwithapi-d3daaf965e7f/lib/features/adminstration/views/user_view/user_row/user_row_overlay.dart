@@ -10,21 +10,26 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../core/strings_manager/strings_manager.dart';
 
 void showUserRowOverlay(
-    BuildContext ctx, BuildingsModel buildings, ApartmentsModel apartments) {
+  BuildContext ctx,
+  BuildingsModel buildings,
+  ApartmentsModel apartments,
+) {
   getScreenSize(ctx);
   showEmsFormDialog(
     ctx,
     title: StringsManager.new_user.tr(),
     width: 500,
     builder: (context) => UserRow(
-                  hight: getRowHeight(
-                          numberOfTextField: 4,
-                          numberOfDropDown: 3,
-                          height: MediaQuery.of(context).size.height) -
-                      45,
-                  viewContext: ctx,
-                  buildingsList: buildings,
-                  apartmentsList: apartments,
-                ),
+      hight:
+          getRowHeight(
+            numberOfTextField: 4,
+            numberOfDropDown: 3,
+            height: MediaQuery.of(context).size.height,
+          ) -
+          45,
+      viewContext: ctx,
+      buildingsList: buildings,
+      apartmentsList: apartments,
+    ),
   );
 }

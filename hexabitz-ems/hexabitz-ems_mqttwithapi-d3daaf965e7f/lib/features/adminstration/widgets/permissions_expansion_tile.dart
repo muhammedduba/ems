@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/ui_helpers/responsive.dart';
 import 'package:ems/features/adminstration/bloc/permission_bloc/permission_bloc.dart';
@@ -8,12 +9,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/strings_manager/strings_manager.dart';
 
 class PermissionsExpansionTile extends StatefulWidget {
-  const PermissionsExpansionTile(
-      {Key? key,
-      required this.leading,
-      required this.title,
-      required this.roleModel})
-      : super(key: key);
+  const PermissionsExpansionTile({
+    Key? key,
+    required this.leading,
+    required this.title,
+    required this.roleModel,
+  }) : super(key: key);
 
   final Widget leading;
   final String title;
@@ -45,68 +46,95 @@ class _PermissionsExpansionTileState extends State<PermissionsExpansionTile> {
 
   List<Widget> permissionsRows() {
     return widget.roleModel.contents!
-        .map((e) => Padding(
-              padding:
-                  EdgeInsets.only(left: Responsive.isMobile(context) ? 10 : 70),
-              child: ExpansionTile(
-                  title: Text(
-                    (e.contentName ?? '') + ':',
-                    style: const TextStyle(
-                        fontSize: 20.0, fontWeight: FontWeight.w500),
-                  ),
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                      child: Wrap(
-                        alignment: WrapAlignment.spaceBetween,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          ...permissionsChekBoxes(e),
-                          // const Expanded(child: SizedBox()),
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: ElevatedButton(
-                              child:  Text(
-                                StringsManager.save.tr(),
-                                style: TextStyle(
-                                    fontSize: 16.0,
-                                    fontWeight: FontWeight.w500),
+        .map(
+          (e) => Padding(
+            padding: EdgeInsetsDirectional.only(
+              start: Responsive.isMobile(context) ? 10 : 56,
+              end: 12,
+              bottom: 6,
+            ),
+            child: ExpansionTile(
+              backgroundColor: EmsColors.surface,
+              collapsedBackgroundColor: EmsColors.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(EmsRadius.md),
+                side: const BorderSide(color: EmsColors.line),
+              ),
+              collapsedShape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(EmsRadius.md),
+                side: const BorderSide(color: EmsColors.line),
+              ),
+              title: Text(
+                (e.contentName ?? '') + ':',
+                style: const TextStyle(
+                  fontSize: 15.0,
+                  fontWeight: FontWeight.w700,
+                  color: EmsColors.ink,
+                ),
+              ),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      ...permissionsChekBoxes(e),
+                      // const Expanded(child: SizedBox()),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: ElevatedButton(
+                          child: Text(StringsManager.save.tr()),
+                          onPressed: () {
+                            BlocProvider.of<PermissionBloc>(context).add(
+                              SetPermissionsData(
+                                roleModel: RoleModel(
+                                  roleId: widget.roleModel.roleId,
+                                  roleName: widget.roleModel.roleName,
+                                  contents: [
+                                    Content(
+                                      content: e.content,
+                                      contentName: e.contentName,
+                                      canView:
+                                          permissionsValue[widget
+                                              .roleModel
+                                              .contents!
+                                              .indexOf(e)][0],
+                                      canAdd:
+                                          permissionsValue[widget
+                                              .roleModel
+                                              .contents!
+                                              .indexOf(e)][1],
+                                      canEdit:
+                                          permissionsValue[widget
+                                              .roleModel
+                                              .contents!
+                                              .indexOf(e)][2],
+                                      canDownload:
+                                          permissionsValue[widget
+                                              .roleModel
+                                              .contents!
+                                              .indexOf(e)][3],
+                                      canDelete:
+                                          permissionsValue[widget
+                                              .roleModel
+                                              .contents!
+                                              .indexOf(e)][4],
+                                    ),
+                                  ],
+                                ),
                               ),
-                              onPressed: () {
-                                BlocProvider.of<PermissionBloc>(context).add(
-                                    SetPermissionsData(
-                                        roleModel: RoleModel(
-                                            roleId: widget.roleModel.roleId,
-                                            roleName: widget.roleModel.roleName,
-                                            contents: [
-                                      Content(
-                                        content: e.content,
-                                        contentName: e.contentName,
-                                        canView: permissionsValue[widget
-                                            .roleModel.contents!
-                                            .indexOf(e)][0],
-                                        canAdd: permissionsValue[widget
-                                            .roleModel.contents!
-                                            .indexOf(e)][1],
-                                        canEdit: permissionsValue[widget
-                                            .roleModel.contents!
-                                            .indexOf(e)][2],
-                                        canDownload: permissionsValue[widget
-                                            .roleModel.contents!
-                                            .indexOf(e)][3],
-                                        canDelete: permissionsValue[widget
-                                            .roleModel.contents!
-                                            .indexOf(e)][4],
-                                      )
-                                    ])));
-                              },
-                            ),
-                          )
-                        ],
+                            );
+                          },
+                        ),
                       ),
-                    ),
-                  ]),
-            ))
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        )
         .toList();
   }
 
@@ -119,24 +147,28 @@ class _PermissionsExpansionTileState extends State<PermissionsExpansionTile> {
           children: [
             Checkbox(
               value:
-                  permissionsValue[widget.roleModel.contents!.indexOf(content)]
-                      [0],
-              activeColor: Colors.lightBlue[800],
-              side: const BorderSide(color: Colors.black),
+                  permissionsValue[widget.roleModel.contents!.indexOf(
+                    content,
+                  )][0],
+              activeColor: EmsColors.brandDeep,
               onChanged: (value) {
                 setState(() {
-                  permissionsValue[widget.roleModel.contents!.indexOf(content)]
-                      [0] = value!;
+                  permissionsValue[widget.roleModel.contents!.indexOf(
+                        content,
+                      )][0] =
+                      value!;
                 });
               },
             ),
-             Text(
+            Text(
               StringsManager.view.tr(),
-              style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w500),
+              style: const TextStyle(
+                fontSize: 14.0,
+                fontWeight: FontWeight.w600,
+                color: EmsColors.inkSoft,
+              ),
             ),
-            const VerticalDivider(
-              color: Colors.black54,
-            )
+            const VerticalDivider(color: EmsColors.line),
           ],
         ),
       ),
@@ -144,125 +176,159 @@ class _PermissionsExpansionTileState extends State<PermissionsExpansionTile> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Checkbox(
-            value: permissionsValue[widget.roleModel.contents!.indexOf(content)]
-                [1],
-            activeColor: Colors.lightBlue[800],
-            side: const BorderSide(color: Colors.black),
+            value:
+                permissionsValue[widget.roleModel.contents!.indexOf(
+                  content,
+                )][1],
+            activeColor: EmsColors.brandDeep,
             onChanged: (value) {
               setState(() {
-                permissionsValue[widget.roleModel.contents!.indexOf(content)]
-                    [1] = value!;
+                permissionsValue[widget.roleModel.contents!.indexOf(
+                      content,
+                    )][1] =
+                    value!;
               });
             },
           ),
-           Text(
-             StringsManager.add.tr(),
-            style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w500),
+          Text(
+            StringsManager.add.tr(),
+            style: const TextStyle(
+              fontSize: 14.0,
+              fontWeight: FontWeight.w600,
+              color: EmsColors.inkSoft,
+            ),
           ),
-          const VerticalDivider(
-            color: Colors.black54,
-          )
+          const VerticalDivider(color: EmsColors.line),
         ],
       ),
       Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Checkbox(
-            value: permissionsValue[widget.roleModel.contents!.indexOf(content)]
-                [2],
-            activeColor: Colors.lightBlue[800],
-            side: const BorderSide(color: Colors.black),
+            value:
+                permissionsValue[widget.roleModel.contents!.indexOf(
+                  content,
+                )][2],
+            activeColor: EmsColors.brandDeep,
             onChanged: (value) {
               setState(() {
-                permissionsValue[widget.roleModel.contents!.indexOf(content)]
-                    [2] = value!;
+                permissionsValue[widget.roleModel.contents!.indexOf(
+                      content,
+                    )][2] =
+                    value!;
               });
             },
           ),
-           Text(
-             StringsManager.edit.tr(),
-            style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w500),
+          Text(
+            StringsManager.edit.tr(),
+            style: const TextStyle(
+              fontSize: 14.0,
+              fontWeight: FontWeight.w600,
+              color: EmsColors.inkSoft,
+            ),
           ),
-          const VerticalDivider(
-            color: Colors.black54,
-          )
+          const VerticalDivider(color: EmsColors.line),
         ],
       ),
       Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Checkbox(
-            value: permissionsValue[widget.roleModel.contents!.indexOf(content)]
-                [3],
-            activeColor: Colors.lightBlue[800],
-            side: const BorderSide(color: Colors.black),
+            value:
+                permissionsValue[widget.roleModel.contents!.indexOf(
+                  content,
+                )][3],
+            activeColor: EmsColors.brandDeep,
             onChanged: (value) {
               setState(() {
-                permissionsValue[widget.roleModel.contents!.indexOf(content)]
-                    [3] = value!;
+                permissionsValue[widget.roleModel.contents!.indexOf(
+                      content,
+                    )][3] =
+                    value!;
               });
             },
           ),
-           Text(
+          Text(
             StringsManager.download.tr(),
-            style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w500),
+            style: const TextStyle(
+              fontSize: 14.0,
+              fontWeight: FontWeight.w600,
+              color: EmsColors.inkSoft,
+            ),
           ),
-          const VerticalDivider(
-            color: Colors.black54,
-          )
+          const VerticalDivider(color: EmsColors.line),
         ],
       ),
       Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Checkbox(
-            value: permissionsValue[widget.roleModel.contents!.indexOf(content)]
-                [4],
-            activeColor: Colors.lightBlue[800],
-            side: const BorderSide(color: Colors.black),
+            value:
+                permissionsValue[widget.roleModel.contents!.indexOf(
+                  content,
+                )][4],
+            activeColor: EmsColors.brandDeep,
             onChanged: (value) {
               setState(() {
-                permissionsValue[widget.roleModel.contents!.indexOf(content)]
-                    [4] = value!;
+                permissionsValue[widget.roleModel.contents!.indexOf(
+                      content,
+                    )][4] =
+                    value!;
               });
             },
           ),
-           Text(
+          Text(
             StringsManager.delete.tr(),
-            style: TextStyle(fontSize: 16.0, fontWeight: FontWeight.w500),
+            style: const TextStyle(
+              fontSize: 14.0,
+              fontWeight: FontWeight.w600,
+              color: EmsColors.inkSoft,
+            ),
           ),
-          const VerticalDivider(
-            color: Colors.black54,
-          )
+          const VerticalDivider(color: EmsColors.line),
         ],
-      )
+      ),
     ];
   }
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: Colors.blue[50],
-          borderRadius: const BorderRadius.all(
-            Radius.circular(5),
-          ),
-          border: Border.all(
-            color: Colors.black26,
-          ),
-        ),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 4),
+      decoration: BoxDecoration(
+        color: EmsColors.surfaceSunk,
+        borderRadius: BorderRadius.circular(EmsRadius.lg),
+        border: Border.all(color: EmsColors.line),
+      ),
+      child: Material(
+        type: MaterialType.transparency,
         child: ExpansionTile(
-            leading: widget.leading,
-            title: Text(widget.title),
-            //childrenPadding: EdgeInsets.only(left: 25),
-            children: permissionsRows()
-            //[
-            // Row(
-            //   children: permissionsChekboxes(),
-            // )
-            //]
+          shape: const RoundedRectangleBorder(side: BorderSide.none),
+          collapsedShape: const RoundedRectangleBorder(side: BorderSide.none),
+          leading: Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: EmsColors.brand.withValues(alpha: .12),
+              borderRadius: BorderRadius.circular(12),
             ),
+            child: IconTheme(
+              data: const IconThemeData(color: EmsColors.brandDeep, size: 20),
+              child: widget.leading,
+            ),
+          ),
+          title: Text(
+            widget.title,
+            style: const TextStyle(
+              fontFamily: 'CAIRO',
+              fontWeight: FontWeight.w700,
+              fontSize: 15,
+              color: EmsColors.ink,
+            ),
+          ),
+          childrenPadding: const EdgeInsets.only(bottom: 8),
+          children: permissionsRows(),
+        ),
       ),
     );
   }

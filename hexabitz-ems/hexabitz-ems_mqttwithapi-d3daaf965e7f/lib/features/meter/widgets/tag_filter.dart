@@ -1,3 +1,5 @@
+import 'package:ems/core/design/ems_tokens.dart';
+import 'package:ems/core/design/ems_buttons.dart';
 import 'dart:async';
 
 import 'package:auto_size_text/auto_size_text.dart';
@@ -209,9 +211,7 @@ class _TagFilterState extends State<TagFilter> {
                           padding: const EdgeInsets.only(left: 10, right: 3),
                           width: double.infinity,
                           child: ElevatedButton(
-                            style: ButtonStyle(
-                                backgroundColor: MaterialStateColor.resolveWith(
-                                    (states) => Colors.blue[400]!)),
+                            style: EmsButtons.solid(EmsColors.brandDeep),
                             onPressed: () {
                               if ((tagName.isNotEmpty) &&
                                   (apartmentName.isNotEmpty)) {
@@ -264,9 +264,7 @@ class _TagFilterState extends State<TagFilter> {
                           padding: const EdgeInsets.only(left: 10, right: 3),
                           width: double.infinity,
                           child: ElevatedButton(
-                            style: ButtonStyle(
-                                backgroundColor: MaterialStateColor.resolveWith(
-                                    (states) => Colors.red[400]!)),
+                            style: EmsButtons.soft(EmsColors.danger),
                             onPressed: () {
                               tagName = '';
                               apartmentName = '';

@@ -12,46 +12,71 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
   NotificationsBloc() : super(NotificationsInitial()) {
     on<FetchNotificationsData>((event, emit) async {
       emit(NotificationsLoading());
-      ParallelService parallelService = ParallelService(services: [
-        ParallelModel(
+      ParallelService parallelService = ParallelService(
+        services: [
+          ParallelModel(
             service: NotificationServices.getCurrentUserNotificationsData(
-                getAll: event.getAll),
-            name: NotificationServices.getCurrentUserNotificationsDataName),
-      ]);
+              getAll: event.getAll,
+            ),
+            name: NotificationServices.getCurrentUserNotificationsDataName,
+          ),
+        ],
+      );
       var parallelServiceResult = await parallelService.getResults();
       if (parallelService.isServicesFailed()) {
-        var errorItem = parallelServiceResult
-            .firstWhere((element) => element.finalResult.hasError);
-        emit(NotificationsLoadError(
-            error: errorItem.finalResult.error!, rebuildNUmber: 0));
+        var errorItem = parallelServiceResult.firstWhere(
+          (element) => element.finalResult.hasError,
+        );
+        emit(
+          NotificationsLoadError(
+            error: errorItem.finalResult.error!,
+            rebuildNUmber: 0,
+          ),
+        );
       } else {
         NotificationsModel notificationsModel = NotificationsModel.fromJson(
-            parallelServiceResult
-                .firstWhere((element) =>
+          parallelServiceResult
+              .firstWhere(
+                (element) =>
                     element.name ==
-                    NotificationServices.getCurrentUserNotificationsDataName)
-                .finalResult
-                .responseData
-                ?.data);
-        emit(NotificationsLoaded(
-            notificationsModel: notificationsModel, rebuildNUmber: 0));
+                    NotificationServices.getCurrentUserNotificationsDataName,
+              )
+              .finalResult
+              .responseData
+              ?.data,
+        );
+        emit(
+          NotificationsLoaded(
+            notificationsModel: notificationsModel,
+            rebuildNUmber: 0,
+          ),
+        );
       }
     });
 
     on<SetNotificationAsReadData>((event, emit) async {
       //emit(NotificationsLoading());
-      ParallelService parallelService = ParallelService(services: [
-        ParallelModel(
+      ParallelService parallelService = ParallelService(
+        services: [
+          ParallelModel(
             service: NotificationServices.setNotificationASReadData(
-                notificationId: event.alertId),
-            name: NotificationServices.setNotificationASReadDataName),
-      ]);
+              notificationId: event.alertId,
+            ),
+            name: NotificationServices.setNotificationASReadDataName,
+          ),
+        ],
+      );
       var parallelServiceResult = await parallelService.getResults();
       if (parallelService.isServicesFailed()) {
-        var errorItem = parallelServiceResult
-            .firstWhere((element) => element.finalResult.hasError);
-        emit(NotificationsLoadError(
-            error: errorItem.finalResult.error!, rebuildNUmber: 0));
+        var errorItem = parallelServiceResult.firstWhere(
+          (element) => element.finalResult.hasError,
+        );
+        emit(
+          NotificationsLoadError(
+            error: errorItem.finalResult.error!,
+            rebuildNUmber: 0,
+          ),
+        );
       }
       // else {
       //   emit(NotificationsLoaded(rebuildNUmber: 0));
@@ -60,18 +85,27 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
 
     on<DeleteNotificationData>((event, emit) async {
       emit(NotificationsLoading());
-      ParallelService parallelService = ParallelService(services: [
-        ParallelModel(
+      ParallelService parallelService = ParallelService(
+        services: [
+          ParallelModel(
             service: NotificationServices.deleteNotificationData(
-                notificationId: event.alertId),
-            name: NotificationServices.deleteNotificationDataName),
-      ]);
+              notificationId: event.alertId,
+            ),
+            name: NotificationServices.deleteNotificationDataName,
+          ),
+        ],
+      );
       var parallelServiceResult = await parallelService.getResults();
       if (parallelService.isServicesFailed()) {
-        var errorItem = parallelServiceResult
-            .firstWhere((element) => element.finalResult.hasError);
-        emit(NotificationsLoadError(
-            error: errorItem.finalResult.error!, rebuildNUmber: 0));
+        var errorItem = parallelServiceResult.firstWhere(
+          (element) => element.finalResult.hasError,
+        );
+        emit(
+          NotificationsLoadError(
+            error: errorItem.finalResult.error!,
+            rebuildNUmber: 0,
+          ),
+        );
       } else {
         emit(NotificationsLoaded(rebuildNUmber: 1));
       }

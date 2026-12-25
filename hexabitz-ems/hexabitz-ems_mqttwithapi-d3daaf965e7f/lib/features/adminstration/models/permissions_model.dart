@@ -18,11 +18,7 @@ class RolesModel {
 }
 
 class RoleModel {
-  RoleModel({
-    this.roleId,
-    this.roleName,
-    this.contents,
-  });
+  RoleModel({this.roleId, this.roleName, this.contents});
 
   int? roleId;
   String? roleName;
@@ -69,11 +65,12 @@ class Content {
   });
   factory Content.full() {
     return Content(
-        canAdd: true,
-        canDelete: true,
-        canEdit: true,
-        canView: true,
-        canDownload: true);
+      canAdd: true,
+      canDelete: true,
+      canEdit: true,
+      canView: true,
+      canDownload: true,
+    );
   }
 
   Content.fromJson(Map<String, dynamic> json) {

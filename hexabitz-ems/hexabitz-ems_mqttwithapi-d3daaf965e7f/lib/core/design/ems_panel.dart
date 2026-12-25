@@ -44,7 +44,11 @@ class EmsPanel extends StatelessWidget {
                       color: (color ?? EmsColors.brand).withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(EmsRadius.sm),
                     ),
-                    child: Icon(icon, size: 18, color: color ?? EmsColors.brandDeep),
+                    child: Icon(
+                      icon,
+                      size: 18,
+                      color: color ?? EmsColors.brandDeep,
+                    ),
                   ),
                   const SizedBox(width: 12),
                 ],
@@ -64,20 +68,24 @@ class EmsPanel extends StatelessWidget {
           );
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: EmsColors.surface,
+        color: color ?? EmsColors.surface,
         borderRadius: EmsRadius.card,
         border: Border.all(color: EmsColors.line),
         boxShadow: EmsShadows.card,
       ),
-      child: Padding(
-        padding: padding,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: expandChild ? MainAxisSize.max : MainAxisSize.min,
-          children: [
-            if (header != null) header,
-            if (expandChild) Expanded(child: child) else child,
-          ],
+      // A see-through Material so tiles and ink inside paint on the card.
+      child: Material(
+        type: MaterialType.transparency,
+        child: Padding(
+          padding: padding,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: expandChild ? MainAxisSize.max : MainAxisSize.min,
+            children: [
+              if (header != null) header,
+              if (expandChild) Expanded(child: child) else child,
+            ],
+          ),
         ),
       ),
     );
@@ -122,15 +130,21 @@ class EmsGridPanel extends StatelessWidget {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text(title,
-                            style: Theme.of(context).textTheme.headlineMedium),
+                        child: Text(
+                          title,
+                          style: Theme.of(context).textTheme.headlineMedium,
+                        ),
                       ),
                       if (trailing != null)
                         EmsEntrance(index: 3, child: trailing!),
                     ],
                   ),
                 ),
-                EmsEntrance(index: 2, offset: const Offset(0, 8), child: toolbar),
+                EmsEntrance(
+                  index: 2,
+                  offset: const Offset(0, 8),
+                  child: toolbar,
+                ),
                 const SizedBox(height: 6),
                 Expanded(
                   child: EmsEntrance(
@@ -186,7 +200,9 @@ class EmsGridTheme extends StatelessWidget {
           sortIconColor: EmsColors.brandDeep,
           frozenPaneLineColor: EmsColors.lineStrong,
           currentCellStyle: const DataGridCurrentCellStyle(
-              borderColor: EmsColors.brand, borderWidth: 1.2),
+            borderColor: EmsColors.brand,
+            borderWidth: 1.2,
+          ),
         ),
         child: child,
       ),

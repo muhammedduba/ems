@@ -1,3 +1,7 @@
+import 'package:ems/core/design/ems_panel.dart';
+import 'package:ems/core/design/ems_motion.dart';
+import 'package:ems/core/design/ems_tokens.dart';
+import 'package:ems/core/design/ems_buttons.dart';
 import 'package:ems/core/design/ems_scaffold.dart';
 import 'dart:async';
 
@@ -48,8 +52,9 @@ class ConsumptionPage extends StatelessWidget {
                   body: state.error.msg,
                   canClose: false,
                   tryAgainFunction: () {
-                    BlocProvider.of<ConsumptionBloc>(context)
-                        .add(FetchConsumptionData());
+                    BlocProvider.of<ConsumptionBloc>(
+                      context,
+                    ).add(FetchConsumptionData());
                   },
                 );
               }
@@ -65,7 +70,7 @@ class ConsumptionPage extends StatelessWidget {
 class ConsumptionView extends StatefulWidget {
   final ConsumptionDataModel? consumptionDataModel;
   const ConsumptionView({Key? key, this.consumptionDataModel})
-      : super(key: key);
+    : super(key: key);
 
   @override
   State<ConsumptionView> createState() => _ConsumptionViewState();
@@ -104,27 +109,26 @@ class _ConsumptionViewState extends State<ConsumptionView> {
   @override
   void initState() {
     buildings = Map.fromIterables(
-        widget.consumptionDataModel!.meters!.map((e) => e.buildingId!).toList(),
-        widget.consumptionDataModel!.meters!
-            .map((e) => e.buildingName!)
-            .toList());
+      widget.consumptionDataModel!.meters!.map((e) => e.buildingId!).toList(),
+      widget.consumptionDataModel!.meters!.map((e) => e.buildingName!).toList(),
+    );
     meters = Map.fromIterables(
-        widget.consumptionDataModel!.meters!.map((e) => e.id!).toList(),
-        widget.consumptionDataModel!.meters!.map((e) => e.name!).toList());
+      widget.consumptionDataModel!.meters!.map((e) => e.id!).toList(),
+      widget.consumptionDataModel!.meters!.map((e) => e.name!).toList(),
+    );
     metersByBuilding = Map.fromIterables(
-        widget.consumptionDataModel!.meters!.map((e) => e.id!).toList(),
-        widget.consumptionDataModel!.meters!
-            .map((e) => e.buildingId!)
-            .toList());
+      widget.consumptionDataModel!.meters!.map((e) => e.id!).toList(),
+      widget.consumptionDataModel!.meters!.map((e) => e.buildingId!).toList(),
+    );
     meterTypes = Map.fromIterables(
-        widget.consumptionDataModel!.types!.map((e) => e.id!).toList(),
-        widget.consumptionDataModel!.types!.map((e) => e.name!).toList());
+      widget.consumptionDataModel!.types!.map((e) => e.id!).toList(),
+      widget.consumptionDataModel!.types!.map((e) => e.name!).toList(),
+    );
     metersByType = Map.fromIterables(
-        widget.consumptionDataModel!.meters!.map((e) => e.id!).toList(),
-        widget.consumptionDataModel!.meters!
-            .map((e) => e.meterTypeId!)
-            .toList());
-/*    List<int> test1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+      widget.consumptionDataModel!.meters!.map((e) => e.id!).toList(),
+      widget.consumptionDataModel!.meters!.map((e) => e.meterTypeId!).toList(),
+    );
+    /*    List<int> test1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
     List<String> test2 = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
 
     List<int> test11 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
@@ -141,7 +145,7 @@ class _ConsumptionViewState extends State<ConsumptionView> {
       'meter0'
     ];*/
 
-/*    List<int> test111 = [1, 2, 3, 4];
+    /*    List<int> test111 = [1, 2, 3, 4];
     List<String> test222 = ['type1', 'type2', 'type3', 'type4'];
 
     List<int> test00 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
@@ -157,8 +161,9 @@ class _ConsumptionViewState extends State<ConsumptionView> {
     metersByType = Map.fromIterables(test000, test010);*/
 
     tags = Map.fromIterables(
-        widget.consumptionDataModel!.meters!.map((e) => e.tagId!).toList(),
-        widget.consumptionDataModel!.meters!.map((e) => e.tagName!).toList());
+      widget.consumptionDataModel!.meters!.map((e) => e.tagId!).toList(),
+      widget.consumptionDataModel!.meters!.map((e) => e.tagName!).toList(),
+    );
     getMeterByBuilding();
     super.initState();
   }
@@ -172,16 +177,24 @@ class _ConsumptionViewState extends State<ConsumptionView> {
       List<int> metersIdByType = [];
       List<int> metersId = [];
       if (buildingSelection.isNotEmpty) {
-        var buildingId = buildings.keys
-            .firstWhere((element) => buildings[element] == buildingSelection);
-        metersIdByBuilding = List<int>.from(metersByBuilding.keys
-            .where((element) => metersByBuilding[element] == buildingId));
+        var buildingId = buildings.keys.firstWhere(
+          (element) => buildings[element] == buildingSelection,
+        );
+        metersIdByBuilding = List<int>.from(
+          metersByBuilding.keys.where(
+            (element) => metersByBuilding[element] == buildingId,
+          ),
+        );
       }
       if (meterTypeSelection.isNotEmpty) {
-        var meterTypeId = meterTypes.keys
-            .firstWhere((element) => meterTypes[element] == meterTypeSelection);
-        metersIdByType = List<int>.from(metersByType.keys
-            .where((element) => metersByType[element] == meterTypeId));
+        var meterTypeId = meterTypes.keys.firstWhere(
+          (element) => meterTypes[element] == meterTypeSelection,
+        );
+        metersIdByType = List<int>.from(
+          metersByType.keys.where(
+            (element) => metersByType[element] == meterTypeId,
+          ),
+        );
       }
       if (metersIdByBuilding.isNotEmpty && metersIdByType.isNotEmpty) {
         //List<int> loop=metersIdByBuilding.length>metersIdByType.length? metersIdByBuilding:metersIdByType;
@@ -215,239 +228,252 @@ class _ConsumptionViewState extends State<ConsumptionView> {
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          SizedBox(
-              height: Responsive.isMobile(context)
-                  ? // AppSettings.userType == 1 ? 560:
-                  505 // 400
-                  : 280, // _size.height * 0.33,
-              // height: 200,
-              child: Flex(
-                direction: Responsive.isMobile(context)
-                    ? Axis.vertical
-                    : Axis.horizontal,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Flexible(
-                    fit: FlexFit.loose,
-                    flex: 48,
-                    child: Flex(
-                      direction: Axis.vertical,
-                      children: [
-                        /*AppSettings.userType == 1
+          EmsEntrance(
+            child: EmsPanel(
+              padding: const EdgeInsets.fromLTRB(12, 18, 12, 14),
+              child: SizedBox(
+                height: Responsive.isMobile(context)
+                    ? // AppSettings.userType == 1 ? 560:
+                      600 // 400
+                    : 300, // _size.height * 0.33,
+                // height: 200,
+                child: Flex(
+                  direction: Responsive.isMobile(context)
+                      ? Axis.vertical
+                      : Axis.horizontal,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Flexible(
+                      fit: FlexFit.loose,
+                      flex: 48,
+                      child: Flex(
+                        direction: Axis.vertical,
+                        children: [
+                          /*AppSettings.userType == 1
                             ? */
-                        Flexible(
-                          fit: FlexFit.loose,
-                          flex: 1,
-                          child: SimpleDropDown(
-                            stream: stream,
-                            onSelected: (value) {
-                              buildingSelection = value;
-                              // print(value);
-                              getMeterByBuilding();
-                              stream.add(2);
-                              setState(() {});
-                            },
+                          Flexible(
+                            fit: FlexFit.loose,
+                            flex: 1,
+                            child: SimpleDropDown(
+                              stream: stream,
+                              onSelected: (value) {
+                                buildingSelection = value;
+                                // print(value);
+                                getMeterByBuilding();
+                                stream.add(2);
+                                setState(() {});
+                              },
 
-                            enable: !useTags,
-                            defaultText: StringsManager.select_item.tr(),
-                            label: StringsManager.building.tr(),
-                            //isCentered: false,
-                            // defaultText: "Choose category",
-                            // selectedItem: buildings.values.first,
-                            items: buildings.values.toList(),
+                              enable: !useTags,
+                              defaultText: StringsManager.select_item.tr(),
+                              label: StringsManager.building.tr(),
+                              //isCentered: false,
+                              // defaultText: "Choose category",
+                              // selectedItem: buildings.values.first,
+                              items: buildings.values.toList(),
+                            ),
                           ),
-                        ),
-                        //: const SizedBox(),
-                        Flexible(
-                          fit: FlexFit.loose,
-                          flex: 1,
-                          child: SimpleDropDown(
-                            stream: stream,
-                            onSelected: (value) {
-                              meterTypeSelection = value;
-                              getMeterByBuilding();
-                              stream.add(2);
-                              // print(value);
-                            },
-                            enable: !useTags,
-                            defaultText: StringsManager.select_item.tr(),
-                            label: StringsManager.meter_type.tr(),
-                            //isCentered: false,
-                            // defaultText: "Choose category",
-                            items: meterTypes.values.toList(),
+                          //: const SizedBox(),
+                          Flexible(
+                            fit: FlexFit.loose,
+                            flex: 1,
+                            child: SimpleDropDown(
+                              stream: stream,
+                              onSelected: (value) {
+                                meterTypeSelection = value;
+                                getMeterByBuilding();
+                                stream.add(2);
+                                // print(value);
+                              },
+                              enable: !useTags,
+                              defaultText: StringsManager.select_item.tr(),
+                              label: StringsManager.meter_type.tr(),
+                              //isCentered: false,
+                              // defaultText: "Choose category",
+                              items: meterTypes.values.toList(),
+                            ),
                           ),
-                        ),
-                        Flexible(
-                          fit: FlexFit.loose,
-                          flex: 1,
-                          child: SimpleDropDown(
-                            stream: stream,
-                            onSelected: (value) {
-                              // print(value);
-                              meterIdsSelection = [];
+                          Flexible(
+                            fit: FlexFit.loose,
+                            flex: 1,
+                            child: SimpleDropDown(
+                              stream: stream,
+                              onSelected: (value) {
+                                // print(value);
+                                meterIdsSelection = [];
 
-                              meterIdsSelection.add(meters.keys.firstWhere(
-                                  (element) => meters[element] == value));
-                              setState(() {});
-                            },
-                            enable: !useTags,
-                            defaultText: StringsManager.select_item.tr(),
-                            label: StringsManager.meter.tr(),
-                            //isCentered: false,
-                            // defaultText: "Choose category",
-                            items: meterByBuilding,
+                                meterIdsSelection.add(
+                                  meters.keys.firstWhere(
+                                    (element) => meters[element] == value,
+                                  ),
+                                );
+                                setState(() {});
+                              },
+                              enable: !useTags,
+                              defaultText: StringsManager.select_item.tr(),
+                              label: StringsManager.meter.tr(),
+                              //isCentered: false,
+                              // defaultText: "Choose category",
+                              items: meterByBuilding,
+                            ),
                           ),
-                        ),
-                        //AppSettings.userType == 1 ?
-                        Flexible(
-                          flex: 1,
-                          fit: FlexFit.loose,
-                          child: Flex(
-                            direction: Axis.vertical,
-                            children: [
-                              Flexible(
-                                flex: 10,
-                                fit: FlexFit.loose,
-                                child: CheckboxListTile(
-                                  title: Transform.translate(
+                          //AppSettings.userType == 1 ?
+                          Flexible(
+                            flex: 1,
+                            fit: FlexFit.loose,
+                            child: Flex(
+                              direction: Axis.vertical,
+                              children: [
+                                Flexible(
+                                  flex: 10,
+                                  fit: FlexFit.loose,
+                                  child: CheckboxListTile(
+                                    title: Transform.translate(
                                       offset: const Offset(-20, 0),
-                                      child:  Text(
-                                        StringsManager.tags.tr(),
-                                      )),
-                                  visualDensity: const VisualDensity(
-                                      horizontal: -2, vertical: -4),
-                                  value: useTags,
-                                  contentPadding: EdgeInsets.zero,
-                                  onChanged: (newValue) {
-                                    setState(() {
-                                      useTags = newValue!;
-                                    });
-                                  },
-                                  controlAffinity: ListTileControlAffinity
-                                      .leading, //  <-- leading Checkbox
+                                      child: Text(StringsManager.tags.tr()),
+                                    ),
+                                    visualDensity: const VisualDensity(
+                                      horizontal: -2,
+                                      vertical: -4,
+                                    ),
+                                    value: useTags,
+                                    contentPadding: EdgeInsets.zero,
+                                    onChanged: (newValue) {
+                                      setState(() {
+                                        useTags = newValue!;
+                                      });
+                                    },
+                                    controlAffinity: ListTileControlAffinity
+                                        .leading, //  <-- leading Checkbox
+                                  ),
                                 ),
-                              ),
-                              Flexible(
-                                fit: FlexFit.loose,
-                                flex: Responsive.isMobile(context) ? 8 : 11,
-                                child: SimpleDropDown(
-                                  stream: stream,
-                                  onSelected: (value) {
-                                    // print(value);
+                                Flexible(
+                                  fit: FlexFit.loose,
+                                  flex: Responsive.isMobile(context) ? 8 : 11,
+                                  child: SimpleDropDown(
+                                    stream: stream,
+                                    onSelected: (value) {
+                                      // print(value);
 
-                                    meterIdsSelection = [];
+                                      meterIdsSelection = [];
 
-                                    tagIdSelection = tags.keys.firstWhere(
-                                        (element) => tags[element] == value);
+                                      tagIdSelection = tags.keys.firstWhere(
+                                        (element) => tags[element] == value,
+                                      );
 
-                                    for (var element in widget
-                                        .consumptionDataModel!.meters!) {
-                                      if (element.tagId == tagIdSelection) {
-                                        meterIdsSelection.add(element.id!);
+                                      for (var element
+                                          in widget
+                                              .consumptionDataModel!
+                                              .meters!) {
+                                        if (element.tagId == tagIdSelection) {
+                                          meterIdsSelection.add(element.id!);
+                                        }
                                       }
-                                    }
-                                  },
-                                  enable: useTags,
-                                  defaultText: StringsManager.select_item.tr(),
-                                  items: tags.values.toList(),
+                                    },
+                                    enable: useTags,
+                                    defaultText: StringsManager.select_item
+                                        .tr(),
+                                    items: tags.values.toList(),
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        )
-                        /*: (!Responsive.isMobile(context))
+                          /*: (!Responsive.isMobile(context))
                                 ? getCharButtons()
                                 : const SizedBox()*/
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  Flexible(
-                    fit: FlexFit.loose,
-                    flex: (/*AppSettings.userType == 1 ||*/
-                            !Responsive.isMobile(context))
-                        ? 48
-                        : 51, //28,
-                    child: Flex(
-                      direction: Axis.vertical,
-                      children: [
-                        Flexible(
-                          fit: FlexFit.loose,
-                          flex: 1,
-                          child: SimpleDataTimePicker(
-                            textEditingController:
-                                startDateTimeTextEditingController,
-                            onSelected: (value) {
-                              if (value != null) {
-                                startDate = value.toIso8601String();
-                                startDateTime = value;
-                                enableEndDateTime = true;
-                                endDateTime =
-                                    value.add(const Duration(days: 1));
-                                endDateTimeTextEditingController.clear();
-                              }
+                    Flexible(
+                      fit: FlexFit.loose,
+                      flex:
+                          ( /*AppSettings.userType == 1 ||*/ !Responsive.isMobile(
+                            context,
+                          ))
+                          ? 48
+                          : 51, //28,
+                      child: Flex(
+                        direction: Axis.vertical,
+                        children: [
+                          Flexible(
+                            fit: FlexFit.loose,
+                            flex: 1,
+                            child: SimpleDataTimePicker(
+                              textEditingController:
+                                  startDateTimeTextEditingController,
+                              onSelected: (value) {
+                                if (value != null) {
+                                  startDate = value.toIso8601String();
+                                  startDateTime = value;
+                                  enableEndDateTime = true;
+                                  endDateTime = value.add(
+                                    const Duration(days: 1),
+                                  );
+                                  endDateTimeTextEditingController.clear();
+                                }
 
-                              setState(() {});
-                            },
-                            defaultText: StringsManager.select_item.tr(),
-                            label: StringsManager.start_date_time.tr(),
-                            startDatetime: DateTime(2022),
-                            endDatetime: DateTime(2050),
+                                setState(() {});
+                              },
+                              defaultText: StringsManager.select_item.tr(),
+                              label: StringsManager.start_date_time.tr(),
+                              startDatetime: DateTime(2022),
+                              endDatetime: DateTime(2050),
 
-                            //isCentered: false,
-                            // defaultText: "Choose category",
+                              //isCentered: false,
+                              // defaultText: "Choose category",
+                            ),
                           ),
-                        ),
-                        Flexible(
-                          fit: FlexFit.loose,
-                          flex: 1,
-                          child: SimpleDataTimePicker(
-                            onSelected: (value) {
-                              // print(value);
-                              if (value != null) {
-                                endDate = value.toIso8601String();
-                                endDateTime = value;
-                                enableDateGroup = true;
-                              }
-                              setState(() {});
-                            },
-                            defaultText: StringsManager.select_item.tr(),
-                            label: StringsManager.end_date_time.tr(),
-                            startDatetime: startDateTime,
-                            endDatetime: DateTime(2050),
-                            initialDate: startDateTime,
-                            enable: enableEndDateTime,
-                            textEditingController:
-                                endDateTimeTextEditingController,
-                            //isCentered: false,
-                            // defaultText: "Choose category",
+                          Flexible(
+                            fit: FlexFit.loose,
+                            flex: 1,
+                            child: SimpleDataTimePicker(
+                              onSelected: (value) {
+                                // print(value);
+                                if (value != null) {
+                                  endDate = value.toIso8601String();
+                                  endDateTime = value;
+                                  enableDateGroup = true;
+                                }
+                                setState(() {});
+                              },
+                              defaultText: StringsManager.select_item.tr(),
+                              label: StringsManager.end_date_time.tr(),
+                              startDatetime: startDateTime,
+                              endDatetime: DateTime(2050),
+                              initialDate: startDateTime,
+                              enable: enableEndDateTime,
+                              textEditingController:
+                                  endDateTimeTextEditingController,
+                              //isCentered: false,
+                              // defaultText: "Choose category",
+                            ),
                           ),
-                        ),
-                        const SizedBox(
-                          height: 0,
-                        ),
-                        Flexible(
-                          fit: FlexFit.loose,
-                          flex: 1,
-                          child: SimpleDropDown(
-                            stream: stream,
-                            enable: enableDateGroup,
-                            onSelected: (value) {
-                              // print(value);
-                              dateIDGroup = getDateIdGroup(value);
-                              setState(() {});
-                            },
-                            defaultText: StringsManager.select_item.tr(),
-                            label: StringsManager.date_group.tr(),
-                            //isCentered: false,
-                            // defaultText: "Choose category",
-                            items: getGroupType(),
+                          const SizedBox(height: 0),
+                          Flexible(
+                            fit: FlexFit.loose,
+                            flex: 1,
+                            child: SimpleDropDown(
+                              stream: stream,
+                              enable: enableDateGroup,
+                              onSelected: (value) {
+                                // print(value);
+                                dateIDGroup = getDateIdGroup(value);
+                                setState(() {});
+                              },
+                              defaultText: StringsManager.select_item.tr(),
+                              label: StringsManager.date_group.tr(),
+                              //isCentered: false,
+                              // defaultText: "Choose category",
+                              items: getGroupType(),
+                            ),
                           ),
-                        ),
-                        Flexible(
+                          Flexible(
                             fit: FlexFit.tight,
                             flex: 1,
-                            child: getCharButtons()),
-                        /*(AppSettings.userType == 1 ||
+                            child: getCharButtons(),
+                          ),
+                          /*(AppSettings.userType == 1 ||
                                 Responsive.isMobile(context))
                             ? Flexible(
                                 fit: FlexFit.tight,
@@ -455,51 +481,67 @@ class _ConsumptionViewState extends State<ConsumptionView> {
                                 child: getCharButtons(),
                               )
                             : const SizedBox(),*/
-                      ],
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          BlocBuilder(
+            bloc: BlocProvider.of<ConsumptionBloc>(context),
+            builder: (context, state) {
+              if (state is ConsumptionLoading) {
+                return const LoaderWidget();
+              } else if (state is ConsumptionLoadError) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: SimpleErrorWidget(
+                    type: state.error.errorType,
+                    body: state.error.msg,
+                    backgroundColor: Colors.transparent,
+                    textColor: Colors.redAccent,
+                    canClose: false,
+                  ),
+                );
+              } else if (state is MeterConsumptionLoaded) {
+                Map<String, double> graph = <String, double>{};
+                graph = Map.fromIterables(
+                  state.meterConsumptionModel!.graph!.details!.map(
+                    (e) => e.date!,
+                  ),
+                  state.meterConsumptionModel!.graph!.details!.map(
+                    (e) => e.value!,
+                  ),
+                );
+                return EmsEntrance(
+                  key: ValueKey(state.meterConsumptionModel),
+                  child: EmsPanel(
+                    padding: const EdgeInsets.all(12),
+                    child: SizedBox(
+                      height: 400, //_size.height * 0.38,
+                      child: ColumnChart(
+                        benchmark: _getBenchmark(
+                          state.meterConsumptionModel!.benchmark!,
+                          dateIDGroup,
+                        ),
+                        title:
+                            state.meterConsumptionModel!.graph!.graphName ?? "",
+                        data: graph,
+                        xAxisTitle:
+                            state.meterConsumptionModel!.graph!.unit ?? "",
+                      ),
                     ),
                   ),
-                ],
-              )),
-          BlocBuilder(
-              bloc: BlocProvider.of<ConsumptionBloc>(context),
-              builder: (context, state) {
-                if (state is ConsumptionLoading) {
-                  return const LoaderWidget();
-                } else if (state is ConsumptionLoadError) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: SimpleErrorWidget(
-                      type: state.error.errorType,
-                      body: state.error.msg,
-                      backgroundColor: Colors.transparent,
-                      textColor: Colors.redAccent,
-                      canClose: false,
-                    ),
-                  );
-                } else if (state is MeterConsumptionLoaded) {
-                  Map<String, double> graph = <String, double>{};
-                  graph = Map.fromIterables(
-                      state.meterConsumptionModel!.graph!.details!
-                          .map((e) => e.date!),
-                      state.meterConsumptionModel!.graph!.details!
-                          .map((e) => e.value!));
-                  return SizedBox(
-                    height: 400, //_size.height * 0.38,
-                    child: ColumnChart(
-                      benchmark: _getBenchmark(
-                          state.meterConsumptionModel!.benchmark!, dateIDGroup),
-                      title:
-                          state.meterConsumptionModel!.graph!.graphName ?? "",
-                      data: graph,
-                      xAxisTitle:
-                          state.meterConsumptionModel!.graph!.unit ?? "",
-                    ),
-                  );
-                } else {
-                  return const SizedBox();
-                }
-              }),
-/*          Responsive(
+                );
+              } else {
+                return const SizedBox();
+              }
+            },
+          ),
+          /*          Responsive(
             mobile: ConsumptionScreenGridView(
               crossAxisCount: _size.width < 650 ? 1 : 2,
               childAspectRatio: _size.width < 650 ? 4 : 3,
@@ -523,7 +565,7 @@ class _ConsumptionViewState extends State<ConsumptionView> {
 
   Widget getCharButtons() {
     return Padding(
-      padding: const EdgeInsets.only(top: 25.0, left: 8.8),
+      padding: const EdgeInsetsDirectional.only(top: 22.0, start: 8.0),
       child: Row(
         children: [
           BlocBuilder(
@@ -532,16 +574,8 @@ class _ConsumptionViewState extends State<ConsumptionView> {
               if (state is ConsumptionLoading) {
                 return ElevatedButton(
                   onPressed: () {},
-                  style: ButtonStyle(
-                      backgroundColor:
-                          MaterialStateProperty.all<Color>(Colors.grey)),
-                  child: Text(
-                    StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                        color: Colors.white,
-                        // fontWeight: FontWeight.bold,
-                        fontSize: 18),
-                  ),
+                  style: EmsButtons.solid(EmsColors.lineStrong),
+                  child: Text(StringsManager.view_data.tr()),
                 );
               } else {
                 return ElevatedButton(
@@ -552,40 +586,41 @@ class _ConsumptionViewState extends State<ConsumptionView> {
                         startDate.isNotEmpty &&
                         endDate.isNotEmpty) {
                       BlocProvider.of<ConsumptionBloc>(context).add(
-                          FetchMeterConsumptionData(
-                              meterConsumptionModel: ConsumptionModel(
-                                  meterIds: (meterIdsSelection.isEmpty)
-                                      ? [0]
-                                      : meterIdsSelection,
-                                  tagId: useTags ? tagIdSelection : 0,
-                                  dateGroup: dateIDGroup,
-                                  date1: startDate,
-                                  date2: endDate)));
+                        FetchMeterConsumptionData(
+                          meterConsumptionModel: ConsumptionModel(
+                            meterIds: (meterIdsSelection.isEmpty)
+                                ? [0]
+                                : meterIdsSelection,
+                            tagId: useTags ? tagIdSelection : 0,
+                            dateGroup: dateIDGroup,
+                            date1: startDate,
+                            date2: endDate,
+                          ),
+                        ),
+                      );
                     } else {
                       ScaffoldMessenger.of(context).removeCurrentSnackBar();
-                      ScaffoldMessenger.of(context).showSnackBar( SnackBar(
-                        behavior: SnackBarBehavior.floating,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.all(Radius.circular(5))),
-                        duration: Duration(milliseconds: 2000),
-                        content: Text(StringsManager.please_enter_all_required_information.tr()),
-                      ));
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          behavior: SnackBarBehavior.floating,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(5)),
+                          ),
+                          duration: Duration(milliseconds: 2000),
+                          content: Text(
+                            StringsManager.please_enter_all_required_information
+                                .tr(),
+                          ),
+                        ),
+                      );
                     }
                   },
-                  child: Text(
-                    StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                        color: Colors.white,
-                        // fontWeight: FontWeight.bold,
-                        fontSize: 18),
-                  ),
+                  child: Text(StringsManager.view_data.tr()),
                 );
               }
             },
           ),
-          const SizedBox(
-            width: 15,
-          ),
+          const SizedBox(width: 10),
           ElevatedButton(
             onPressed: () {
               stream.add(1);
@@ -594,17 +629,9 @@ class _ConsumptionViewState extends State<ConsumptionView> {
               useTags = false;
               setState(() {});
             },
-            style: ButtonStyle(
-                backgroundColor:
-                    MaterialStateProperty.all<Color>(Colors.redAccent)),
-            child: Text(
-              StringsManager.reset.tr(),
-              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                  color: Colors.white,
-                  // fontWeight: FontWeight.bold,
-                  fontSize: 18),
-            ),
-          )
+            style: EmsButtons.soft(EmsColors.danger),
+            child: Text(StringsManager.reset.tr()),
+          ),
         ],
       ),
     );
@@ -613,25 +640,40 @@ class _ConsumptionViewState extends State<ConsumptionView> {
   List<String> getGroupType() {
     if (endDateTime.difference(startDateTime).inDays < 6) {
       stream.add(2);
-      return  [StringsManager.hourly.tr(), StringsManager.daily.tr(), StringsManager.weekly.tr(), StringsManager.monthly.tr(), StringsManager.yearly.tr()];
+      return [
+        StringsManager.hourly.tr(),
+        StringsManager.daily.tr(),
+        StringsManager.weekly.tr(),
+        StringsManager.monthly.tr(),
+        StringsManager.yearly.tr(),
+      ];
     }
 
     if (endDateTime.difference(startDateTime).inDays < 100) {
       stream.add(2);
-      return  [StringsManager.daily.tr(), StringsManager.weekly.tr(), StringsManager.monthly.tr(), StringsManager.yearly.tr()];
+      return [
+        StringsManager.daily.tr(),
+        StringsManager.weekly.tr(),
+        StringsManager.monthly.tr(),
+        StringsManager.yearly.tr(),
+      ];
     }
 
     if (endDateTime.difference(startDateTime).inDays < 700) {
       stream.add(2);
-      return [StringsManager.weekly.tr(), StringsManager.monthly.tr(), StringsManager.yearly.tr()];
+      return [
+        StringsManager.weekly.tr(),
+        StringsManager.monthly.tr(),
+        StringsManager.yearly.tr(),
+      ];
     }
 
     if (endDateTime.difference(startDateTime).inDays < 2940) {
       stream.add(2);
-      return [ StringsManager.monthly.tr(), StringsManager.yearly.tr()];
+      return [StringsManager.monthly.tr(), StringsManager.yearly.tr()];
     }
     stream.add(2);
-    return [ StringsManager.yearly.tr()];
+    return [StringsManager.yearly.tr()];
   }
 
   int getDateIdGroup(String value) {

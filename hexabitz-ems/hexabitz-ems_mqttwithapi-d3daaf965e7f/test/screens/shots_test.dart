@@ -73,6 +73,24 @@ void main() {
     });
   }
 
+  testWidgets('analysis open section', (tester) async {
+    await openApp(tester);
+    await go(tester, AppRoutes.ANALYSIS_PAGE);
+    await tester.tap(find.text('Two Dates consumption compare'));
+    await settle(tester, const Duration(milliseconds: 1400));
+    await shoot(tester, 'desktop_analysis_open');
+  });
+
+  testWidgets('permissions open role', (tester) async {
+    await openApp(tester);
+    await go(tester, AppRoutes.PERMISSIONS_PAGE);
+    await tester.tap(find.text('Operator'));
+    await settle(tester, const Duration(milliseconds: 900));
+    await tester.tap(find.text('Meter:'));
+    await settle(tester, const Duration(milliseconds: 900));
+    await shoot(tester, 'desktop_permissions_open');
+  });
+
   testWidgets('desktop dashboard arabic', (tester) async {
     await openApp(tester, locale: const Locale('ar', 'SA'));
     await shoot(tester, 'desktop_dashboard_ar');

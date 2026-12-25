@@ -16,17 +16,17 @@ class UserLoaded extends UserState {
   final BuildingsModel? buildingsModel;
   final ApartmentsModel? apartmentsModel;
 
-  UserLoaded(
-      {this.usersModel,
-      this.buildingsModel,
-      this.apartmentsModel,
-      int rebuildNUmber = 0})
-      : super(rebuildNUmber: rebuildNUmber);
+  UserLoaded({
+    this.usersModel,
+    this.buildingsModel,
+    this.apartmentsModel,
+    int rebuildNUmber = 0,
+  }) : super(rebuildNUmber: rebuildNUmber);
 }
 
 class UserLoadError extends UserState {
   final BaseError error;
 
   UserLoadError({required this.error, int rebuildNUmber = 0})
-      : super(rebuildNUmber: rebuildNUmber);
+    : super(rebuildNUmber: rebuildNUmber);
 }

@@ -1,3 +1,5 @@
+import 'package:ems/core/design/ems_tokens.dart';
+import 'package:ems/core/design/ems_buttons.dart';
 import 'package:ems/core/design/ems_scaffold.dart';
 import 'dart:convert';
 import 'package:auto_size_text/auto_size_text.dart';
@@ -93,9 +95,7 @@ class _CurrentReportViewState extends State<CurrentReportView> {
                     /* SizedBox(
                       //width: 150.h,
                       child: ElevatedButton(
-                        style: ButtonStyle(
-                            backgroundColor: MaterialStateColor.resolveWith(
-                                (states) => Colors.blue)),
+                        style: EmsButtons.solid(EmsColors.brandDeep),
                         onPressed: () {
                           onWebViewCreated:
                           (WebViewController webViewController) {
@@ -117,9 +117,7 @@ class _CurrentReportViewState extends State<CurrentReportView> {
                     SizedBox(
                       //width: 150.h,
                       child: ElevatedButton(
-                        style: ButtonStyle(
-                            backgroundColor: MaterialStateColor.resolveWith(
-                                (states) => Colors.orange /*Colors.red*/)),
+                        style: EmsButtons.solid(EmsColors.warning),
                         onPressed: () async {
                           ReportFileModel report =
                               await reporting.savePDF(context);
@@ -159,9 +157,7 @@ class _CurrentReportViewState extends State<CurrentReportView> {
                     SizedBox(
                       //width: 150.h,
                       child: ElevatedButton(
-                        style: ButtonStyle(
-                            backgroundColor: MaterialStateColor.resolveWith(
-                                (states) => Colors.blue)),
+                        style: EmsButtons.solid(EmsColors.brandDeep),
                         onPressed: () {
                           reporting.removeReport();
                           SmartDialog.showLoading(
@@ -184,9 +180,7 @@ class _CurrentReportViewState extends State<CurrentReportView> {
 /*                    SizedBox(
                       //width: 150.h,
                       child: ElevatedButton(
-                        style: ButtonStyle(
-                            backgroundColor: MaterialStateColor.resolveWith(
-                                (states) => Colors.orange)),
+                        style: EmsButtons.solid(EmsColors.warning),
                         onPressed: () {
                           Navigator.of(context)
                               .pushReplacementNamed(AppRoutes.DASHBOARD_PAGE);

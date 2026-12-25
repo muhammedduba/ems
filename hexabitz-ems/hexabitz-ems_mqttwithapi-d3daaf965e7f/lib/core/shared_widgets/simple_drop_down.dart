@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:ems/core/theme/app_colors.dart';
+import 'package:ems/core/design/ems_motion.dart';
+import 'package:ems/core/design/ems_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SimpleDropDown extends StatefulWidget {
@@ -71,9 +72,10 @@ class _SimpleDropDownState extends State<SimpleDropDown> {
       items.add(DropdownMenuItem(
           value: group,
           child: Padding(
-            padding: const EdgeInsets.only(left: 8),
+            padding: const EdgeInsetsDirectional.only(start: 6),
             child: Text(
               group,
+              overflow: TextOverflow.ellipsis,
             ),
           )));
     }
@@ -90,6 +92,9 @@ class _SimpleDropDownState extends State<SimpleDropDown> {
 
   @override
   Widget build(BuildContext context) {
+    final hasLabel = widget.label?.isNotEmpty ?? false;
+    final enabled = widget.enable;
+    final textTheme = Theme.of(context).textTheme;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 8.0),
       child: Flex(
@@ -97,61 +102,58 @@ class _SimpleDropDownState extends State<SimpleDropDown> {
         mainAxisSize: MainAxisSize.min,
         direction: widget.isVertical ? Axis.vertical : Axis.horizontal,
         children: [
-          (widget.label?.isNotEmpty ?? false)
-              ? Flexible(
-                  flex: 1,
-                  fit: FlexFit.loose,
-                  child: Text(
-                    widget.label!,
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyLarge!
-                        .copyWith(fontWeight: FontWeight.bold, fontSize: 16),
-                    textAlign: TextAlign.left,
-                  ),
-                )
-              : const SizedBox(),
-          (widget.label?.isNotEmpty ?? false)
-              ? const SizedBox(
-                  width: 5,
-                )
-              : const SizedBox(),
+          if (hasLabel)
+            Flexible(
+              flex: 1,
+              fit: FlexFit.loose,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 6, right: 6),
+                child: Text(widget.label!, style: textTheme.labelMedium),
+              ),
+            ),
           Flexible(
             flex: 1,
             fit: FlexFit.loose,
-            child: SizedBox(
-              height: 30,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: widget.enable ? Colors.white : const Color(0xffcbcaca),
-                  border: Border.all(
-                      color: widget.enable ? Colors.black45 : Colors.grey),
+            child: AnimatedContainer(
+              duration: EmsMotion.base,
+              curve: EmsMotion.settle,
+              height: 44,
+              padding: const EdgeInsetsDirectional.only(start: 4, end: 6),
+              decoration: BoxDecoration(
+                color: enabled ? EmsColors.surfaceSunk : EmsColors.canvas,
+                borderRadius: EmsRadius.field,
+                border: Border.all(
+                    color: enabled ? EmsColors.line : EmsColors.line.withValues(alpha: .6)),
+              ),
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  elevation: 3,
+                  isExpanded: true,
+                  borderRadius: BorderRadius.circular(12),
+                  dropdownColor: EmsColors.surface,
+                  menuMaxHeight: 420,
+                  icon: Icon(Icons.expand_more_rounded,
+                      color: enabled ? EmsColors.muted : EmsColors.lineStrong),
+                  style: textTheme.bodyMedium?.copyWith(color: EmsColors.ink),
+                  hint: Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 6),
+                    child: Text(widget.defaultText,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.bodyMedium?.copyWith(
+                            color: enabled
+                                ? EmsColors.faint
+                                : EmsColors.lineStrong)),
+                  ),
+                  value: _currentGroup,
+                  items: _dropDownMenuItems,
+                  onChanged: enabled
+                      ? (selectedValue) {
+                          String val = selectedValue.toString();
+                          widget.onSelected(val);
+                          changedDropDownItem(val);
+                        }
+                      : null,
                 ),
-                child: DropdownButton(
-                    elevation: 5,
-                    alignment: AlignmentDirectional.center,
-                    hint: (widget.selectedItem?.isNotEmpty ?? false)
-                        ? null
-                        : Padding(
-                            padding: const EdgeInsets.only(right: 50, left: 8),
-                            child: Text(widget.defaultText,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge!
-                                    .apply(color: AppColors.greyBlueBackground)
-                                    .copyWith(fontSize: 16)),
-                          ),
-                    underline: const SizedBox(),
-                    value: _currentGroup,
-                    items: _dropDownMenuItems,
-                    isExpanded: true,
-                    onChanged: widget.enable
-                        ? (selectedValue) {
-                            String val = selectedValue.toString();
-                            widget.onSelected(val);
-                            changedDropDownItem(val);
-                          }
-                        : null),
               ),
             ),
           ),

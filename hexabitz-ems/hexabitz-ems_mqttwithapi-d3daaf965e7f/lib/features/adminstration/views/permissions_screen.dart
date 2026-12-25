@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_panel.dart';
 import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/credit_footer.dart';
@@ -28,38 +29,38 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
     return EmsScaffold(
       title: StringsManager.permissions.tr(),
       body: BlocProvider(
-          create: (context) => PermissionBloc()..add(FetchPermissionsData()),
-          child: Builder(
-            builder: (context) => BlocBuilder(
-              bloc: BlocProvider.of<PermissionBloc>(context),
-              builder: (context, state) {
-                if (state is PermissionLoading) {
-                  return const LoadingScreen();
-                } else if (state is PermissionLoaded) {
-                  if (state.rebuildNUmber == 1) {
-                    BlocProvider.of<PermissionBloc>(context)
-                        .add(FetchPermissionsData());
-                    return const SizedBox();
-                  }
-                  return PermissionsView(
-                    rolesModel: state.rolesModel!,
-                  );
-                } else if (state is PermissionLoadError) {
-                  return SimpleErrorWidget(
-                    type: state.error.errorType,
-                    body: state.error.msg,
-                    canClose: false,
-                    tryAgainFunction: () {
-                      BlocProvider.of<PermissionBloc>(context)
-                          .add(FetchPermissionsData());
-                    },
-                  );
+        create: (context) => PermissionBloc()..add(FetchPermissionsData()),
+        child: Builder(
+          builder: (context) => BlocBuilder(
+            bloc: BlocProvider.of<PermissionBloc>(context),
+            builder: (context, state) {
+              if (state is PermissionLoading) {
+                return const LoadingScreen();
+              } else if (state is PermissionLoaded) {
+                if (state.rebuildNUmber == 1) {
+                  BlocProvider.of<PermissionBloc>(
+                    context,
+                  ).add(FetchPermissionsData());
+                  return const SizedBox();
                 }
-                return const SizedBox();
-              },
-            ),
+                return PermissionsView(rolesModel: state.rolesModel!);
+              } else if (state is PermissionLoadError) {
+                return SimpleErrorWidget(
+                  type: state.error.errorType,
+                  body: state.error.msg,
+                  canClose: false,
+                  tryAgainFunction: () {
+                    BlocProvider.of<PermissionBloc>(
+                      context,
+                    ).add(FetchPermissionsData());
+                  },
+                );
+              }
+              return const SizedBox();
+            },
           ),
         ),
+      ),
     );
   }
 }
@@ -83,98 +84,70 @@ class _PermissionsViewState extends State<PermissionsView> {
   Widget build(BuildContext context) {
     getScreenSize(context);
     return Padding(
-      padding:
-          EdgeInsets.only(bottom: 30.h, top: 10.h, left: 10.w, right: 10.w),
-      child: SizedBox(
-        child: DecoratedBox(
-          decoration: const BoxDecoration(
-            color: Colors.blue,
-            borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(4), topRight: Radius.circular(4)),
-          ),
-          child: Padding(
-            padding: EdgeInsets.only(top: 3.0.h),
-            child: SizedBox(
-              child: DecoratedBox(
-                decoration: const BoxDecoration(color: Colors.white),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
+      padding: EdgeInsets.only(
+        bottom: 30.h,
+        top: 10.h,
+        left: 10.w,
+        right: 10.w,
+      ),
+      child: EmsPanel(
+        title: StringsManager.permissions.tr(),
+        expandChild: true,
+        padding: const EdgeInsets.fromLTRB(16, 18, 16, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 10.0.w,
+                  vertical: 15.0.h,
+                ),
+                child: Flex(
+                  direction: Axis.vertical,
                   children: [
-                    Padding(
-                      padding:
-                          EdgeInsets.symmetric(vertical: 8.h, horizontal: 5.w),
-                      child: Text(
-                        StringsManager.permissions.tr(),
-                        style: TextStyle(
-                            color: Colors.blue,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 20.0),
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 4.0.w),
-                      child: const Divider(color: Colors.black26),
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 10.0.w, vertical: 15.0.h),
-                        child: Flex(
-                          direction: Axis.vertical,
-                          children: [
-                            Flexible(
-                              flex: 1,
-                              child: Flex(
-                                direction: Axis.horizontal,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Flexible(
-                                    flex:
-                                        Responsive.isMobile(context) ? 100 : 1,
-                                    child: SingleChildScrollView(
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: widget.rolesModel.result!
-                                            .map((e) => Column(
-                                                  children: [
-                                                    PermissionsExpansionTile(
-                                                        roleModel: e,
-                                                        leading: const Icon(Icons
-                                                            .admin_panel_settings_outlined),
-                                                        title:
-                                                            e.roleName ?? '-'),
-                                                    widget.rolesModel.result!
-                                                                .last !=
-                                                            e
-                                                        ? const Divider(
-                                                            color:
-                                                                Colors.black12,
-                                                          )
-                                                        : const SizedBox(),
-                                                  ],
-                                                ))
-                                            .toList(),
+                    Flexible(
+                      flex: 1,
+                      child: Flex(
+                        direction: Axis.horizontal,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Flexible(
+                            flex: Responsive.isMobile(context) ? 100 : 1,
+                            child: SingleChildScrollView(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: widget.rolesModel.result!
+                                    .map(
+                                      (e) => Column(
+                                        children: [
+                                          PermissionsExpansionTile(
+                                            roleModel: e,
+                                            leading: const Icon(
+                                              Icons
+                                                  .admin_panel_settings_outlined,
+                                            ),
+                                            title: e.roleName ?? '-',
+                                          ),
+                                          widget.rolesModel.result!.last != e
+                                              ? const SizedBox(height: 8)
+                                              : const SizedBox(),
+                                        ],
                                       ),
-                                    ),
-                                  ),
-                                  const Flexible(
-                                    flex: 1,
-                                    child: SizedBox(),
-                                  )
-                                ],
+                                    )
+                                    .toList(),
                               ),
                             ),
-                          ],
-                        ),
+                          ),
+                          const Flexible(flex: 1, child: SizedBox()),
+                        ],
                       ),
                     ),
                   ],
                 ),
               ),
             ),
-          ),
+          ],
         ),
       ),
     );

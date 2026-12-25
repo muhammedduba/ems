@@ -1,3 +1,5 @@
+import 'package:ems/core/design/ems_tokens.dart';
+import 'package:ems/core/design/ems_panel.dart';
 import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/credit_footer.dart';
@@ -44,8 +46,9 @@ class ZoningDiagramScreen extends StatelessWidget {
                 return const LoadingScreen();
               } else if (state is ZoningDiagramLoaded) {
                 if (state.rebuildNUmber == 1) {
-                  BlocProvider.of<ZoningDiagramBloc>(context)
-                      .add(FetchZoningDiagramData());
+                  BlocProvider.of<ZoningDiagramBloc>(
+                    context,
+                  ).add(FetchZoningDiagramData());
                   return const SizedBox();
                 }
                 return ZoningDiagramView(
@@ -66,8 +69,9 @@ class ZoningDiagramScreen extends StatelessWidget {
                   body: state.error.msg,
                   canClose: false,
                   tryAgainFunction: () {
-                    BlocProvider.of<ZoningDiagramBloc>(context)
-                        .add(FetchZoningDiagramData());
+                    BlocProvider.of<ZoningDiagramBloc>(
+                      context,
+                    ).add(FetchZoningDiagramData());
                   },
                 );
               }
@@ -91,19 +95,19 @@ class ZoningDiagramView extends StatefulWidget {
   final DBsModel? dbsModel;
   final MDBsModel? mDBsModel;
   final SMDBsModel? smDBsModel;
-  const ZoningDiagramView(
-      {Key? key,
-      this.metersModel,
-      this.citiesModel,
-      this.buildingsModel,
-      this.apartmentsModel,
-      this.commonLocationsModel,
-      this.sectionsModel,
-      this.floorsModel,
-      this.dbsModel,
-      this.mDBsModel,
-      this.smDBsModel})
-      : super(key: key);
+  const ZoningDiagramView({
+    Key? key,
+    this.metersModel,
+    this.citiesModel,
+    this.buildingsModel,
+    this.apartmentsModel,
+    this.commonLocationsModel,
+    this.sectionsModel,
+    this.floorsModel,
+    this.dbsModel,
+    this.mDBsModel,
+    this.smDBsModel,
+  }) : super(key: key);
 
   @override
   State<ZoningDiagramView> createState() => _ZoningDiagramViewState();
@@ -173,10 +177,11 @@ class _ZoningDiagramViewState extends State<ZoningDiagramView> {
   // }
 
   void addDiagramLevelNodes(
-      List<dynamic> dataList,
-      List<ZoningDiagramNodeModel> outputList,
-      nodeType type,
-      String diagramMode) {
+    List<dynamic> dataList,
+    List<ZoningDiagramNodeModel> outputList,
+    nodeType type,
+    String diagramMode,
+  ) {
     for (var i = 0; i < dataList.length; i++) {
       String parentId = '0';
       if (type == nodeType.building) {
@@ -204,19 +209,22 @@ class _ZoningDiagramViewState extends State<ZoningDiagramView> {
           parentId = nodeType.db.toString() + dataList[i].dbId.toString();
         } else {
           if (dataList[i].apartmentId == null) {
-            parentId = nodeType.commonLocation.toString() +
+            parentId =
+                nodeType.commonLocation.toString() +
                 dataList[i].commonLocationId.toString();
           } else {
-            parentId = nodeType.apartment.toString() +
+            parentId =
+                nodeType.apartment.toString() +
                 dataList[i].apartmentId.toString();
           }
         }
       }
       var temp = ZoningDiagramNodeModel(
-          diagramNodeId: type.toString() + dataList[i].id.toString(),
-          nodeName: dataList[i].name,
-          parentId: parentId,
-          type: type);
+        diagramNodeId: type.toString() + dataList[i].id.toString(),
+        nodeName: dataList[i].name,
+        parentId: parentId,
+        type: type,
+      );
       outputList.add(temp);
     }
   }
@@ -251,24 +259,55 @@ class _ZoningDiagramViewState extends State<ZoningDiagramView> {
   void addDiagramNodes() {
     //getDimentions();
     emptyAll();
-    addDiagramLevelNodes(widget.citiesModel?.result ?? [], cityNodesList,
-        nodeType.city, StringsManager.physical_hierarchy.tr());
-    addDiagramLevelNodes(widget.buildingsModel?.result ?? [], buildingNodesList,
-        nodeType.building, StringsManager.physical_hierarchy.tr());
-    addDiagramLevelNodes(widget.floorsModel?.result ?? [], floorNodesList,
-        nodeType.floor, StringsManager.physical_hierarchy.tr());
-    addDiagramLevelNodes(widget.commonLocationsModel?.result ?? [],
-        commonLocationNodesList, nodeType.commonLocation, StringsManager.physical_hierarchy.tr());
-    addDiagramLevelNodes(widget.sectionsModel?.result ?? [], sectionNodesList,
-        nodeType.section, StringsManager.physical_hierarchy.tr());
-    addDiagramLevelNodes(widget.apartmentsModel?.result ?? [],
-        apartmentNodesList, nodeType.apartment, StringsManager.physical_hierarchy.tr());
-    addDiagramLevelNodes(widget.metersModel?.result ?? [], meterNodesList,
-        nodeType.meter, StringsManager.physical_hierarchy.tr());
+    addDiagramLevelNodes(
+      widget.citiesModel?.result ?? [],
+      cityNodesList,
+      nodeType.city,
+      StringsManager.physical_hierarchy.tr(),
+    );
+    addDiagramLevelNodes(
+      widget.buildingsModel?.result ?? [],
+      buildingNodesList,
+      nodeType.building,
+      StringsManager.physical_hierarchy.tr(),
+    );
+    addDiagramLevelNodes(
+      widget.floorsModel?.result ?? [],
+      floorNodesList,
+      nodeType.floor,
+      StringsManager.physical_hierarchy.tr(),
+    );
+    addDiagramLevelNodes(
+      widget.commonLocationsModel?.result ?? [],
+      commonLocationNodesList,
+      nodeType.commonLocation,
+      StringsManager.physical_hierarchy.tr(),
+    );
+    addDiagramLevelNodes(
+      widget.sectionsModel?.result ?? [],
+      sectionNodesList,
+      nodeType.section,
+      StringsManager.physical_hierarchy.tr(),
+    );
+    addDiagramLevelNodes(
+      widget.apartmentsModel?.result ?? [],
+      apartmentNodesList,
+      nodeType.apartment,
+      StringsManager.physical_hierarchy.tr(),
+    );
+    addDiagramLevelNodes(
+      widget.metersModel?.result ?? [],
+      meterNodesList,
+      nodeType.meter,
+      StringsManager.physical_hierarchy.tr(),
+    );
   }
 
-  void addGraphLevelEdges(Graph graph, List<ZoningDiagramNodeModel> parentLevel,
-      List<ZoningDiagramNodeModel> childLevel) {
+  void addGraphLevelEdges(
+    Graph graph,
+    List<ZoningDiagramNodeModel> parentLevel,
+    List<ZoningDiagramNodeModel> childLevel,
+  ) {
     for (var i = 0; i < parentLevel.length; i++) {
       for (var j = 0; j < childLevel.length; j++) {
         if (childLevel[j].parentId == parentLevel[i].diagramNodeId) {
@@ -281,68 +320,116 @@ class _ZoningDiagramViewState extends State<ZoningDiagramView> {
   void addGraphEdges() {
     addGraphLevelEdges(physicalHierarchyGraph, root, cityNodesList);
     addGraphLevelEdges(
-        physicalHierarchyGraph, cityNodesList, buildingNodesList);
+      physicalHierarchyGraph,
+      cityNodesList,
+      buildingNodesList,
+    );
     addGraphLevelEdges(
-        physicalHierarchyGraph, buildingNodesList, floorNodesList);
+      physicalHierarchyGraph,
+      buildingNodesList,
+      floorNodesList,
+    );
     addGraphLevelEdges(
-        physicalHierarchyGraph, buildingNodesList, commonLocationNodesList);
+      physicalHierarchyGraph,
+      buildingNodesList,
+      commonLocationNodesList,
+    );
     addGraphLevelEdges(
-        physicalHierarchyGraph, floorNodesList, sectionNodesList);
+      physicalHierarchyGraph,
+      floorNodesList,
+      sectionNodesList,
+    );
     addGraphLevelEdges(
-        physicalHierarchyGraph, sectionNodesList, apartmentNodesList);
+      physicalHierarchyGraph,
+      sectionNodesList,
+      apartmentNodesList,
+    );
     addGraphLevelEdges(
-        physicalHierarchyGraph, apartmentNodesList, meterNodesList);
+      physicalHierarchyGraph,
+      apartmentNodesList,
+      meterNodesList,
+    );
     addGraphLevelEdges(
-        physicalHierarchyGraph, commonLocationNodesList, meterNodesList);
+      physicalHierarchyGraph,
+      commonLocationNodesList,
+      meterNodesList,
+    );
   }
 
   void addMDBDiagramNodes() {
     //getDimentions();
     emptyAll();
-    addDiagramLevelNodes(widget.citiesModel?.result ?? [], cityNodesList,
-        nodeType.city, StringsManager.electrical_hierarchy.tr());
-    addDiagramLevelNodes(widget.buildingsModel?.result ?? [], buildingNodesList,
-        nodeType.building, StringsManager.electrical_hierarchy.tr());
-    addDiagramLevelNodes(widget.mDBsModel?.result ?? [], mdbNodesList,
-        nodeType.mdb, StringsManager.electrical_hierarchy.tr());
-    addDiagramLevelNodes(widget.smDBsModel?.result ?? [], smdbNodesList,
-        nodeType.smdb, StringsManager.electrical_hierarchy.tr());
-    addDiagramLevelNodes(widget.dbsModel?.result ?? [], dbNodesList,
-        nodeType.db, StringsManager.electrical_hierarchy.tr());
-    addDiagramLevelNodes(widget.metersModel?.result ?? [], mdbMeterNodesList,
-        nodeType.meter, StringsManager.electrical_hierarchy.tr());
+    addDiagramLevelNodes(
+      widget.citiesModel?.result ?? [],
+      cityNodesList,
+      nodeType.city,
+      StringsManager.electrical_hierarchy.tr(),
+    );
+    addDiagramLevelNodes(
+      widget.buildingsModel?.result ?? [],
+      buildingNodesList,
+      nodeType.building,
+      StringsManager.electrical_hierarchy.tr(),
+    );
+    addDiagramLevelNodes(
+      widget.mDBsModel?.result ?? [],
+      mdbNodesList,
+      nodeType.mdb,
+      StringsManager.electrical_hierarchy.tr(),
+    );
+    addDiagramLevelNodes(
+      widget.smDBsModel?.result ?? [],
+      smdbNodesList,
+      nodeType.smdb,
+      StringsManager.electrical_hierarchy.tr(),
+    );
+    addDiagramLevelNodes(
+      widget.dbsModel?.result ?? [],
+      dbNodesList,
+      nodeType.db,
+      StringsManager.electrical_hierarchy.tr(),
+    );
+    addDiagramLevelNodes(
+      widget.metersModel?.result ?? [],
+      mdbMeterNodesList,
+      nodeType.meter,
+      StringsManager.electrical_hierarchy.tr(),
+    );
   }
 
   void addMDBGraphEdges() {
     addGraphLevelEdges(electricalHierarchyGraph, root, cityNodesList);
     addGraphLevelEdges(
-        electricalHierarchyGraph, cityNodesList, buildingNodesList);
+      electricalHierarchyGraph,
+      cityNodesList,
+      buildingNodesList,
+    );
     addGraphLevelEdges(
-        electricalHierarchyGraph, buildingNodesList, mdbNodesList);
+      electricalHierarchyGraph,
+      buildingNodesList,
+      mdbNodesList,
+    );
     addGraphLevelEdges(electricalHierarchyGraph, mdbNodesList, smdbNodesList);
     addGraphLevelEdges(electricalHierarchyGraph, smdbNodesList, dbNodesList);
     addGraphLevelEdges(
-        electricalHierarchyGraph, dbNodesList, mdbMeterNodesList);
+      electricalHierarchyGraph,
+      dbNodesList,
+      mdbMeterNodesList,
+    );
   }
 
   GraphView getGraph(Graph graph, dynamic builder) {
     return GraphView(
       graph: graph,
-      algorithm: BuchheimWalkerAlgorithm(
-        builder,
-        TreeEdgeRenderer(builder),
-      ),
+      algorithm: BuchheimWalkerAlgorithm(builder, TreeEdgeRenderer(builder)),
       paint: Paint()
-        ..color = Colors.green
-        ..strokeWidth = 1
+        ..color = EmsColors.lineStrong
+        ..strokeWidth = 1.4
         ..style = PaintingStyle.stroke,
       builder: (Node node) {
         var a = node.key!.value as ZoningDiagramNodeIdModel;
 
-        return DiagramCell(
-          cellName: a.name,
-          cellType: a.type,
-        );
+        return DiagramCell(cellName: a.name, cellType: a.type);
       },
     );
   }
@@ -357,11 +444,14 @@ class _ZoningDiagramViewState extends State<ZoningDiagramView> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    root.add(ZoningDiagramNodeModel(
+    root.add(
+      ZoningDiagramNodeModel(
         diagramNodeId: '0',
         nodeName: '_',
         type: nodeType.non,
-        parentId: '_'));
+        parentId: '_',
+      ),
+    );
     electricalHierarchyGraph.addNode(root[0].diagramNode);
     physicalHierarchyGraph.addNode(root[0].diagramNode);
     addMDBDiagramNodes();
@@ -385,112 +475,43 @@ class _ZoningDiagramViewState extends State<ZoningDiagramView> {
   Widget build(BuildContext context) {
     getScreenSize(context);
     return Padding(
-      padding:
-          EdgeInsets.only(bottom: 30.h, top: 10.h, left: 10.w, right: 10.w),
-      child: SizedBox(
-        child: DecoratedBox(
-          decoration: const BoxDecoration(
-            color: Colors.blue,
-            borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(4), topRight: Radius.circular(4)),
-          ),
+      padding: EdgeInsets.only(
+        bottom: 30.h,
+        top: 10.h,
+        left: 10.w,
+        right: 10.w,
+      ),
+      child: EmsPanel(
+        title: StringsManager.zoning_diagram.tr(),
+        icon: Icons.account_tree_outlined,
+        trailing: DiagramToolbar(drawDiagram: drawDiagram),
+        expandChild: true,
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(EmsRadius.md),
           child: Padding(
-            padding: EdgeInsets.only(top: 3.0.h),
+            padding: EdgeInsets.zero,
             child: SizedBox(
+              width: double.infinity,
               child: DecoratedBox(
-                decoration: const BoxDecoration(color: Colors.white),
-                child: Flex(
-                  direction: Axis.vertical,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Flexible(
-                      flex: Responsive.isMobile(context) ? 5 : 2,
-                      fit: FlexFit.tight,
-                      child: Padding(
-                        padding:
-                            EdgeInsets.only(left: 5.w, right: 5.w, top: 10.h),
-                        child: Flex(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          direction: Responsive.isMobile(context)
-                              ? Axis.vertical
-                              : Axis.horizontal,
-                          children: [
-                            Text(
-                              StringsManager.zoning_diagram.tr(),
-                              style: TextStyle(
-                                  color: Colors.blue,
-                                  fontWeight: FontWeight.w700,
-                                  fontSize:
-                                      Responsive.isMobile(context) ? 24 : 20.0),
-                            ),
-                            DiagramToolbar(
-                              drawDiagram: drawDiagram,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Flexible(
-                      flex: 1,
-                      fit: FlexFit.tight,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 4.0.w, vertical: 5.0),
-                        child: const Divider(color: Colors.black26),
-                      ),
-                    ),
-                    Flexible(
-                      flex: 20,
-                      fit: FlexFit.tight,
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: SizedBox(
-                          width: double.infinity,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: Colors.blue[50],
-                              borderRadius: const BorderRadius.all(
-                                Radius.circular(5),
-                              ),
-                              border: Border.all(
-                                color: Colors.black26,
-                              ),
-                            ),
-                            child: InteractiveViewer(
-                              constrained: false,
-                              boundaryMargin: const EdgeInsets.only(
-                                left: 500,
-                                right: 500,
-                                top: 500,
-                                bottom: 500,
-                              ),
-                              child: currentDiagramMode ==
-                                      StringsManager.electrical_hierarchy.tr()
-                                  ? getGraph(
-                                      electricalHierarchyGraph, mdbBuilder)
-                                  : getGraph(
-                                      physicalHierarchyGraph, buildingBuilder),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-/*                    Flexible(
-                      flex: 3,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.only(right: 5.0.w),
-                            child: const ElevatedButton(
-                              child: Text('Save'),
-                              onPressed: null,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),*/
-                  ],
+                decoration: BoxDecoration(
+                  color: EmsColors.surfaceSunk,
+                  borderRadius: BorderRadius.circular(EmsRadius.md),
+                  border: Border.all(color: EmsColors.line),
+                ),
+                child: InteractiveViewer(
+                  constrained: false,
+                  boundaryMargin: const EdgeInsets.only(
+                    left: 500,
+                    right: 500,
+                    top: 500,
+                    bottom: 500,
+                  ),
+                  child:
+                      currentDiagramMode ==
+                          StringsManager.electrical_hierarchy.tr()
+                      ? getGraph(electricalHierarchyGraph, mdbBuilder)
+                      : getGraph(physicalHierarchyGraph, buildingBuilder),
                 ),
               ),
             ),

@@ -18,12 +18,7 @@ class SettingsModel {
 }
 
 class SettingModel {
-  SettingModel({
-    this.id,
-    this.name,
-    this.value,
-    this.description,
-  });
+  SettingModel({this.id, this.name, this.value, this.description});
 
   int? id;
 

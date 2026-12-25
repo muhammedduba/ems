@@ -12,43 +12,63 @@ class SettingBloc extends Bloc<SettingEvent, SettingState> {
   SettingBloc() : super(SettingInitial()) {
     on<FetchSettingData>((event, emit) async {
       emit(SettingLoading());
-      ParallelService parallelService = ParallelService(services: [
-        ParallelModel(
+      ParallelService parallelService = ParallelService(
+        services: [
+          ParallelModel(
             service: SettingServices.getSettingsData(),
-            name: SettingServices.getSettingsDataName),
-      ]);
+            name: SettingServices.getSettingsDataName,
+          ),
+        ],
+      );
       var parallelServiceResult = await parallelService.getResults();
       if (parallelService.isServicesFailed()) {
-        var errorItem = parallelServiceResult
-            .firstWhere((element) => element.finalResult.hasError);
-        emit(SettingLoadError(
-            error: errorItem.finalResult.error!, rebuildNUmber: 0));
+        var errorItem = parallelServiceResult.firstWhere(
+          (element) => element.finalResult.hasError,
+        );
+        emit(
+          SettingLoadError(
+            error: errorItem.finalResult.error!,
+            rebuildNUmber: 0,
+          ),
+        );
       } else {
         SettingsModel settingModel = SettingsModel.fromJson(
-            parallelServiceResult
-                .firstWhere((element) =>
-                    element.name == SettingServices.getSettingsDataName)
-                .finalResult
-                .responseData
-                ?.data);
+          parallelServiceResult
+              .firstWhere(
+                (element) =>
+                    element.name == SettingServices.getSettingsDataName,
+              )
+              .finalResult
+              .responseData
+              ?.data,
+        );
         emit(SettingLoaded(settingsModel: settingModel, rebuildNUmber: 0));
       }
     });
 
     on<SetSettingData>((event, emit) async {
       emit(SettingLoading());
-      ParallelService parallelService = ParallelService(services: [
-        ParallelModel(
+      ParallelService parallelService = ParallelService(
+        services: [
+          ParallelModel(
             service: SettingServices.setSettingsData(
-                settingModel: event.settingModel),
-            name: SettingServices.setSettingsDataName),
-      ]);
+              settingModel: event.settingModel,
+            ),
+            name: SettingServices.setSettingsDataName,
+          ),
+        ],
+      );
       var parallelServiceResult = await parallelService.getResults();
       if (parallelService.isServicesFailed()) {
-        var errorItem = parallelServiceResult
-            .firstWhere((element) => element.finalResult.hasError);
-        emit(SettingLoadError(
-            error: errorItem.finalResult.error!, rebuildNUmber: 0));
+        var errorItem = parallelServiceResult.firstWhere(
+          (element) => element.finalResult.hasError,
+        );
+        emit(
+          SettingLoadError(
+            error: errorItem.finalResult.error!,
+            rebuildNUmber: 0,
+          ),
+        );
       } else {
         emit(SettingLoaded(rebuildNUmber: 1));
       }

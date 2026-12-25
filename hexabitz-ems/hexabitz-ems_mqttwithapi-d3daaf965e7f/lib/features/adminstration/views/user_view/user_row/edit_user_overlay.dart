@@ -10,24 +10,30 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/strings_manager/strings_manager.dart';
 
-void showEditUserRowOverlay(BuildContext ctx, BuildingsModel buildings,
-    ApartmentsModel apartments, UserModel user) {
+void showEditUserRowOverlay(
+  BuildContext ctx,
+  BuildingsModel buildings,
+  ApartmentsModel apartments,
+  UserModel user,
+) {
   getScreenSize(ctx);
   showEmsFormDialog(
     ctx,
     title: StringsManager.edit_user.tr(),
     width: 500,
     builder: (context) => UserRow(
-                  hight: getRowHeight(
-                          numberOfTextField: 4,
-                          numberOfDropDown: 3,
-                          height: MediaQuery.of(context).size.height) -
-                      45,
-                  viewContext: ctx,
-                  buildingsList: buildings,
-                  apartmentsList: apartments,
-                  isEdit: true,
-                  user: user,
-                ),
+      hight:
+          getRowHeight(
+            numberOfTextField: 4,
+            numberOfDropDown: 3,
+            height: MediaQuery.of(context).size.height,
+          ) -
+          45,
+      viewContext: ctx,
+      buildingsList: buildings,
+      apartmentsList: apartments,
+      isEdit: true,
+      user: user,
+    ),
   );
 }

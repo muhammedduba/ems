@@ -1,3 +1,5 @@
+import 'package:ems/core/design/ems_tokens.dart';
+import 'package:ems/core/design/ems_buttons.dart';
 import 'package:ems/core/design/ems_scaffold.dart';
 import 'dart:async';
 
@@ -375,7 +377,7 @@ class _AnalysisViewState extends State<AnalysisView> {
         children: [
           SimpleExpandablePanel(
             title: StringsManager.two_dates_consumption_compare.tr(),
-            expanded: Container(
+            expanded: Material(
               color: AppColors.white,
               child: Column(
                 children: [
@@ -702,7 +704,7 @@ class _AnalysisViewState extends State<AnalysisView> {
           ),
           SimpleExpandablePanel(
             title: StringsManager.analysis_graph_for_comparing_consumption.tr(),
-            expanded: Container(
+            expanded: Material(
               color: AppColors.white,
               child: Column(
                 children: [
@@ -1037,7 +1039,7 @@ class _AnalysisViewState extends State<AnalysisView> {
           ),
           SimpleExpandablePanel(
             title: StringsManager.parameters_comparing.tr(),
-            expanded: Container(
+            expanded: Material(
               color: AppColors.white,
               child: Column(
                 children: [
@@ -1314,7 +1316,7 @@ class _AnalysisViewState extends State<AnalysisView> {
 
   Widget getCharButtons1() {
     return Padding(
-      padding: const EdgeInsets.only(top: 25.0, left: 8.8),
+      padding: const EdgeInsetsDirectional.only(top: 22.0, start: 8.0),
       child: Row(
         children: [
           BlocBuilder(
@@ -1325,15 +1327,10 @@ class _AnalysisViewState extends State<AnalysisView> {
               if (state is AnalysisLoading) {
                 return ElevatedButton(
                   onPressed: () {},
-                  style: ButtonStyle(
-                      backgroundColor:
-                          MaterialStateProperty.all<Color>(Colors.grey)),
+                  style: EmsButtons.solid(EmsColors.lineStrong),
                   child: Text(
                     StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                        color: Colors.white,
-                        // fontWeight: FontWeight.bold,
-                        fontSize: 18),
+                    
                   ),
                 );
               } else {
@@ -1368,10 +1365,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                   },
                   child: Text(
                     StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                        color: Colors.white,
-                        // fontWeight: FontWeight.bold,
-                        fontSize: 18),
+                    
                   ),
                 );
               }
@@ -1389,15 +1383,10 @@ class _AnalysisViewState extends State<AnalysisView> {
               startDateTimeTextEditingController1.clear();
               useTags1 = false;
             },
-            style: ButtonStyle(
-                backgroundColor:
-                    MaterialStateProperty.all<Color>(Colors.redAccent)),
+            style: EmsButtons.soft(EmsColors.danger),
             child: Text(
               StringsManager.reset.tr(),
-              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                  color: Colors.white,
-                  // fontWeight: FontWeight.bold,
-                  fontSize: 18),
+              
             ),
           )
         ],
@@ -1407,7 +1396,7 @@ class _AnalysisViewState extends State<AnalysisView> {
 
   Widget getCharButtons2() {
     return Padding(
-      padding: const EdgeInsets.only(top: 25.0, left: 8.8),
+      padding: const EdgeInsetsDirectional.only(top: 22.0, start: 8.0),
       child: Row(
         children: [
           BlocBuilder(
@@ -1418,15 +1407,10 @@ class _AnalysisViewState extends State<AnalysisView> {
               if (state is AnalysisLoading) {
                 return ElevatedButton(
                   onPressed: () {},
-                  style: ButtonStyle(
-                      backgroundColor:
-                          MaterialStateProperty.all<Color>(Colors.grey)),
+                  style: EmsButtons.solid(EmsColors.lineStrong),
                   child: Text(
                     StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                        color: Colors.white,
-                        // fontWeight: FontWeight.bold,
-                        fontSize: 18),
+                    
                   ),
                 );
               } else {
@@ -1460,10 +1444,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                   },
                   child: Text(
                     StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                        color: Colors.white,
-                        // fontWeight: FontWeight.bold,
-                        fontSize: 18),
+                    
                   ),
                 );
               }
@@ -1481,15 +1462,10 @@ class _AnalysisViewState extends State<AnalysisView> {
               startDateTimeTextEditingController2.clear();
               useTags2 = false;
             },
-            style: ButtonStyle(
-                backgroundColor:
-                    MaterialStateProperty.all<Color>(Colors.redAccent)),
+            style: EmsButtons.soft(EmsColors.danger),
             child: Text(
               StringsManager.reset.tr(),
-              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                  color: Colors.white,
-                  // fontWeight: FontWeight.bold,
-                  fontSize: 18),
+              
             ),
           )
         ],
@@ -1499,7 +1475,7 @@ class _AnalysisViewState extends State<AnalysisView> {
 
   Widget getCharButtons3() {
     return Padding(
-      padding: const EdgeInsets.only(top: 15.0, left: 8.8),
+      padding: const EdgeInsetsDirectional.only(top: 15.0, start: 8.0),
       child: Row(
         children: [
           BlocBuilder(
@@ -1510,15 +1486,10 @@ class _AnalysisViewState extends State<AnalysisView> {
               if (state is AnalysisLoading) {
                 return ElevatedButton(
                   onPressed: () {},
-                  style: ButtonStyle(
-                      backgroundColor:
-                          MaterialStateProperty.all<Color>(Colors.grey)),
+                  style: EmsButtons.solid(EmsColors.lineStrong),
                   child: Text(
                     StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                        color: Colors.white,
-                        // fontWeight: FontWeight.bold,
-                        fontSize: 18),
+                    
                   ),
                 );
               } else {
@@ -1553,10 +1524,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                   },
                   child: Text(
                     StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                        color: Colors.white,
-                        // fontWeight: FontWeight.bold,
-                        fontSize: 18),
+                    
                   ),
                 );
               }
@@ -1573,15 +1541,10 @@ class _AnalysisViewState extends State<AnalysisView> {
 
               startDateTimeTextEditingController3.clear();
             },
-            style: ButtonStyle(
-                backgroundColor:
-                    MaterialStateProperty.all<Color>(Colors.redAccent)),
+            style: EmsButtons.soft(EmsColors.danger),
             child: Text(
               StringsManager.reset.tr(),
-              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                  color: Colors.white,
-                  // fontWeight: FontWeight.bold,
-                  fontSize: 18),
+              
             ),
           )
         ],

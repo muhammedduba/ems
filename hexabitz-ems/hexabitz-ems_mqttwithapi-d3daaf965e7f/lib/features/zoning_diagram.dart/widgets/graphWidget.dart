@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_tokens.dart';
 import 'package:ems/features/zoning_diagram.dart/models/zoning_diagram_model.dart';
 import 'package:ems/features/zoning_diagram.dart/widgets/diagram_cell.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,7 +27,7 @@ class _GraphWidgetState extends State<GraphWidget> {
           TreeEdgeRenderer(widget.builder),
         ),
         paint: Paint()
-          ..color = Colors.green
+          ..color = EmsColors.lineStrong
           ..strokeWidth = 1
           ..style = PaintingStyle.stroke,
         builder: (Node node) {

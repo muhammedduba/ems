@@ -1,3 +1,5 @@
+import 'package:ems/core/design/ems_tokens.dart';
+import 'package:ems/core/design/ems_buttons.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/simple_drop_down.dart';
@@ -28,19 +30,9 @@ class _DiagramToolbarState extends State<DiagramToolbar> {
       height: 50,
       width: 400,
       child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: Colors.grey[100],
-          borderRadius: const BorderRadius.only(
-            topRight: Radius.circular(5),
-            bottomRight: Radius.circular(5),
-            bottomLeft: Radius.circular(5),
-          ),
-          border: Border.all(
-            color: Colors.black26,
-          ),
-        ),
+        decoration: const BoxDecoration(),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          padding: EdgeInsets.zero,
           child: Flex(
             direction: Axis.horizontal,
             mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -58,18 +50,16 @@ class _DiagramToolbarState extends State<DiagramToolbar> {
               Flexible(
                 flex: 2,
                 child: Padding(
-                  padding: const EdgeInsets.only(right: 8.0),
+                  padding: const EdgeInsetsDirectional.only(start: 4.0),
                   child: ElevatedButton(
-                    style: ButtonStyle(
-                        backgroundColor: MaterialStateColor.resolveWith(
-                            (states) => Colors.red[400]!)),
+                    style: EmsButtons.solid(EmsColors.brandDeep),
                     onPressed: () {
                       widget.drawDiagram(currentMode);
                     },
                     child:  AutoSizeText(
                       StringsManager.view_diagram.tr(),
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 14),
+                      style: const TextStyle(fontSize: 14),
                     ),
                   ),
                 ),

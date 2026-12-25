@@ -1,3 +1,5 @@
+import 'package:ems/core/design/ems_tokens.dart';
+import 'package:ems/core/design/ems_buttons.dart';
 import 'dart:async';
 
 import 'package:auto_size_text/auto_size_text.dart';
@@ -60,15 +62,18 @@ class _NotificationsFilterState extends State<NotificationsFilter> {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 4.w),
       child: SizedBox(
-        height: Responsive.isMobile(context) ? 200 : 130,
+        height: Responsive.isMobile(context) ? 220 : 150,
         width: double.infinity,
         child: DecoratedBox(
           decoration: BoxDecoration(
-              color: Colors.blue[50],
-              borderRadius: const BorderRadius.all(Radius.circular(5))),
+            color: EmsColors.surfaceSunk,
+            border: Border.all(color: EmsColors.line),
+            borderRadius: BorderRadius.circular(EmsRadius.md),
+          ),
           child: Flex(
-            direction:
-                Responsive.isMobile(context) ? Axis.vertical : Axis.horizontal,
+            direction: Responsive.isMobile(context)
+                ? Axis.vertical
+                : Axis.horizontal,
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -86,26 +91,31 @@ class _NotificationsFilterState extends State<NotificationsFilter> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Flexible(
-                                flex: 1,
-                                child: SimpleDropDown(
-                                  stream: stream,
-                                  onSelected: onchangeNotificationTypeDropdown,
-                                  enable: true,
-                                  defaultText: StringsManager.select_type_with_three_dots.tr(),
-                                  label: StringsManager.notification_type.tr(),
-                                  items: notificationTypes.values.toList(),
-                                )),
+                              flex: 1,
+                              child: SimpleDropDown(
+                                stream: stream,
+                                onSelected: onchangeNotificationTypeDropdown,
+                                enable: true,
+                                defaultText: StringsManager
+                                    .select_type_with_three_dots
+                                    .tr(),
+                                label: StringsManager.notification_type.tr(),
+                                items: notificationTypes.values.toList(),
+                              ),
+                            ),
                             Flexible(
                               flex: 1,
                               child: SimpleDropDown(
                                 stream: stream,
                                 onSelected: onchangeNotificationStateDropdown,
                                 enable: true,
-                                defaultText: StringsManager.select_state_with_three_dots.tr(),
+                                defaultText: StringsManager
+                                    .select_state_with_three_dots
+                                    .tr(),
                                 label: StringsManager.notification_state.tr(),
                                 items: notificationStates.values.toList(),
                               ),
-                            )
+                            ),
                           ],
                         ),
                       ),
@@ -116,19 +126,20 @@ class _NotificationsFilterState extends State<NotificationsFilter> {
               if (!Responsive.isMobile(context))
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 5.0.h),
-                  child: const VerticalDivider(
-                    color: Colors.black26,
-                  ),
+                  child: const VerticalDivider(color: EmsColors.line),
                 ),
               Flexible(
                 flex: Responsive.isMobile(context)
                     ? 10
                     : Responsive.isTablet(context)
-                        ? 4
-                        : 2,
+                    ? 4
+                    : 2,
                 child: Padding(
                   padding: EdgeInsets.only(
-                      right: 5.0.h, top: 15.0.h, bottom: 15.0.h),
+                    right: 5.0.h,
+                    top: 15.0.h,
+                    bottom: 15.0.h,
+                  ),
                   child: Flex(
                     direction: Responsive.isMobile(context)
                         ? Axis.horizontal
@@ -141,25 +152,29 @@ class _NotificationsFilterState extends State<NotificationsFilter> {
                           padding: const EdgeInsets.only(left: 10, right: 3),
                           width: double.infinity,
                           child: ElevatedButton(
-                            style: ButtonStyle(
-                                backgroundColor: MaterialStateColor.resolveWith(
-                                    (states) => Colors.blue[400]!)),
+                            style: EmsButtons.solid(EmsColors.brandDeep),
                             onPressed: () {
                               if ((notificationStateName.isNotEmpty) &&
                                   (notificationTypeName.isNotEmpty)) {
                                 var notificationStateId = notificationStates
                                     .keys
-                                    .firstWhere((element) =>
-                                        notificationStates[element] ==
-                                        notificationStateName);
+                                    .firstWhere(
+                                      (element) =>
+                                          notificationStates[element] ==
+                                          notificationStateName,
+                                    );
                                 var notificationTypeId = notificationTypes.keys
-                                    .firstWhere((element) =>
-                                        notificationTypes[element] ==
-                                        notificationTypeName);
+                                    .firstWhere(
+                                      (element) =>
+                                          notificationTypes[element] ==
+                                          notificationTypeName,
+                                    );
                                 List<NotificationModel> newSource = [];
-                                for (var i = 0;
-                                    i < widget.allNotifications.length;
-                                    i++) {
+                                for (
+                                  var i = 0;
+                                  i < widget.allNotifications.length;
+                                  i++
+                                ) {
                                   if (((widget.allNotifications[i].isRead ==
                                                   true &&
                                               notificationStateId == 0) ||
@@ -175,50 +190,52 @@ class _NotificationsFilterState extends State<NotificationsFilter> {
                                 }
                                 widget.filterAndUpdate(newSource);
                               } else {
-                                ScaffoldMessenger.of(context)
-                                    .removeCurrentSnackBar();
-                                ScaffoldMessenger.of(context)
-                                    .showSnackBar( SnackBar(
-                                  behavior: SnackBarBehavior.floating,
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius:
-                                          BorderRadius.all(Radius.circular(5))),
-                                  duration: Duration(milliseconds: 2000),
-                                  content: Text(
-                                      StringsManager.please_enter_all_required_information.tr()),
-                                ));
+                                ScaffoldMessenger.of(
+                                  context,
+                                ).removeCurrentSnackBar();
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    behavior: SnackBarBehavior.floating,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.all(
+                                        Radius.circular(5),
+                                      ),
+                                    ),
+                                    duration: Duration(milliseconds: 2000),
+                                    content: Text(
+                                      StringsManager
+                                          .please_enter_all_required_information
+                                          .tr(),
+                                    ),
+                                  ),
+                                );
                               }
                             },
-                            child:  AutoSizeText(
+                            child: AutoSizeText(
                               StringsManager.view_notifications.tr(),
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: 14),
+                              style: const TextStyle(fontSize: 14),
                             ),
                           ),
                         ),
                       ),
-                      SizedBox(
-                        height: 10.h,
-                        width: 5,
-                      ),
+                      SizedBox(height: 10.h, width: 5),
                       Expanded(
                         child: Container(
                           padding: const EdgeInsets.only(left: 10, right: 3),
                           width: double.infinity,
                           child: ElevatedButton(
-                            style: ButtonStyle(
-                                backgroundColor: MaterialStateColor.resolveWith(
-                                    (states) => Colors.red[400]!)),
+                            style: EmsButtons.soft(EmsColors.danger),
                             onPressed: () {
                               notificationStateName = '';
                               notificationTypeName = '';
                               widget.filterAndUpdate(widget.allNotifications);
                               stream.add(1);
                             },
-                            child:  AutoSizeText(
+                            child: AutoSizeText(
                               StringsManager.reset.tr(),
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: 14),
+                              style: const TextStyle(fontSize: 14),
                             ),
                           ),
                         ),
@@ -226,7 +243,7 @@ class _NotificationsFilterState extends State<NotificationsFilter> {
                     ],
                   ),
                 ),
-              )
+              ),
             ],
           ),
         ),

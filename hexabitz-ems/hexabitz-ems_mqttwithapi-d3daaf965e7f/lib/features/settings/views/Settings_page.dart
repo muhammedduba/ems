@@ -1,3 +1,7 @@
+import 'package:ems/core/shared_widgets/simple_button.dart';
+import 'package:ems/core/design/ems_tokens.dart';
+import 'package:ems/core/design/ems_motion.dart';
+import 'package:ems/core/design/ems_panel.dart';
 import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/error_widget.dart';
@@ -30,38 +34,36 @@ class _SettingScreenState extends State<SettingScreen> {
       title: StringsManager.settings.tr(),
       showFooter: false,
       body: BlocProvider(
-          create: (context) => SettingBloc()..add(FetchSettingData()),
-          child: Builder(
-            builder: (context) => BlocBuilder(
-              bloc: BlocProvider.of<SettingBloc>(context),
-              builder: (context, state) {
-                if (state is SettingLoading) {
-                  return const LoadingScreen();
-                } else if (state is SettingLoaded) {
-                  if (state.rebuildNUmber == 1) {
-                    BlocProvider.of<SettingBloc>(context)
-                        .add(FetchSettingData());
-                    return const SizedBox();
-                  }
-                  return SettingsPage(
-                    settingsModel: state.settingsModel!,
-                  );
-                } else if (state is SettingLoadError) {
-                  return SimpleErrorWidget(
-                    type: state.error.errorType,
-                    body: state.error.msg,
-                    canClose: false,
-                    tryAgainFunction: () {
-                      BlocProvider.of<SettingBloc>(context)
-                          .add(FetchSettingData());
-                    },
-                  );
+        create: (context) => SettingBloc()..add(FetchSettingData()),
+        child: Builder(
+          builder: (context) => BlocBuilder(
+            bloc: BlocProvider.of<SettingBloc>(context),
+            builder: (context, state) {
+              if (state is SettingLoading) {
+                return const LoadingScreen();
+              } else if (state is SettingLoaded) {
+                if (state.rebuildNUmber == 1) {
+                  BlocProvider.of<SettingBloc>(context).add(FetchSettingData());
+                  return const SizedBox();
                 }
-                return const SizedBox();
-              },
-            ),
+                return SettingsPage(settingsModel: state.settingsModel!);
+              } else if (state is SettingLoadError) {
+                return SimpleErrorWidget(
+                  type: state.error.errorType,
+                  body: state.error.msg,
+                  canClose: false,
+                  tryAgainFunction: () {
+                    BlocProvider.of<SettingBloc>(
+                      context,
+                    ).add(FetchSettingData());
+                  },
+                );
+              }
+              return const SizedBox();
+            },
           ),
         ),
+      ),
     );
   }
 }
@@ -82,19 +84,26 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   void initState() {
     _electricityTextEditingController = TextEditingController(
-        text: (widget.settingsModel.result?.firstWhere(
-                (element) => element.name!.contains('Electricity')))?.value ??
-            '0');
+      text:
+          (widget.settingsModel.result?.firstWhere(
+            (element) => element.name!.contains('Electricity'),
+          ))?.value ??
+          '0',
+    );
     _waterTextEditingController = TextEditingController(
-        text: (widget.settingsModel.result
-                    ?.firstWhere((element) => element.name!.contains('Water')))
-                ?.value ??
-            '0');
+      text:
+          (widget.settingsModel.result?.firstWhere(
+            (element) => element.name!.contains('Water'),
+          ))?.value ??
+          '0',
+    );
     _gasTextEditingController = TextEditingController(
-        text: (widget.settingsModel.result
-                    ?.firstWhere((element) => element.name!.contains('Gas')))
-                ?.value ??
-            '0');
+      text:
+          (widget.settingsModel.result?.firstWhere(
+            (element) => element.name!.contains('Gas'),
+          ))?.value ??
+          '0',
+    );
 
     super.initState();
   }
@@ -106,314 +115,355 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     getScreenSize(context);
-    return Stack(
-      alignment: AlignmentDirectional.bottomCenter,
-      children: [
-        Padding(
-          padding:
-              EdgeInsets.only(bottom: 30.h, top: 10.h, left: 10.w, right: 10.w),
-          child: SizedBox(
-            // height: MediaQuery.of(context).size.height,
-            child: DecoratedBox(
-              decoration: const BoxDecoration(
-                color: Colors.blue,
-                borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(4), topRight: Radius.circular(4)),
-              ),
-              child: Padding(
-                padding: EdgeInsets.only(top: 3.0.h),
-                child: SizedBox(
-                  child: DecoratedBox(
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                              vertical: 8.h, horizontal: 5.w),
-                          child: Text(
-                            StringsManager.settings.tr(),
-                            style: TextStyle(
-                                color: Colors.blue,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 20.0.sp),
-                          ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 4.0.w),
-                          child: const Divider(color: Colors.black26),
-                        ),
-                        _buildElectricityTextField(),
-                        _buildWaterTextField(),
-                        _buildGasTextField(),
-                      ],
-                    ),
-                  ),
+    final tiles = [
+      _buildElectricityTextField(),
+      _buildWaterTextField(),
+      _buildGasTextField(),
+    ];
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      child: EmsPanel(
+        title: StringsManager.settings.tr(),
+        icon: Icons.tune_rounded,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            LayoutBuilder(
+              builder: (context, c) {
+                final w = c.maxWidth >= 1080
+                    ? (c.maxWidth - 32) / 3
+                    : (c.maxWidth >= 700 ? (c.maxWidth - 16) / 2 : c.maxWidth);
+                return Wrap(
+                  spacing: 16,
+                  runSpacing: 16,
+                  children: [
+                    for (var i = 0; i < tiles.length; i++)
+                      EmsEntrance(
+                        index: i,
+                        child: SizedBox(width: w, child: tiles[i]),
+                      ),
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: 24),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: SizedBox(
+                width: 200,
+                child: SimpleButton(
+                  title: StringsManager.save.tr(),
+                  onPressed: () {
+                    if (_electricityTextEditingController.text.isNotEmpty &&
+                        _waterTextEditingController.text.isNotEmpty &&
+                        _gasTextEditingController.text.isNotEmpty) {
+                      if (_electricityTextEditingController.text !=
+                          ((widget.settingsModel.result?.firstWhere(
+                                (element) =>
+                                    element.name!.contains('Electricity'),
+                              ))?.value ??
+                              'S')) {
+                        _setSetting(
+                          ((widget.settingsModel.result?.firstWhere(
+                                (element) =>
+                                    element.name!.contains('Electricity'),
+                              ))?.id ??
+                              1),
+                          _electricityTextEditingController.text,
+                        );
+                      }
+
+                      if (_waterTextEditingController.text !=
+                          ((widget.settingsModel.result?.firstWhere(
+                                (element) => element.name!.contains('Water'),
+                              ))?.value ??
+                              'S')) {
+                        _setSetting(
+                          ((widget.settingsModel.result?.firstWhere(
+                                (element) => element.name!.contains('Water'),
+                              ))?.id ??
+                              1),
+                          _waterTextEditingController.text,
+                        );
+                      }
+
+                      if (_gasTextEditingController.text !=
+                          ((widget.settingsModel.result?.firstWhere(
+                                (element) => element.name!.contains('Gas'),
+                              ))?.value ??
+                              'S')) {
+                        _setSetting(
+                          ((widget.settingsModel.result?.firstWhere(
+                                (element) => element.name!.contains('Gas'),
+                              ))?.id ??
+                              1),
+                          _gasTextEditingController.text,
+                        );
+                      }
+                    }
+                  },
                 ),
               ),
             ),
-          ),
+          ],
         ),
-        Container(
-          padding: EdgeInsets.symmetric(vertical: 48.h),
-          width: MediaQuery.of(context).size.width * 0.2,
-          child: ElevatedButton(
-            onPressed: () {
-              if (_electricityTextEditingController.text.isNotEmpty &&
-                  _waterTextEditingController.text.isNotEmpty &&
-                  _gasTextEditingController.text.isNotEmpty) {
-                if (_electricityTextEditingController.text !=
-                    ((widget.settingsModel.result?.firstWhere((element) =>
-                            element.name!.contains('Electricity')))?.value ??
-                        'S')) {
-                  _setSetting(
-                      ((widget.settingsModel.result?.firstWhere((element) =>
-                              element.name!.contains('Electricity')))?.id ??
-                          1),
-                      _electricityTextEditingController.text);
-                }
+      ),
+    );
+  }
 
-                if (_waterTextEditingController.text !=
-                    ((widget.settingsModel.result?.firstWhere(
-                                (element) => element.name!.contains('Water')))
-                            ?.value ??
-                        'S')) {
-                  _setSetting(
-                      ((widget.settingsModel.result?.firstWhere(
-                                  (element) => element.name!.contains('Water')))
-                              ?.id ??
-                          1),
-                      _waterTextEditingController.text);
-                }
-
-                if (_gasTextEditingController.text !=
-                    ((widget.settingsModel.result?.firstWhere(
-                                (element) => element.name!.contains('Gas')))
-                            ?.value ??
-                        'S')) {
-                  _setSetting(
-                      ((widget.settingsModel.result?.firstWhere(
-                                  (element) => element.name!.contains('Gas')))
-                              ?.id ??
-                          1),
-                      _gasTextEditingController.text);
-                }
-              }
-            },
-            child:  Text(StringsManager.save.tr()),
-          ),
+  Widget _tile(Color tone, Widget child) {
+    return AnimatedContainer(
+      duration: EmsMotion.base,
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      decoration: BoxDecoration(
+        color: EmsColors.surface,
+        borderRadius: BorderRadius.circular(EmsRadius.lg),
+        border: Border.all(color: EmsColors.line),
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [tone.withValues(alpha: .07), EmsColors.surface],
         ),
-      ],
+      ),
+      child: child,
     );
   }
 
   Widget _buildElectricityTextField() {
-    return Form(
-      key: _formKeyElectricity,
-      child: SizedBox(
-        width: 400.w,
-        child: Row(
-          children: [
-            Container(
-              decoration: const BoxDecoration(
-                borderRadius: BorderRadius.all(
-                  Radius.circular(10),
+    return _tile(
+      EmsColors.electricity,
+      Form(
+        key: _formKeyElectricity,
+        child: SizedBox(
+          width: double.infinity,
+          child: Row(
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  color: EmsColors.electricity.withValues(alpha: .12),
+                  borderRadius: BorderRadius.circular(14),
                 ),
-              ),
-              height: 48,
-              width: 48,
-              margin: const EdgeInsets.all(8.0),
-              padding: const EdgeInsets.all(8.0),
-              child: SvgPicture.asset(
-                "assets/icons/electric-station-svgrepo-com.svg",
-                color: Colors.greenAccent[700],
-              ),
-            ),
-            Expanded(
-              child: Container(
+                height: 48,
+                width: 48,
                 margin: const EdgeInsets.all(8.0),
                 padding: const EdgeInsets.all(8.0),
-                child: SimpleTextField(
-                  color: Colors.black,
-                  isPasswordField: false,
-                  hint: "453.45",
-                  textEditingController: _electricityTextEditingController,
-                  textLabel: StringsManager.daily_electricity_benchmark.tr(),
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return StringsManager.please_enter_all_required_information.tr();
-                    }
-                    if (!_checkInput(value)) {
-                      return StringsManager.the_input_format_is_incorrect.tr();
-                    }
-                    return null;
-                  },
-                  onChanged: (value) {
-                    if (_formKeyElectricity.currentState!.validate()) {}
-                    setState(() {});
-                  },
-                  textInputType:
-                      const TextInputType.numberWithOptions(decimal: true),
-                  inputFormatters: <TextInputFormatter>[
-                    FilteringTextInputFormatter.allow(RegExp('[0-9.]')),
-                  ],
-                  //onFieldSubmitted: ,
+                child: SvgPicture.asset(
+                  "assets/icons/electric-station-svgrepo-com.svg",
+                  colorFilter: const ColorFilter.mode(
+                    EmsColors.electricity,
+                    BlendMode.srcIn,
+                  ),
                 ),
               ),
-            ),
-             Padding(
-              padding: EdgeInsets.all(16.0),
-              child: Text(
-                StringsManager.kWH.tr(),
-                style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black),
+              Expanded(
+                child: Container(
+                  margin: const EdgeInsets.all(8.0),
+                  padding: const EdgeInsets.all(8.0),
+                  child: SimpleTextField(
+                    color: Colors.black,
+                    isPasswordField: false,
+                    hint: "453.45",
+                    textEditingController: _electricityTextEditingController,
+                    textLabel: StringsManager.daily_electricity_benchmark.tr(),
+                    validator: (value) {
+                      if (value!.isEmpty) {
+                        return StringsManager
+                            .please_enter_all_required_information
+                            .tr();
+                      }
+                      if (!_checkInput(value)) {
+                        return StringsManager.the_input_format_is_incorrect
+                            .tr();
+                      }
+                      return null;
+                    },
+                    onChanged: (value) {
+                      if (_formKeyElectricity.currentState!.validate()) {}
+                      setState(() {});
+                    },
+                    textInputType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    inputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.allow(RegExp('[0-9.]')),
+                    ],
+                    //onFieldSubmitted: ,
+                  ),
+                ),
               ),
-            ),
-          ],
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 16),
+                child: Text(
+                  StringsManager.kWH.tr(),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: EmsColors.muted,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
   Widget _buildWaterTextField() {
-    return Form(
-      key: _formKeyWater,
-      child: SizedBox(
-        width: 400.w,
-        child: Row(
-          children: [
-            Container(
-              decoration: const BoxDecoration(
-                borderRadius: BorderRadius.all(
-                  Radius.circular(10),
+    return _tile(
+      EmsColors.water,
+      Form(
+        key: _formKeyWater,
+        child: SizedBox(
+          width: double.infinity,
+          child: Row(
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  color: EmsColors.water.withValues(alpha: .12),
+                  borderRadius: BorderRadius.circular(14),
                 ),
-              ),
-              height: 48,
-              width: 48,
-              margin: const EdgeInsets.all(8.0),
-              padding: const EdgeInsets.all(8.0),
-              child: SvgPicture.asset(
-                "assets/icons/water-tap-svgrepo-com(2).svg",
-                color: Colors.blueAccent,
-              ),
-            ),
-            Expanded(
-              child: Container(
-                padding: const EdgeInsets.all(8.0),
+                height: 48,
+                width: 48,
                 margin: const EdgeInsets.all(8.0),
-                child: SimpleTextField(
-                  color: Colors.black,
-                  isPasswordField: false,
-                  hint: "453.45",
-                  textEditingController: _waterTextEditingController,
-                  textLabel: StringsManager.daily_water_benchmark.tr(),
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return StringsManager.please_enter_all_required_information.tr();
-                    }
-                    if (!_checkInput(value)) {
-                      return StringsManager.the_input_format_is_incorrect.tr();
-                    }
-                    return null;
-                  },
-                  onChanged: (value) {
-                    if (_formKeyWater.currentState!.validate()) {}
-                    setState(() {});
-                  },
-                  textInputType:
-                      const TextInputType.numberWithOptions(decimal: true),
-                  inputFormatters: <TextInputFormatter>[
-                    FilteringTextInputFormatter.allow(RegExp('[0-9.]')),
-                  ],
-                  //onFieldSubmitted: ,
+                padding: const EdgeInsets.all(8.0),
+                child: SvgPicture.asset(
+                  "assets/icons/water-tap-svgrepo-com(2).svg",
+                  colorFilter: const ColorFilter.mode(
+                    EmsColors.water,
+                    BlendMode.srcIn,
+                  ),
                 ),
               ),
-            ),
-             Padding(
-              padding: EdgeInsets.all(16.0),
-              child: Text(
-                "${StringsManager.m_2.tr()}\u{b3}",
-                style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black),
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.all(8.0),
+                  margin: const EdgeInsets.all(8.0),
+                  child: SimpleTextField(
+                    color: Colors.black,
+                    isPasswordField: false,
+                    hint: "453.45",
+                    textEditingController: _waterTextEditingController,
+                    textLabel: StringsManager.daily_water_benchmark.tr(),
+                    validator: (value) {
+                      if (value!.isEmpty) {
+                        return StringsManager
+                            .please_enter_all_required_information
+                            .tr();
+                      }
+                      if (!_checkInput(value)) {
+                        return StringsManager.the_input_format_is_incorrect
+                            .tr();
+                      }
+                      return null;
+                    },
+                    onChanged: (value) {
+                      if (_formKeyWater.currentState!.validate()) {}
+                      setState(() {});
+                    },
+                    textInputType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    inputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.allow(RegExp('[0-9.]')),
+                    ],
+                    //onFieldSubmitted: ,
+                  ),
+                ),
               ),
-            ),
-          ],
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 16),
+                child: Text(
+                  "${StringsManager.m_2.tr()}\u{b3}",
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: EmsColors.muted,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
   Widget _buildGasTextField() {
-    return Form(
-      key: _formKeyGas,
-      child: SizedBox(
-        width: 400.w,
-        child: Row(
-          children: [
-            Container(
-              decoration: const BoxDecoration(
-                borderRadius: BorderRadius.all(
-                  Radius.circular(10),
+    return _tile(
+      EmsColors.gas,
+      Form(
+        key: _formKeyGas,
+        child: SizedBox(
+          width: double.infinity,
+          child: Row(
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  color: EmsColors.gas.withValues(alpha: .12),
+                  borderRadius: BorderRadius.circular(14),
                 ),
-              ),
-              height: 48,
-              width: 48,
-              margin: const EdgeInsets.all(8.0),
-              padding: const EdgeInsets.all(8.0),
-              child: SvgPicture.asset(
-                "assets/icons/fire.svg",
-                color: Colors.red.shade600,
-              ),
-            ),
-            Expanded(
-              child: Container(
-                padding: const EdgeInsets.all(8.0),
+                height: 48,
+                width: 48,
                 margin: const EdgeInsets.all(8.0),
-                child: SimpleTextField(
-                  color: Colors.black,
-                  isPasswordField: false,
-                  hint: "453.45",
-                  textEditingController: _gasTextEditingController,
-                  textLabel: StringsManager.daily_gas_benchmark.tr(),
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return StringsManager.please_enter_all_required_information.tr();
-                    }
-                    if (!_checkInput(value)) {
-                      return StringsManager.the_input_format_is_incorrect.tr();
-                    }
-                    return null;
-                  },
-                  onChanged: (value) {
-                    if (_formKeyGas.currentState!.validate()) {}
-                    setState(() {});
-                  },
-                  textInputType:
-                      const TextInputType.numberWithOptions(decimal: true),
-                  inputFormatters: <TextInputFormatter>[
-                    FilteringTextInputFormatter.allow(RegExp('[0-9.]')),
-                  ],
-                  //onFieldSubmitted: ,
+                padding: const EdgeInsets.all(8.0),
+                child: SvgPicture.asset(
+                  "assets/icons/fire.svg",
+                  colorFilter: const ColorFilter.mode(
+                    EmsColors.gas,
+                    BlendMode.srcIn,
+                  ),
                 ),
               ),
-            ),
-             Padding(
-              padding: EdgeInsets.all(16.0),
-              child: Text(
-                "${StringsManager.m_2.tr()}\u{b3}",
-                style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black),
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.all(8.0),
+                  margin: const EdgeInsets.all(8.0),
+                  child: SimpleTextField(
+                    color: Colors.black,
+                    isPasswordField: false,
+                    hint: "453.45",
+                    textEditingController: _gasTextEditingController,
+                    textLabel: StringsManager.daily_gas_benchmark.tr(),
+                    validator: (value) {
+                      if (value!.isEmpty) {
+                        return StringsManager
+                            .please_enter_all_required_information
+                            .tr();
+                      }
+                      if (!_checkInput(value)) {
+                        return StringsManager.the_input_format_is_incorrect
+                            .tr();
+                      }
+                      return null;
+                    },
+                    onChanged: (value) {
+                      if (_formKeyGas.currentState!.validate()) {}
+                      setState(() {});
+                    },
+                    textInputType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    inputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.allow(RegExp('[0-9.]')),
+                    ],
+                    //onFieldSubmitted: ,
+                  ),
+                ),
               ),
-            ),
-          ],
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 16),
+                child: Text(
+                  "${StringsManager.m_2.tr()}\u{b3}",
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: EmsColors.muted,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -433,8 +483,15 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   void _setSetting(int id, String value) {
-    BlocProvider.of<SettingBloc>(context).add(SetSettingData(
-        settingModel:
-            SettingModel(id: id, name: '', description: '', value: value)));
+    BlocProvider.of<SettingBloc>(context).add(
+      SetSettingData(
+        settingModel: SettingModel(
+          id: id,
+          name: '',
+          description: '',
+          value: value,
+        ),
+      ),
+    );
   }
 }

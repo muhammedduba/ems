@@ -1,3 +1,5 @@
+import 'package:ems/core/design/ems_tokens.dart';
+import 'package:ems/core/design/ems_buttons.dart';
 import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -144,9 +146,7 @@ class _ColumnChartState extends State<ColumnChart> {
       ),
       Consumer<Reporting>(builder: (ctx, reporting, child) {
         return ElevatedButton(
-          style: ButtonStyle(
-              backgroundColor:
-                  MaterialStateProperty.all<Color>(Colors.blueAccent)),
+          style: EmsButtons.solid(EmsColors.brandDeep),
           onPressed: () async {
             SmartDialog.showLoading(
               animationType: SmartAnimationType.scale,
@@ -176,9 +176,7 @@ class _ColumnChartState extends State<ColumnChart> {
         width: 10,
       ),
       ElevatedButton(
-        style: ButtonStyle(
-            backgroundColor:
-                MaterialStateColor.resolveWith((states) => Colors.orange)),
+        style: EmsButtons.solid(EmsColors.warning),
         onPressed: () async {
           /*if (isAddedToReport) {
               } else {}*/

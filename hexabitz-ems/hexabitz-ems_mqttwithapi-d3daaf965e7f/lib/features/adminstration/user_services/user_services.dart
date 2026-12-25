@@ -17,31 +17,33 @@ class UserServices {
   static String setUserDataName = 'setUserDataName';
   static Future<FinalResult> setUserData({UserModel? userModel}) async {
     FinalResult finalResult = await ApiService.sendRequest(
-        url: ApiUrls.SET_USER_DATA,
-        method: httpMethods.post,
-        body: userModel?.toJson() ?? {});
+      url: ApiUrls.SET_USER_DATA,
+      method: httpMethods.post,
+      body: userModel?.toJson() ?? {},
+    );
     return finalResult;
   }
 
   static String endConsumerPropertyName = 'endConsumerPropertyName';
-  static Future<FinalResult> endConsumerProperty(
-      {int? consumerId, int? apartmentId}) async {
+  static Future<FinalResult> endConsumerProperty({
+    int? consumerId,
+    int? apartmentId,
+  }) async {
     FinalResult finalResult = await ApiService.sendRequest(
-        url: ApiUrls.END_CONSUMER_PROPERTY_DATA,
-        method: httpMethods.post,
-        queryParameters: {
-          'consumerId': consumerId,
-          'apartmentId': apartmentId
-        });
+      url: ApiUrls.END_CONSUMER_PROPERTY_DATA,
+      method: httpMethods.post,
+      queryParameters: {'consumerId': consumerId, 'apartmentId': apartmentId},
+    );
     return finalResult;
   }
 
   static String deleteDeleteDataName = 'deleteDeleteDataName';
   static Future<FinalResult> deleteDeleteData({int? userId}) async {
     FinalResult finalResult = await ApiService.sendRequest(
-        url: ApiUrls.DELETE_USER_DATA,
-        method: httpMethods.delete,
-        queryParameters: {'userId': userId});
+      url: ApiUrls.DELETE_USER_DATA,
+      method: httpMethods.delete,
+      queryParameters: {'userId': userId},
+    );
     return finalResult;
   }
 }

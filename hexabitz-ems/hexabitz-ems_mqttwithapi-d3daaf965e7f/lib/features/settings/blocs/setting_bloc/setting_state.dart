@@ -15,12 +15,12 @@ class SettingLoaded extends SettingState {
   final SettingsModel? settingsModel;
 
   SettingLoaded({this.settingsModel, int rebuildNUmber = 0})
-      : super(rebuildNUmber: rebuildNUmber);
+    : super(rebuildNUmber: rebuildNUmber);
 }
 
 class SettingLoadError extends SettingState {
   final BaseError error;
 
   SettingLoadError({required this.error, int rebuildNUmber = 0})
-      : super(rebuildNUmber: rebuildNUmber);
+    : super(rebuildNUmber: rebuildNUmber);
 }

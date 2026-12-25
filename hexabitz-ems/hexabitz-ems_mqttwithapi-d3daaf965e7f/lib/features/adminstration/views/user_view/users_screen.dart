@@ -43,42 +43,42 @@ class UserScreen extends StatelessWidget {
     return EmsScaffold(
       title: StringsManager.user.tr(),
       body: BlocProvider(
-          create: (context) => UserBloc()..add(FetchUsersData()),
-          child: Builder(
-            builder: (context) => BlocBuilder(
-              bloc: BlocProvider.of<UserBloc>(context),
-              buildWhen: (UserState previos, UserState current) {
-                return (current.rebuildNUmber == 1 ||
-                    (current).rebuildNUmber == 0);
-              },
-              builder: (context, state) {
-                if (state is UserLoading) {
-                  return const LoadingScreen();
-                } else if (state is UserLoaded) {
-                  if (state.rebuildNUmber == 1) {
-                    BlocProvider.of<UserBloc>(context).add(FetchUsersData());
-                    return const SizedBox();
-                  }
-                  return UserView(
-                    buildingsModel: state.buildingsModel!,
-                    apartmentsModel: state.apartmentsModel!,
-                    usersModel: state.usersModel!,
-                  );
-                } else if (state is UserLoadError) {
-                  return SimpleErrorWidget(
-                    type: state.error.errorType,
-                    body: state.error.msg,
-                    canClose: false,
-                    tryAgainFunction: () {
-                      BlocProvider.of<UserBloc>(context).add(FetchUsersData());
-                    },
-                  );
+        create: (context) => UserBloc()..add(FetchUsersData()),
+        child: Builder(
+          builder: (context) => BlocBuilder(
+            bloc: BlocProvider.of<UserBloc>(context),
+            buildWhen: (UserState previos, UserState current) {
+              return (current.rebuildNUmber == 1 ||
+                  (current).rebuildNUmber == 0);
+            },
+            builder: (context, state) {
+              if (state is UserLoading) {
+                return const LoadingScreen();
+              } else if (state is UserLoaded) {
+                if (state.rebuildNUmber == 1) {
+                  BlocProvider.of<UserBloc>(context).add(FetchUsersData());
+                  return const SizedBox();
                 }
-                return const SizedBox();
-              },
-            ),
+                return UserView(
+                  buildingsModel: state.buildingsModel!,
+                  apartmentsModel: state.apartmentsModel!,
+                  usersModel: state.usersModel!,
+                );
+              } else if (state is UserLoadError) {
+                return SimpleErrorWidget(
+                  type: state.error.errorType,
+                  body: state.error.msg,
+                  canClose: false,
+                  tryAgainFunction: () {
+                    BlocProvider.of<UserBloc>(context).add(FetchUsersData());
+                  },
+                );
+              }
+              return const SizedBox();
+            },
           ),
         ),
+      ),
     );
   }
 }
@@ -88,12 +88,12 @@ class UserView extends StatefulWidget {
   final UsersModel usersModel;
   final ApartmentsModel apartmentsModel;
 
-  const UserView(
-      {Key? key,
-      required this.buildingsModel,
-      required this.usersModel,
-      required this.apartmentsModel})
-      : super(key: key);
+  const UserView({
+    Key? key,
+    required this.buildingsModel,
+    required this.usersModel,
+    required this.apartmentsModel,
+  }) : super(key: key);
 
   @override
   State<UserView> createState() => _UserViewState();
@@ -111,22 +111,27 @@ class _UserViewState extends State<UserView> {
   Content? content;
   void editRow(int rowIndex) {
     showEditUserRowOverlay(
-        context,
-        widget.buildingsModel,
-        widget.apartmentsModel,
-        widget.usersModel.result!.reversed.toList()[rowIndex]);
+      context,
+      widget.buildingsModel,
+      widget.apartmentsModel,
+      widget.usersModel.result!.reversed.toList()[rowIndex],
+    );
   }
 
   void deleteRow(int rowIndex) async {
-    if (await EmsDialog.confirm(context,
-          title: StringsManager.delete_user.tr(),
-          message: StringsManager.are_you_sure_you_want_to_delete_this_user.tr(),
-          confirmLabel: StringsManager.delete.tr(),
-          cancelLabel: StringsManager.cancel.tr())) {
-          BlocProvider.of<UserBloc>(context).add(DeleteUserData(
-              userId:
-                  widget.usersModel.result!.reversed.toList()[rowIndex].id));
-        }
+    if (await EmsDialog.confirm(
+      context,
+      title: StringsManager.delete_user.tr(),
+      message: StringsManager.are_you_sure_you_want_to_delete_this_user.tr(),
+      confirmLabel: StringsManager.delete.tr(),
+      cancelLabel: StringsManager.cancel.tr(),
+    )) {
+      BlocProvider.of<UserBloc>(context).add(
+        DeleteUserData(
+          userId: widget.usersModel.result!.reversed.toList()[rowIndex].id,
+        ),
+      );
+    }
   }
 
   void getPageCount(int count) {
@@ -186,8 +191,9 @@ class _UserViewState extends State<UserView> {
   }
 
   Future<List<int>> exportDataGridToExcel() async {
-    final Workbook workbook = _key.currentState!
-        .exportToExcelWorkbook(excludeColumns: ['buttonColumn']);
+    final Workbook workbook = _key.currentState!.exportToExcelWorkbook(
+      excludeColumns: ['buttonColumn'],
+    );
     final Worksheet sheet = workbook.worksheets[0];
     final Style style = workbook.styles.add('Style1');
     style.fontSize = 14;
@@ -200,8 +206,9 @@ class _UserViewState extends State<UserView> {
     titleStyle.hAlign = HAlignType.center;
     sheet.getRangeByIndex(1, 1, 1, sheet.columns.count).cellStyle = titleStyle;
     sheet
-        .getRangeByIndex(2, 1, sheet.rows.count, sheet.columns.count)
-        .cellStyle = style;
+            .getRangeByIndex(2, 1, sheet.rows.count, sheet.columns.count)
+            .cellStyle =
+        style;
     final List<int> bytes = workbook.saveAsStream();
     workbook.dispose();
     return bytes;
@@ -217,28 +224,29 @@ class _UserViewState extends State<UserView> {
     if (AppSettings.userType == 1) {
       content = Content.full();
     } else {
-      content = (BlocProvider.of<PermissionBloc>(context)
-                  .rolesModelBloc
-                  ?.result!
-                  .reversed
-                  .toList()
-                  ?.firstWhere(
-                      (element) => element.roleId == AppSettings.userType))
+      content =
+          (BlocProvider.of<PermissionBloc>(
+                context,
+              ).rolesModelBloc?.result!.reversed.toList()?.firstWhere(
+                (element) => element.roleId == AppSettings.userType,
+              ))
               ?.contents
-              ?.firstWhere((element) =>
-                  element.contentName == Statics.getRoleName('User')) ??
+              ?.firstWhere(
+                (element) => element.contentName == Statics.getRoleName('User'),
+              ) ??
           Content();
     }
     // TODO: implement initState
     super.initState();
     _dataSource = GridDataSource(
-        dynamicGridData: widget.usersModel.result!.reversed.toList(),
-        ctx: context,
-        pageName: StringsManager.user_screen.tr(),
-        editRow: editRow,
-        deleteRow: deleteRow,
-        content: content,
-        resetRow: () {});
+      dynamicGridData: widget.usersModel.result!.reversed.toList(),
+      ctx: context,
+      pageName: StringsManager.user_screen.tr(),
+      editRow: editRow,
+      deleteRow: deleteRow,
+      content: content,
+      resetRow: () {},
+    );
     _dataSource.updateDataGridSource();
   }
 
@@ -247,52 +255,56 @@ class _UserViewState extends State<UserView> {
     getScreenSize(context);
     return isGetData
         ? EmsGridPanel(
-      title: StringsManager.user.tr(),
-      toolbar: GridToolbar(
-                            columnPickerColumns: UserModel.userColumns,
-                            newRowFunction: () {
-                              showUserRowOverlay(context, widget.buildingsModel,
-                                  widget.apartmentsModel);
-                            },
-                            pageName: 'User',
-                            getEXL: exportDataGridToExcel,
-                            searchData: widget.usersModel.result!,
-                            searchResult: searchList,
-                            fromGrid: true,
-                            refreshGrid: switchAndUpdateSource,
-                            refreshGridColumns: updateColumnsVisibility,
-                            refreshPageFunction: refreshUserPage,
-                          ),
-      child: Column(
-        children: [
-          Expanded(child: _buildDataGrid(
-                                  SfDataGrid(
-                                    key: _key,
-                                    columnWidthMode:
-                                        Responsive.isMobile(context)
-                                            ? ColumnWidthMode.auto
-                                            : ColumnWidthMode.fill,
-                                    gridLinesVisibility:
-                                        GridLinesVisibility.both,
-                                    headerGridLinesVisibility:
-                                        GridLinesVisibility.both,
-                                    source: _dataSource,
-                                    columns: UserModel.getGridColumns(
-                                        visibilityList),
-                                    selectionMode: SelectionMode.multiple,
-                                    rowsPerPage: pageCount,
-                                  ),
-                                )),
-          EmsGridFooter(child: widget.usersModel.result!.isNotEmpty
-                                    ? DataGridPager(
-                                        _dataSource,
-                                        widget.usersModel.result!.length,
-                                        getPageIndex,
-                                        getPageCount)
-                                    : const SizedBox()),
-        ],
-      ),
-    )
+            title: StringsManager.user.tr(),
+            toolbar: GridToolbar(
+              columnPickerColumns: UserModel.userColumns,
+              newRowFunction: () {
+                showUserRowOverlay(
+                  context,
+                  widget.buildingsModel,
+                  widget.apartmentsModel,
+                );
+              },
+              pageName: 'User',
+              getEXL: exportDataGridToExcel,
+              searchData: widget.usersModel.result!,
+              searchResult: searchList,
+              fromGrid: true,
+              refreshGrid: switchAndUpdateSource,
+              refreshGridColumns: updateColumnsVisibility,
+              refreshPageFunction: refreshUserPage,
+            ),
+            child: Column(
+              children: [
+                Expanded(
+                  child: _buildDataGrid(
+                    SfDataGrid(
+                      key: _key,
+                      columnWidthMode: Responsive.isMobile(context)
+                          ? ColumnWidthMode.auto
+                          : ColumnWidthMode.fill,
+                      gridLinesVisibility: GridLinesVisibility.both,
+                      headerGridLinesVisibility: GridLinesVisibility.both,
+                      source: _dataSource,
+                      columns: UserModel.getGridColumns(visibilityList),
+                      selectionMode: SelectionMode.multiple,
+                      rowsPerPage: pageCount,
+                    ),
+                  ),
+                ),
+                EmsGridFooter(
+                  child: widget.usersModel.result!.isNotEmpty
+                      ? DataGridPager(
+                          _dataSource,
+                          widget.usersModel.result!.length,
+                          getPageIndex,
+                          getPageCount,
+                        )
+                      : const SizedBox(),
+                ),
+              ],
+            ),
+          )
         : const LoadingScreen();
   }
 }

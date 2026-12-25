@@ -59,9 +59,9 @@ class FixtureAdapter implements HttpClientAdapter {
     },
     'Consumption/GetPageData': {
       'meters': [
-        {'id': 1, 'name': 'Main panel A', 'meterTypeId': 1, 'tagId': 1},
-        {'id': 2, 'name': 'Water riser 2', 'meterTypeId': 2, 'tagId': 2},
-        {'id': 3, 'name': 'Boiler gas', 'meterTypeId': 3, 'tagId': 2},
+        {'id': 1, 'name': 'Main panel A', 'meterTypeId': 1, 'tagId': 1, 'tagName': 'Tower A', 'buildingId': 1, 'buildingName': 'Tower A'},
+        {'id': 2, 'name': 'Water riser 2', 'meterTypeId': 2, 'tagId': 2, 'tagName': 'Tower B', 'buildingId': 2, 'buildingName': 'Tower B'},
+        {'id': 3, 'name': 'Boiler gas', 'meterTypeId': 3, 'tagId': 2, 'tagName': 'Tower B', 'buildingId': 2, 'buildingName': 'Tower B'},
       ],
       'tags': [
         {'id': 1, 'name': 'Tower A'},
@@ -72,15 +72,33 @@ class FixtureAdapter implements HttpClientAdapter {
         {'id': 2, 'name': 'Water'},
         {'id': 3, 'name': 'Gas'},
       ],
-      'dateGroups': [
-        {'id': 1, 'name': 'Day'},
-        {'id': 2, 'name': 'Month'},
+      'dateGroups': [1, 2, 3, 4],
+    },
+    'Permission/GetRolesContents': {
+      'result': [
+        for (final r in const [[1, 'Admin'], [2, 'Operator'], [3, 'Viewer']])
+          {
+            'roleId': r[0],
+            'roleName': r[1],
+            'contents': [
+              for (final c in const ['City', 'Building', 'Meter', 'Reports', 'Users'])
+                {
+                  'content': c.length,
+                  'contentName': c,
+                  'canView': true,
+                  'canAdd': r[0] != 3,
+                  'canEdit': r[0] != 3,
+                  'canDownload': true,
+                  'canDelete': r[0] == 1,
+                },
+            ],
+          },
       ],
     },
     'Analysis/GetPageData': {
       'meters': [
-        {'id': 1, 'name': 'Main panel A', 'tagId': 1, 'meterTypeId': 1},
-        {'id': 2, 'name': 'Water riser 2', 'tagId': 2, 'meterTypeId': 2},
+        {'id': 1, 'name': 'Main panel A', 'tagId': 1, 'tagName': 'Tower A', 'meterTypeId': 1, 'buildingId': 1, 'buildingName': 'Tower A'},
+        {'id': 2, 'name': 'Water riser 2', 'tagId': 2, 'tagName': 'Tower B', 'meterTypeId': 2, 'buildingId': 2, 'buildingName': 'Tower B'},
       ],
       'meterTypes': [
         {'id': 1, 'name': 'Electricity'},
@@ -90,8 +108,13 @@ class FixtureAdapter implements HttpClientAdapter {
         {'id': 1, 'name': 'Tower A'},
         {'id': 2, 'name': 'Tower B'},
       ],
-      'parameters': [],
-      'parameterGroups': [],
+      'parameters': [
+        {'id': 1, 'name': 'Active energy', 'isEnergy': true, 'parameterGroupId': 1},
+        {'id': 2, 'name': 'Voltage L1', 'isEnergy': false, 'parameterGroupId': 1},
+      ],
+      'parameterGroups': [
+        {'id': 1, 'name': 'Power meter', 'meterTypeId': 1},
+      ],
     },
   };
 

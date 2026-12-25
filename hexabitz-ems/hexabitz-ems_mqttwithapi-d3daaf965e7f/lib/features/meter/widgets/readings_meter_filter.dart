@@ -1,3 +1,5 @@
+import 'package:ems/core/design/ems_tokens.dart';
+import 'package:ems/core/design/ems_buttons.dart';
 import 'dart:async';
 
 import 'package:auto_size_text/auto_size_text.dart';
@@ -100,9 +102,7 @@ class _ReadingsMeterFilterState extends State<ReadingsMeterFilter> {
                         child: SizedBox(
                           height: double.infinity,
                           child: ElevatedButton(
-                            style: ButtonStyle(
-                                backgroundColor: MaterialStateColor.resolveWith(
-                                    (states) => Colors.blue[400]!)),
+                            style: EmsButtons.solid(EmsColors.brandDeep),
                             onPressed: () {
                               if ((meterName.isNotEmpty)) {
                                 var meterId = meters.keys.firstWhere(
@@ -151,9 +151,7 @@ class _ReadingsMeterFilterState extends State<ReadingsMeterFilter> {
                         child: SizedBox(
                           height: double.infinity,
                           child: ElevatedButton(
-                            style: ButtonStyle(
-                                backgroundColor: MaterialStateColor.resolveWith(
-                                    (states) => Colors.green[400]!)),
+                            style: EmsButtons.solid(EmsColors.success),
                             onPressed: () {
                               widget.refresh();
                             },
@@ -175,9 +173,7 @@ class _ReadingsMeterFilterState extends State<ReadingsMeterFilter> {
                         child: SizedBox(
                           height: double.infinity,
                           child: ElevatedButton(
-                            style: ButtonStyle(
-                                backgroundColor: MaterialStateColor.resolveWith(
-                                    (states) => Colors.red[400]!)),
+                            style: EmsButtons.soft(EmsColors.danger),
                             onPressed: () {
                               meterName = '';
                               widget.filterAndUpdate(widget.allReadings.result);

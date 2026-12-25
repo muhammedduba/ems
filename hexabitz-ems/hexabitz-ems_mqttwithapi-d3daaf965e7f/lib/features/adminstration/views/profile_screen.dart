@@ -32,10 +32,7 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     getScreenSize(context);
-    return EmsScaffold(
-      title: StringsManager.profile.tr(),
-      body: ProfileView(),
-    );
+    return EmsScaffold(title: StringsManager.profile.tr(), body: ProfileView());
   }
 }
 
@@ -61,17 +58,19 @@ class _ProfileViewState extends State<ProfileView> {
   }
 
   void deleteRow(int rowIndex) async {
-    if (await EmsDialog.confirm(context,
-          title: StringsManager.delete_profile.tr(),
-          message: StringsManager.are_you_sure_you_want_to_delete_this_profile.tr(),
-          confirmLabel: StringsManager.delete.tr(),
-          cancelLabel: StringsManager.cancel.tr())) {
-          // BlocProvider.of<TagBloc>(context).add(
-          //   DeleteTagData(
-          //       tagModelId:
-          //           widget.data.result![rowIndex + (pageIndex * pageCount)].id),
-          // );
-        }
+    if (await EmsDialog.confirm(
+      context,
+      title: StringsManager.delete_profile.tr(),
+      message: StringsManager.are_you_sure_you_want_to_delete_this_profile.tr(),
+      confirmLabel: StringsManager.delete.tr(),
+      cancelLabel: StringsManager.cancel.tr(),
+    )) {
+      // BlocProvider.of<TagBloc>(context).add(
+      //   DeleteTagData(
+      //       tagModelId:
+      //           widget.data.result![rowIndex + (pageIndex * pageCount)].id),
+      // );
+    }
   }
 
   void getPageCount(int count) {
@@ -128,8 +127,9 @@ class _ProfileViewState extends State<ProfileView> {
   }
 
   Future<List<int>> exportDataGridToExcel() async {
-    final Workbook workbook = _key.currentState!
-        .exportToExcelWorkbook(excludeColumns: ['buttonColumn']);
+    final Workbook workbook = _key.currentState!.exportToExcelWorkbook(
+      excludeColumns: ['buttonColumn'],
+    );
     final Worksheet sheet = workbook.worksheets[0];
     final Style style = workbook.styles.add('Style1');
     style.fontSize = 14;
@@ -142,8 +142,9 @@ class _ProfileViewState extends State<ProfileView> {
     titleStyle.hAlign = HAlignType.center;
     sheet.getRangeByIndex(1, 1, 1, sheet.columns.count).cellStyle = titleStyle;
     sheet
-        .getRangeByIndex(2, 1, sheet.rows.count, sheet.columns.count)
-        .cellStyle = style;
+            .getRangeByIndex(2, 1, sheet.rows.count, sheet.columns.count)
+            .cellStyle =
+        style;
     final List<int> bytes = workbook.saveAsStream();
     workbook.dispose();
     return bytes;
@@ -159,14 +160,17 @@ class _ProfileViewState extends State<ProfileView> {
     if (AppSettings.userType == 1) {
       content = Content.full();
     } else {
-      content = (BlocProvider.of<PermissionBloc>(context)
-                  .rolesModelBloc
-                  ?.result
-                  ?.firstWhere(
-                      (element) => element.roleId == AppSettings.userType))
+      content =
+          (BlocProvider.of<PermissionBloc>(
+                context,
+              ).rolesModelBloc?.result?.firstWhere(
+                (element) => element.roleId == AppSettings.userType,
+              ))
               ?.contents
-              ?.firstWhere((element) =>
-                  element.contentName == Statics.getRoleName('Profile')) ??
+              ?.firstWhere(
+                (element) =>
+                    element.contentName == Statics.getRoleName('Profile'),
+              ) ??
           Content();
     }
     super.initState();
@@ -178,17 +182,17 @@ class _ProfileViewState extends State<ProfileView> {
       title: StringsManager.profile.tr(),
       toolbar: const SizedBox(height: 4),
       child: FutureBuilder(
-                            future: getVisibilityData(),
-                            builder: (context, snapshot) {
-                              if (snapshot.connectionState !=
-                                      ConnectionState.done &&
-                                  isFirstBuild) {
-                                return const LoadingScreen();
-                              } else {
-                                isFirstBuild = false;
-                                return SizedBox();
-                              }
-                            }),
+        future: getVisibilityData(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done &&
+              isFirstBuild) {
+            return const LoadingScreen();
+          } else {
+            isFirstBuild = false;
+            return SizedBox();
+          }
+        },
+      ),
     );
   }
 }

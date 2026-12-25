@@ -1,3 +1,5 @@
+import 'package:ems/core/design/ems_tokens.dart';
+import 'package:ems/core/design/ems_buttons.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:auto_size_text/auto_size_text.dart';
@@ -101,9 +103,7 @@ class _CurrentReportViewState extends State<CurrentReportView> {
               SizedBox(
                 //width: 150.h,
                 child: ElevatedButton(
-                  style: ButtonStyle(
-                      backgroundColor: MaterialStateColor.resolveWith(
-                          (states) => Colors.orange /*Colors.red*/)),
+                  style: EmsButtons.solid(EmsColors.warning),
                   onPressed: () async {
 /*                          ReportFileModel report =
                               await reporting.savePDF(context);
