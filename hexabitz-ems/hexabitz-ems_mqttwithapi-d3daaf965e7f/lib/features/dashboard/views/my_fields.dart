@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:ems/core/design/ems_motion.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
 import 'package:ems/core/ui_helpers/responsive.dart';
 import 'package:ems/core/ui_helpers/screen_utile.dart';
@@ -12,20 +13,20 @@ class MyFiles extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Size _size = MediaQuery.of(context).size;
     getScreenSize(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          StringsManager.information.tr(),
-          style: TextStyle(
-            fontSize: 40,
-            fontWeight: FontWeight.w500,
+        EmsEntrance(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 8, bottom: 14),
+            child: Text(
+              StringsManager.information.tr(),
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
           ),
         ),
-        const SizedBox(height: 16),
         (typeOfTheme == 2)
             ? FileInfoCardGridView(
                 crossAxisCount: 1,
@@ -61,8 +62,13 @@ class FileInfoCardGridView extends StatelessWidget {
           crossAxisSpacing: 16,
           mainAxisSpacing: 16,
           childAspectRatio: childAspectRatio,
-          mainAxisExtent: 225),
-      itemBuilder: (context, index) => InfoCard(cardInfo: demoMyData[index]),
+          mainAxisExtent: Responsive.isMobile(context) ? 190 : 200),
+      itemBuilder: (context, index) => EmsEntrance(
+        index: index + 1,
+        offset: const Offset(0, 22),
+        scale: 0.96,
+        child: InfoCard(cardInfo: demoMyData[index]),
+      ),
     );
   }
 }

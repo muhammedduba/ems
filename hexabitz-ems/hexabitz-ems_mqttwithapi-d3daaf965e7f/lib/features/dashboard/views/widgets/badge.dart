@@ -1,6 +1,7 @@
-import 'package:ems/core/ui_helpers/responsive.dart';
 import 'package:ems/features/dashboard/blocs/dashboard_bloc/dashboard_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:ems/core/design/ems_motion.dart';
+import 'package:ems/core/design/ems_tokens.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class BadgeWidget extends StatefulWidget {
@@ -35,32 +36,39 @@ class _BadgeWidgetState extends State<BadgeWidget> {
         }
       },
       child: Stack(
+        clipBehavior: Clip.none,
         alignment: Alignment.center,
         children: [
           widget.child,
-          Positioned(
-            right: Responsive.isMobile(context) ? 5 : 0,
-            top: 8,
-            child: Container(
-              padding: const EdgeInsets.all(2.0),
-              // color: Theme.of(context).accentColor,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10.0),
-                color: value == '0' ? Colors.transparent : Colors.red,
-              ),
-              constraints: const BoxConstraints(
-                minWidth: 16,
-                minHeight: 16,
-              ),
-              child: Text(
-                value,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: value == '0'
-                      ? 0
-                      : Responsive.isMobile(context)
-                          ? 8
-                          : 10,
+          PositionedDirectional(
+            end: 2,
+            top: 4,
+            child: IgnorePointer(
+              child: AnimatedScale(
+                scale: value == '0' ? 0 : 1,
+                duration: EmsMotion.base,
+                curve: EmsMotion.pop,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10.0),
+                    color: EmsColors.danger,
+                    border: Border.all(color: EmsColors.canvas, width: 2),
+                  ),
+                  constraints: const BoxConstraints(
+                    minWidth: 18,
+                    minHeight: 18,
+                  ),
+                  child: Text(
+                    value,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 10,
+                      height: 1.3,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
               ),
             ),

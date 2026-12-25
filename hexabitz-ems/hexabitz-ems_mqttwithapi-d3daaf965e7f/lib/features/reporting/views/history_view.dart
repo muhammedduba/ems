@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:ems/core/design/ems_panel.dart';
 import 'package:ems/core/design/ems_dialog.dart';
 import 'dart:typed_data';
@@ -57,20 +58,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
   @override
   Widget build(BuildContext context) {
     getScreenSize(context);
-    return Scaffold(
-      drawer: const SideMenu(),
-      appBar: AppBar(
-        backgroundColor: AppColors.appBarColor,
-        title: Text(
-          StringsManager.history.tr(),
-          style: Theme.of(context)
-              .textTheme
-              .displayLarge!
-              .apply(color: AppColors.white),
-        ),
-        centerTitle: true,
-        // backgroundColor: secondaryColor,
-      ),
+    return EmsScaffold(
+      title: StringsManager.history.tr(),
       body: BlocProvider(
         create: (context) => ReportBloc()..add(FetchReportsData()),
         child: Builder(
@@ -104,7 +93,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   return const SizedBox();
                 })),
       ),
-      bottomSheet: const CreditFooter(),
     );
   }
 
@@ -220,51 +208,12 @@ class _HistoryViewState extends State<HistoryView> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding:
-          EdgeInsets.only(bottom: 30.h, top: 10.h, left: 10.w, right: 10.w),
-      child: SizedBox(
-        child: DecoratedBox(
-          decoration: const BoxDecoration(
-            color: Colors.blue,
-            borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(4), topRight: Radius.circular(4)),
-          ),
-          child: Padding(
-            padding: EdgeInsets.only(top: 3.0.h),
-            child: SizedBox(
-              child: DecoratedBox(
-                decoration: const BoxDecoration(
-                    color: Colors.white,
-                    border: Border(
-                      bottom: BorderSide(color: Colors.black12),
-                      left: BorderSide(color: Colors.black12),
-                      right: BorderSide(color: Colors.black12),
-                    )),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding:
-                          EdgeInsets.symmetric(vertical: 8.h, horizontal: 5.w),
-                      child:  Text(
-                        StringsManager.history.tr(),
-                        style: TextStyle(
-                            color: Colors.blue,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 20.0),
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 4.0.w),
-                      child: const Divider(color: Colors.black26),
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 10.0.w, vertical: 15.0.h),
-                        child: _buildDataGrid(
+    return EmsGridPanel(
+      title: StringsManager.history.tr(),
+      toolbar: const SizedBox(height: 4),
+      child: Column(
+        children: [
+          Expanded(child: _buildDataGrid(
                           SfDataGrid(
                             key: _key,
                             allowSwiping: true,
@@ -291,21 +240,21 @@ class _HistoryViewState extends State<HistoryView> {
                                               .result![rowIndex +
                                                   (pageIndex * pageCount)]
                                               .url);
-                                          //   if (CurrentPlatform.isDesktop()) {
-                                          //     FileSaveHelper.saveTemporarilyAndLaunchFile(
-                                          //         File(widget
-                                          //                 .reportsHistory[(rowIndex +
-                                          //                     (pageIndex *
-                                          //                         pageCount))]
-                                          //                 .path)
-                                          //             .readAsBytesSync(),
-                                          //         "emsTemPdf${DateTime.now().millisecondsSinceEpoch}.pdf");
-                                          //   } else {
-                                          //     PdfApi.openFile(File(widget
-                                          //         .reportsHistory[(rowIndex +
-                                          //             (pageIndex * pageCount))]
-                                          //         .path));
-                                          //   }
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
                                         },
                                         child: AutoSizeText(
                                           StringsManager.open.tr(),
@@ -372,34 +321,15 @@ class _HistoryViewState extends State<HistoryView> {
                             selectionMode: SelectionMode.multiple,
                             rowsPerPage: pageCount,
                           ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 50.h,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                            color: Colors.blue[50],
-                            border: const Border(
-                              bottom: BorderSide(color: Colors.black12),
-                              left: BorderSide(color: Colors.black12),
-                              right: BorderSide(color: Colors.black12),
-                            )),
-                        child: widget.reportsHistory.result!.isNotEmpty
+                        )),
+          EmsGridFooter(child: widget.reportsHistory.result!.isNotEmpty
                             ? DataGridPager(
                                 _dataSource,
                                 widget.reportsHistory.result!.length,
                                 getPageIndex,
                                 getPageCount)
-                            : const SizedBox(),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
+                            : const SizedBox()),
+        ],
       ),
     );
   }

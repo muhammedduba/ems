@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_form.dart';
 import 'package:ems/core/design/ems_dialog.dart';
 import 'dart:async';
 
@@ -457,7 +458,7 @@ class _MeterRowState extends State<MeterRow> {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return EmsFormCard(
       child: LayoutBuilder(
         builder: (context, constraints) {
           return Column(
@@ -465,7 +466,7 @@ class _MeterRowState extends State<MeterRow> {
               Form(
                 key: _formKey,
                 autovalidateMode: AutovalidateMode.always,
-                child: Card(
+                child: EmsFormCard(
                   child: SizedBox(
                     height: widget.hight,
                     child: CustomScrollView(

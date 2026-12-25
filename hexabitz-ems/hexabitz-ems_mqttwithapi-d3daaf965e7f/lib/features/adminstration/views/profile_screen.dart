@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:ems/core/design/ems_panel.dart';
 import 'package:ems/core/design/ems_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -31,58 +32,10 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     getScreenSize(context);
-    return Scaffold(
-        drawer: const SideMenu(),
-        appBar: AppBar(
-          backgroundColor: AppColors.appBarColor,
-          title: Text(
-            StringsManager.profile.tr(),
-            style: Theme.of(context)
-                .textTheme
-                .displayLarge!
-                .apply(color: AppColors.white),
-          ),
-          centerTitle: true,
-          // backgroundColor: secondaryColor,
-        ),
-        bottomSheet: const CreditFooter(),
-        body: ProfileView()
-        // BlocProvider(
-        //   create: (context) => TagBloc()..add(FetchTagData()),
-        //   child: Builder(
-        //     builder: (context) => BlocBuilder(
-        //       bloc: BlocProvider.of<TagBloc>(context),
-        //       buildWhen: (TagState previos, TagState current) {
-        //         return (current.rebuildNUmber == 1 ||
-        //             (current).rebuildNUmber == 0);
-        //       },
-        //       builder: (context, state) {
-        //         if (state is TagLoading) {
-        //           return const LoadingScreen();
-        //         } else if (state is TagLoaded) {
-        //           if (state.rebuildNUmber == 1) {
-        //             BlocProvider.of<TagBloc>(context).add(FetchTagData());
-        //             return const SizedBox();
-        //           }
-        //           return ProfileView(
-        //               //state.tags!,
-        //               );
-        //         } else if (state is TagLoadError) {
-        //           return SimpleErrorWidget(
-        //             type: state.error.errorType,
-        //             body: state.error.msg,
-        //             canClose: false,
-        //             tryAgainFunction: () {
-        //               BlocProvider.of<TagBloc>(context).add(FetchTagData());
-        //             },
-        //           );
-        //         }
-        //         return const SizedBox();
-        //       },
-        //     ),
-        //   ),
-        // ),
-        );
+    return EmsScaffold(
+      title: StringsManager.profile.tr(),
+      body: ProfileView(),
+    );
   }
 }
 
@@ -221,45 +174,10 @@ class _ProfileViewState extends State<ProfileView> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding:
-          EdgeInsets.only(bottom: 30.h, top: 10.h, left: 10.w, right: 10.w),
-      child: SizedBox(
-        child: DecoratedBox(
-          decoration: const BoxDecoration(
-            color: Colors.blue,
-            borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(4), topRight: Radius.circular(4)),
-          ),
-          child: Padding(
-            padding: EdgeInsets.only(top: 3.0.h),
-            child: SizedBox(
-              child: DecoratedBox(
-                decoration: const BoxDecoration(color: Colors.white),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding:
-                          EdgeInsets.symmetric(vertical: 8.h, horizontal: 5.w),
-                      child:  Text(
-                        StringsManager.profile.tr(),
-                        style: TextStyle(
-                            color: Colors.blue,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 20.0),
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 4.0.w),
-                      child: const Divider(color: Colors.black26),
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 10.0.w, vertical: 15.0.h),
-                        child: FutureBuilder(
+    return EmsGridPanel(
+      title: StringsManager.profile.tr(),
+      toolbar: const SizedBox(height: 4),
+      child: FutureBuilder(
                             future: getVisibilityData(),
                             builder: (context, snapshot) {
                               if (snapshot.connectionState !=
@@ -271,15 +189,6 @@ class _ProfileViewState extends State<ProfileView> {
                                 return SizedBox();
                               }
                             }),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

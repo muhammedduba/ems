@@ -122,12 +122,19 @@ flutter:
   fonts:
     - family: CAIRO
       fonts:
-        - asset: assets/fonts/cairo/static/Cairo-Bold.TTF
-        - asset: assets/fonts/cairo/static/Cairo-Black.TTF
-        - asset: assets/fonts/cairo/static/Cairo-Regular.TTF
-        - asset: assets/fonts/cairo/static/Cairo-ExtraLight.TTF
-        - asset: assets/fonts/cairo/static/Cairo-ExtraBold.TTF
-        - asset: assets/fonts/cairo/static/Cairo-Medium.TTF
-        - asset: assets/fonts/cairo/static/Cairo-Light.TTF
-        - asset: assets/fonts/cairo/static/Cairo-SemiBold.TTF
-        - asset: assets/fonts/cairo/Cairo-VariableFont_wght.TTF
+        - asset: assets/fonts/cairo/static/Cairo-ExtraLight.ttf
+          weight: 200
+        - asset: assets/fonts/cairo/static/Cairo-Light.ttf
+          weight: 300
+        - asset: assets/fonts/cairo/static/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/cairo/static/Cairo-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/cairo/static/Cairo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/cairo/static/Cairo-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/cairo/static/Cairo-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/cairo/static/Cairo-Black.ttf
+          weight: 900

@@ -1,6 +1,8 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:ems/core/ui_helpers/screen_utile.dart';
 import 'package:flutter/material.dart';
+import 'package:ems/core/design/ems_form.dart';
+import 'package:ems/core/design/ems_tokens.dart';
 import 'package:flutter/services.dart';
 
 class RowTextfield extends StatefulWidget {
@@ -48,51 +50,30 @@ class _RowTextfieldState extends State<RowTextfield> {
   @override
   Widget build(BuildContext context) {
     getScreenSize(widget.parentContext);
-    return ListTile(
-      dense: true,
-      leading: SizedBox(
-        width: 180,
-        child: AutoSizeText(
-          widget.label,
-          style: const TextStyle(fontSize: 18.0, fontWeight: FontWeight.w600),
-        ),
-      ),
-      title: SizedBox(
-        width: 250,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: widget.isEnabled ? Colors.white : Colors.grey[300],
-          ),
-          child: TextFormField(
-            enabled: widget.isEnabled,
-            validator: widget.isEnabled ? widget.validator : null,
-            inputFormatters: widget.inputFormatters,
-            textAlignVertical: TextAlignVertical.center,
-            maxLines: 1,
-            controller: widget.controller,
-            textAlign: TextAlign.center,
-            decoration: InputDecoration(
-              contentPadding: const EdgeInsets.fromLTRB(5.0, 0, 5.0, 0),
-              isDense: false,
-              border: const OutlineInputBorder(
-                borderRadius: BorderRadius.all(
-                  Radius.circular(5.0),
-                ),
-              ),
-              hintText: widget.hint,
-              suffixIcon: _textfieldText.isNotEmpty
-                  ? IconButton(
-                      icon: const Icon(Icons.clear),
-                      splashRadius: 25,
-                      onPressed: () {
-                        setState(() {
-                          widget.controller.clear();
-                        });
-                      },
-                    )
-                  : null,
-            ),
-          ),
+    return EmsFieldRow(
+      label: widget.label,
+      child: TextFormField(
+        enabled: widget.isEnabled,
+        validator: widget.isEnabled ? widget.validator : null,
+        inputFormatters: widget.inputFormatters,
+        textAlignVertical: TextAlignVertical.center,
+        maxLines: 1,
+        controller: widget.controller,
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            color: widget.isEnabled ? EmsColors.ink : EmsColors.muted),
+        decoration: InputDecoration(
+          hintText: widget.hint,
+          fillColor: widget.isEnabled ? null : EmsColors.canvas,
+          suffixIcon: _textfieldText.isNotEmpty && widget.isEnabled
+              ? IconButton(
+                  icon: const Icon(Icons.close_rounded, size: 18),
+                  onPressed: () {
+                    setState(() {
+                      widget.controller.clear();
+                    });
+                  },
+                )
+              : null,
         ),
       ),
     );

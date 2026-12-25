@@ -1,4 +1,4 @@
-import 'package:ems/core/theme/app_colors.dart';
+import 'package:ems/core/design/ems_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -47,40 +47,38 @@ class SimpleTextFieldState extends State<SimpleTextField> {
 
   @override
   Widget build(BuildContext context) {
-    focusedColor = AppColors.lightGreen;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Container(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: TextFormField(
-            onFieldSubmitted: widget.onFieldSubmitted,
-            controller: widget.textEditingController,
-            inputFormatters: widget.inputFormatters,
-            textInputAction: widget.textInputAction,
-            onChanged: widget.onChanged,
-            keyboardType: widget.textInputType,
-            validator: widget.validator,
-            cursorColor: widget.color,
-            decoration: InputDecoration(
-                contentPadding: const EdgeInsets.only(bottom: 0),
-                focusedBorder: UnderlineInputBorder(
-                    borderSide: BorderSide(color: widget.color)),
-                enabled: widget.enabled,
-                disabledBorder: UnderlineInputBorder(
-                    borderSide: BorderSide(color: widget.color)),
-                hintText: widget.hint,
-                icon: widget.icon,
-                errorStyle: const TextStyle(fontSize: 18),
-                labelText: widget.textLabel,
-                labelStyle: TextStyle(fontSize: 18, color: widget.color)),
-            obscureText: widget.isPasswordField,
-            style: TextStyle(fontSize: 18 , color: widget.color),
-          ),
+    final dark = widget.color != Colors.white;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 7),
+      child: TextFormField(
+        onFieldSubmitted: widget.onFieldSubmitted,
+        controller: widget.textEditingController,
+        inputFormatters: widget.inputFormatters,
+        textInputAction: widget.textInputAction,
+        onChanged: widget.onChanged,
+        keyboardType: widget.textInputType,
+        validator: widget.validator,
+        enabled: widget.enabled,
+        cursorColor: EmsColors.brandDeep,
+        obscureText: widget.isPasswordField,
+        style: Theme.of(context)
+            .textTheme
+            .bodyLarge
+            ?.copyWith(color: EmsColors.ink, fontWeight: FontWeight.w500),
+        decoration: InputDecoration(
+          hintText: widget.hint,
+          labelText: widget.textLabel,
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+          prefixIcon: widget.icon == null
+              ? null
+              : IconTheme(
+                  data: IconThemeData(
+                      color: dark ? widget.color : EmsColors.muted, size: 20),
+                  child: widget.icon!,
+                ),
         ),
-      ],
+      ),
     );
   }
 }

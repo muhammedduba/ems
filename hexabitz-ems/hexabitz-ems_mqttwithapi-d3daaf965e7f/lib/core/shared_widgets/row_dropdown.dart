@@ -5,6 +5,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
 import 'package:ems/core/ui_helpers/screen_utile.dart';
 import 'package:flutter/material.dart';
+import 'package:ems/core/design/ems_form.dart';
+import 'package:ems/core/design/ems_tokens.dart';
 
 class RowDropdown extends StatefulWidget {
   RowDropdown({
@@ -113,29 +115,27 @@ class _RowDropdownState extends State<RowDropdown> {
   @override
   Widget build(BuildContext context) {
     getScreenSize(context);
-    return ListTile(
-      dense: true,
-      leading: SizedBox(
-        width: 180,
-        child: AutoSizeText(
-          widget.label,
-          style: const TextStyle(fontSize: 18.0, fontWeight: FontWeight.w600),
+    final enabled = !(widget.disable || widget.startIndex == -1);
+    return EmsFieldRow(
+      label: widget.label,
+      child: Container(
+        height: 44,
+        padding: const EdgeInsetsDirectional.only(start: 4, end: 8),
+        decoration: BoxDecoration(
+          color: enabled ? EmsColors.surfaceSunk : EmsColors.canvas,
+          border: Border.all(color: EmsColors.line),
+          borderRadius: EmsRadius.field,
         ),
-      ),
-      title: SizedBox(
-        height: 35,
-        width: 250,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: Colors.black54, width: 0.7),
-              borderRadius: const BorderRadius.all(
-                Radius.circular(5),
-              )),
+        child: DropdownButtonHideUnderline(
           child: DropdownButton(
               isExpanded: true,
-              alignment: AlignmentDirectional.center,
-              underline: const SizedBox(),
+              borderRadius: BorderRadius.circular(EmsRadius.md),
+              dropdownColor: EmsColors.surface,
+              icon: const Icon(Icons.keyboard_arrow_down_rounded),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(color: enabled ? EmsColors.ink : EmsColors.muted),
               value: _currentGroup,
               items: _dropDownMenuItems,
               onChanged: widget.disable

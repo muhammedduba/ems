@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:ems/core/design/ems_panel.dart';
 import 'package:ems/core/design/ems_dialog.dart';
 import 'package:auto_size_text/auto_size_text.dart';
@@ -38,21 +39,8 @@ class CityScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     getScreenSize(context);
-    return Scaffold(
-      drawer: const SideMenu(),
-      appBar: AppBar(
-        backgroundColor: AppColors.appBarColor,
-        title: Text(
-          StringsManager.city.tr(),
-          style: Theme.of(context)
-              .textTheme
-              .displayLarge!
-              .apply(color: AppColors.white),
-        ),
-        centerTitle: true,
-        // backgroundColor: secondaryColor,
-      ),
-      bottomSheet: const CreditFooter(),
+    return EmsScaffold(
+      title: StringsManager.city.tr(),
       body: BlocProvider(
         create: (context) => CityBloc()..add(FetchCityData()),
         child: Builder(
@@ -232,41 +220,9 @@ class _CityViewState extends State<CityView> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding:
-          EdgeInsets.only(bottom: 30.h, top: 10.h, left: 10.w, right: 10.w),
-      child: SizedBox(
-        child: DecoratedBox(
-          decoration: const BoxDecoration(
-            color: Colors.blue,
-            borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(4), topRight: Radius.circular(4)),
-          ),
-          child: Padding(
-            padding: EdgeInsets.only(top: 3.0.h),
-            child: SizedBox(
-              child: DecoratedBox(
-                decoration: const BoxDecoration(color: Colors.white),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding:
-                          EdgeInsets.symmetric(vertical: 8.h, horizontal: 5.w),
-                      child:  Text(
-                        StringsManager.city.tr(),
-                        style: TextStyle(
-                            color: Colors.blue,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 20.0),
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 4.0.w),
-                      child: const Divider(color: Colors.black26),
-                    ),
-                    GridToolbar(
+    return EmsGridPanel(
+      title: StringsManager.city.tr(),
+      toolbar: GridToolbar(
                       newRowFunction: () {
                         showNewCityRowOverlay(context);
                       },
@@ -280,11 +236,7 @@ class _CityViewState extends State<CityView> {
                       refreshGridColumns: updateColumnsVisibility,
                       refreshPageFunction: refreshCityPage,
                     ),
-                    Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 10.0.w, vertical: 15.0.h),
-                        child: FutureBuilder(
+      child: FutureBuilder(
                             future: getVisibilityData(),
                             builder: (context, snapshot) {
                               if (snapshot.connectionState !=
@@ -316,40 +268,17 @@ class _CityViewState extends State<CityView> {
                                         ),
                                       ),
                                     ),
-                                    SizedBox(
-                                      height: 50.h,
-                                      child: DecoratedBox(
-                                          decoration: BoxDecoration(
-                                              color: Colors.blue[50],
-                                              border: const Border(
-                                                bottom: BorderSide(
-                                                    color: Colors.black12),
-                                                left: BorderSide(
-                                                    color: Colors.black12),
-                                                right: BorderSide(
-                                                    color: Colors.black12),
-                                              )),
-                                          child: widget.data.isNotEmpty
+                                    EmsGridFooter(child: widget.data.isNotEmpty
                                               ? DataGridPager(
                                                   _dataSource,
                                                   widget.data.length,
                                                   getPageIndex,
                                                   getPageCount)
                                               : const SizedBox()),
-                                    ),
                                   ],
                                 );
                               }
                             }),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

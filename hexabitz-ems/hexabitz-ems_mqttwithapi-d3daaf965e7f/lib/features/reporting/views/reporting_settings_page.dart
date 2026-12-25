@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/providers/reprting_provider.dart';
 import 'package:ems/core/shared_widgets/side_menu.dart';
@@ -18,20 +19,9 @@ class ReportingSettingsPage extends StatefulWidget {
 class _ReportingSettingsPageState extends State<ReportingSettingsPage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      drawer: const SideMenu(),
-      appBar: AppBar(
-        backgroundColor: AppColors.appBarColor,
-        title: Text(
-          StringsManager.report_settings.tr(),
-          style: Theme.of(context)
-              .textTheme
-              .displayLarge!
-              .apply(color: AppColors.white),
-        ),
-        centerTitle: true,
-        // backgroundColor: secondaryColor,
-      ),
+    return EmsScaffold(
+      title: StringsManager.report_settings.tr(),
+      showFooter: false,
       body: const ReportingView(),
     );
   }

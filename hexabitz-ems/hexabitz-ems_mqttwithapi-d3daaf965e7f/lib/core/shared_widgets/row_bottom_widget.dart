@@ -15,26 +15,23 @@ class _RowButtomWidgetState extends State<RowButtomWidget> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(right: 5.0),
+      padding: const EdgeInsetsDirectional.only(end: 4.0, top: 6),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          ElevatedButton(
-            child:  Text(StringsManager.ok.tr(),
-                style: TextStyle(color: Colors.white, fontSize: 18)),
-            onPressed: () {
-              widget.addFunction();
-            },
-          ),
-          const SizedBox(
-            width: 5,
-          ),
-          ElevatedButton(
-            child:  Text(StringsManager.cancel.tr(),
-                style: TextStyle(color: Colors.white, fontSize: 18)),
+          OutlinedButton(
+            child: Text(StringsManager.cancel.tr()),
             onPressed: () {
               Navigator.pop(context);
+            },
+          ),
+          const SizedBox(width: 10),
+          FilledButton.icon(
+            icon: const Icon(Icons.check_rounded, size: 18),
+            label: Text(StringsManager.ok.tr()),
+            onPressed: () {
+              widget.addFunction();
             },
           ),
         ],

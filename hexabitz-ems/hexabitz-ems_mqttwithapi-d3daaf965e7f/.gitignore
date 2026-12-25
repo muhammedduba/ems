@@ -59,4 +59,3 @@ windows/runner/utils.h
 windows/runner/win32_window.cpp
 windows/runner/win32_window.h
 pubspec.lock
-lib/generated_plugin_registrant.dart

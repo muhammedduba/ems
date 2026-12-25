@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_form.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/ui_helpers/screen_utile.dart';
@@ -43,24 +44,16 @@ class _MeterTypeRowState extends State<MeterTypeRow> {
     getScreenSize(context);
     return SizedBox(
       height: widget.hight,
-      child: Card(
+      child: EmsFormCard(
         child: Flex(
           direction: Axis.vertical,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Flexible(
               flex: 1,
-              child: ListTile(
-                dense: true,
-                leading:  SizedBox(
-                  width: 180,
-                  child: AutoSizeText(
-                    StringsManager.name_with_two_dots.tr(),
-                    style:
-                        TextStyle(fontSize: 18.0, fontWeight: FontWeight.w600),
-                  ),
-                ),
-                title: SizedBox(
+              child: EmsFieldRow(
+                label: StringsManager.name_with_two_dots.tr(),
+                child: SizedBox(
                   height: 35,
                   width: 250,
                   child: TextField(

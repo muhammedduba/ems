@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/credit_footer.dart';
 import 'package:ems/core/shared_widgets/error_widget.dart';
@@ -21,21 +22,8 @@ class NotificationsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     getScreenSize(context);
-    return Scaffold(
-      drawer: const SideMenu(),
-      appBar: AppBar(
-        backgroundColor: AppColors.appBarColor,
-        title: Text(
-          StringsManager.notifications.tr(),
-          style: Theme.of(context)
-              .textTheme
-              .displayLarge!
-              .apply(color: AppColors.white),
-        ),
-        centerTitle: true,
-        // backgroundColor: secondaryColor,
-      ),
-      bottomSheet: const CreditFooter(),
+    return EmsScaffold(
+      title: StringsManager.notifications.tr(),
       body: BlocProvider(
         create: (context) => NotificationsBloc()..add(FetchNotificationsData()),
         child: Builder(

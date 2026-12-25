@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_form.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/row_bottom_widget.dart';
@@ -55,22 +56,14 @@ class _TagRowState extends State<TagRow> {
   @override
   Widget build(BuildContext context) {
     getScreenSize(context);
-    return Card(child: LayoutBuilder(
+    return EmsFormCard(child: LayoutBuilder(
       builder: (context, constraints) {
         return Column(
           children: [
-            Card(
-              child: ListTile(
-                dense: true,
-                leading:  SizedBox(
-                  width: 180,
-                  child: AutoSizeText(
-                    StringsManager.name_with_two_dots.tr(),
-                    style:
-                        TextStyle(fontSize: 18.0, fontWeight: FontWeight.w600),
-                  ),
-                ),
-                title: SizedBox(
+            EmsFormCard(
+              child: EmsFieldRow(
+                label: StringsManager.name_with_two_dots.tr(),
+                child: SizedBox(
                   height: 60,
                   width: 250,
                   child: Form(

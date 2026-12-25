@@ -1,12 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:ems/core/design/ems_motion.dart';
+import 'package:ems/core/design/ems_tokens.dart';
 import 'package:ems/core/providers/chartTheme.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
-import 'package:ems/core/theme/app_colors.dart';
 import 'package:ems/core/ui_helpers/responsive.dart';
 import 'package:ems/core/ui_helpers/screen_utile.dart';
 import 'package:ems/features/dashboard/models/admin_dashboard_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import 'chart.dart';
@@ -28,59 +28,55 @@ class StarageDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     getScreenSize(context);
-    return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      elevation: 5,
-      color: const Color(0xFFF5F5F5),
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.transparent,
-          border: Border.all(
-            width: 1.5,
-            // assign the color to the border color
-            color: AppColors.accentColor,
+    return Container(
+      decoration: BoxDecoration(
+        color: EmsColors.surface,
+        borderRadius: EmsRadius.card,
+        border: Border.all(color: EmsColors.line),
+        boxShadow: EmsShadows.card,
+      ),
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 22),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            StringsManager.meter_details.tr(),
+            style: Theme.of(context).textTheme.headlineMedium,
           ),
-          borderRadius: const BorderRadius.all(Radius.circular(10)),
-        ),
-        padding: EdgeInsets.all(16.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              StringsManager.meter_details.tr(),
-              style: TextStyle(
-                fontSize: 40.sp,
-                fontWeight: FontWeight.w500,
+          const SizedBox(height: 18),
+          Consumer<ThemeChart>(builder: (context, themeChart, child) {
+            final row = (themeChart.formThemes == "Horizontal") &&
+                !Responsive.isMobile(context);
+            final items = _chooseTheme(themeChart.usersThemes);
+            return AnimatedSwitcher(
+              duration: EmsMotion.base,
+              child: KeyedSubtree(
+                key: ValueKey('${themeChart.usersThemes}-$row'),
+                child: row
+                    ? Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (var i = 0; i < items.length; i++) ...[
+                            if (i > 0) const SizedBox(width: 16),
+                            Expanded(
+                              child: EmsEntrance(index: i + 7, child: items[i]),
+                            ),
+                          ],
+                        ],
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (var i = 0; i < items.length; i++) ...[
+                            if (i > 0) const SizedBox(height: 16),
+                            EmsEntrance(index: i + 7, child: items[i]),
+                          ],
+                        ],
+                      ),
               ),
-            ),
-            SizedBox(height: 16.h),
-            Consumer<ThemeChart>(builder: (context, themeChart, child) {
-              return SafeArea(
-                child: SizedBox(
-                  height: ((themeChart.formThemes == "Horizontal") &&
-                          !Responsive.isMobile(context))
-                      ? null
-                      : 1200,
-                  width: (MediaQuery.of(context).size.width),
-                  child: ((themeChart.formThemes == "Horizontal") &&
-                          !Responsive.isMobile(context))
-                      ? Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: _chooseTheme(themeChart.usersThemes),
-                        )
-                      : Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          // direction: (themeChart.formThemes == "Horizontal")
-                          //     ? Axis.horizontal
-                          //     : Axis.vertical,
-                          //: Axis.horizontal,
-                          children: _chooseTheme(themeChart.usersThemes),
-                        ),
-                ),
-              );
-            }),
-          ],
-        ),
+            );
+          }),
+        ],
       ),
     );
   }

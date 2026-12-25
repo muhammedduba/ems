@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_form.dart';
 import 'dart:async';
 
 import 'package:auto_size_text/auto_size_text.dart';
@@ -285,14 +286,14 @@ class _InterfaceRowState extends State<InterfaceRow> {
         ? Center(
             child: CircularProgressIndicator(),
           )
-        : Card(child: LayoutBuilder(
+        : EmsFormCard(child: LayoutBuilder(
             builder: (context, constraints) {
               return Column(
                 children: [
                   Form(
                     key: _formKey,
                     autovalidateMode: AutovalidateMode.onUserInteraction,
-                    child: Card(
+                    child: EmsFormCard(
                       child: SizedBox(
                         height: widget.hight,
                         child: CustomScrollView(

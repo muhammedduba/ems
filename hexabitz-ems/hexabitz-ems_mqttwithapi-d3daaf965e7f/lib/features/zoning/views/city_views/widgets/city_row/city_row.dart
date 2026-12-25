@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_form.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/error_widget.dart';
@@ -56,25 +57,17 @@ class _CityRowState extends State<CityRow> {
   @override
   Widget build(BuildContext context) {
     getScreenSize(context);
-    return Card(
+    return EmsFormCard(
       child: SizedBox(
         height: widget.hight - 7,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            Card(
+            EmsFormCard(
               margin: EdgeInsets.zero,
-              child: ListTile(
-                dense: true,
-                leading:  SizedBox(
-                  width: 180,
-                  child: AutoSizeText(
-                    StringsManager.name_with_two_dots.tr(),
-                    style:
-                        TextStyle(fontSize: 18.0, fontWeight: FontWeight.w600),
-                  ),
-                ),
-                title: SizedBox(
+              child: EmsFieldRow(
+                label: StringsManager.name_with_two_dots.tr(),
+                child: SizedBox(
                   height: 75,
                   width: 250,
                   child: Form(

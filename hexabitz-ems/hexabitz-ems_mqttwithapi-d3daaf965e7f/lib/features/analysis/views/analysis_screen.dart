@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_scaffold.dart';
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
@@ -33,20 +34,8 @@ class AnalysisPage extends StatelessWidget {
   Widget build(BuildContext context) {
     getScreenSize(context);
 
-    return Scaffold(
-      drawer: const SideMenu(),
-      bottomSheet: const CreditFooter(),
-      appBar: AppBar(
-        title: Text(
-          StringsManager.analysis.tr(),
-          style: Theme.of(context)
-              .textTheme
-              .displayLarge!
-              .apply(color: AppColors.white),
-        ),
-        centerTitle: true,
-        backgroundColor: AppColors.appBarColor,
-      ),
+    return EmsScaffold(
+      title: StringsManager.analysis.tr(),
       body: BlocProvider(
         create: (context) => AnalysisBloc()..add(FetchAnalysisData()),
         child: Builder(

@@ -3,6 +3,8 @@ import 'package:ems/core/strings_manager/strings_manager.dart';
 import 'package:ems/core/theme/app_colors.dart';
 import 'package:ems/core/ui_helpers/animator.dart';
 import 'package:flutter/material.dart';
+import 'package:ems/core/design/ems_tokens.dart';
+import 'package:ems/core/shared_widgets/loading_screen.dart';
 
 class LoaderWidget extends StatelessWidget {
   final Color? color;
@@ -45,20 +47,18 @@ class LoaderWidget extends StatelessWidget {
     } else {
       return Center(
           child: Column(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          CircularProgressIndicator(
-            valueColor:
-                AlwaysStoppedAnimation<Color>(color ?? AppColors.primaryColor),
-          ),
+          const EmsEnergyLoader(size: 34, strokeWidth: 3.5),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Text(
               StringsManager.loading_please_wait.tr(),
               style: Theme.of(context)
                   .textTheme
-                  .headlineSmall!
-                  .apply(color: color ?? AppColors.primaryColor),
+                  .titleMedium!
+                  .apply(color: color ?? EmsColors.muted),
             ),
           )
         ],

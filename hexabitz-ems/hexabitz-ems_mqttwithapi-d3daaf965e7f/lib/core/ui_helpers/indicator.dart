@@ -20,24 +20,27 @@ class Indicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         Container(
           width: size,
           height: size,
           decoration: BoxDecoration(
             shape: isSquare ? BoxShape.rectangle : BoxShape.circle,
+            borderRadius: isSquare ? BorderRadius.circular(3) : null,
             color: color,
           ),
         ),
-        const SizedBox(
-          width: 4,
-        ),
-        Text(
-          text,
-          style: TextStyle(
-              fontSize: Responsive.isMobile(context) ? 14 : 16,
-              fontWeight: FontWeight.bold,
-              color: textColor),
+        const SizedBox(width: 8),
+        Flexible(
+          child: Text(
+            text,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontSize: Responsive.isMobile(context) ? 13 : 14,
+                fontWeight: FontWeight.w600,
+                color: textColor == const Color(0xff505050) ? null : textColor),
+          ),
         )
       ],
     );

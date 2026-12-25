@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/credit_footer.dart';
 import 'package:ems/core/shared_widgets/error_widget.dart';
@@ -24,22 +25,9 @@ class PermissionsScreen extends StatefulWidget {
 class _PermissionsScreenState extends State<PermissionsScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        drawer: const SideMenu(),
-        appBar: AppBar(
-          backgroundColor: AppColors.appBarColor,
-          title: Text(
-            StringsManager.permissions.tr(),
-            style: Theme.of(context)
-                .textTheme
-                .displayLarge!
-                .apply(color: AppColors.white),
-          ),
-          centerTitle: true,
-          // backgroundColor: secondaryColor,
-        ),
-        bottomSheet: const CreditFooter(),
-        body: BlocProvider(
+    return EmsScaffold(
+      title: StringsManager.permissions.tr(),
+      body: BlocProvider(
           create: (context) => PermissionBloc()..add(FetchPermissionsData()),
           child: Builder(
             builder: (context) => BlocBuilder(
@@ -71,7 +59,8 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
               },
             ),
           ),
-        ));
+        ),
+    );
   }
 }
 

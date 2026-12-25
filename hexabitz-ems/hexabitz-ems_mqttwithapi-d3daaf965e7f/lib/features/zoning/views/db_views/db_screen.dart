@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:ems/core/design/ems_panel.dart';
 import 'package:ems/core/design/ems_dialog.dart';
 import 'package:auto_size_text/auto_size_text.dart';
@@ -39,21 +40,8 @@ class DBScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     getScreenSize(context);
-    return Scaffold(
-      drawer: const SideMenu(),
-      appBar: AppBar(
-        backgroundColor: AppColors.appBarColor,
-        title: Text(
-          StringsManager.db.tr(),
-          style: Theme.of(context)
-              .textTheme
-              .displayLarge!
-              .apply(color: AppColors.white),
-        ),
-        centerTitle: true,
-        // backgroundColor: secondaryColor,
-      ),
-      bottomSheet: const CreditFooter(),
+    return EmsScaffold(
+      title: StringsManager.db.tr(),
       body: BlocProvider(
         create: (context) => DBBloc()..add(FetchDBData()),
         child: Builder(
@@ -247,42 +235,9 @@ class _DBViewState extends State<DBView> {
   @override
   Widget build(BuildContext context) {
     return isGetData
-        ? Padding(
-            padding: EdgeInsets.only(
-                bottom: 30.h, top: 10.h, left: 10.w, right: 10.w),
-            child: SizedBox(
-              child: DecoratedBox(
-                decoration: const BoxDecoration(
-                  color: Colors.blue,
-                  borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(4),
-                      topRight: Radius.circular(4)),
-                ),
-                child: Padding(
-                  padding: EdgeInsets.only(top: 3.0.h),
-                  child: SizedBox(
-                    child: DecoratedBox(
-                      decoration: const BoxDecoration(color: Colors.white),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.symmetric(
-                                vertical: 8.h, horizontal: 5.w),
-                            child:  Text(
-                                StringsManager.db.tr(),
-                              style: TextStyle(
-                                  color: Colors.blue,
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 20.0),
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 4.0.w),
-                            child: const Divider(color: Colors.black26),
-                          ),
-                          GridToolbar(
+        ? EmsGridPanel(
+      title: StringsManager.db.tr(),
+      toolbar: GridToolbar(
                             columnPickerColumns: DBModel.dbColumns,
                             newRowFunction: () {
                               showDBRowOverlay(context, widget.smDBsModel);
@@ -297,11 +252,9 @@ class _DBViewState extends State<DBView> {
                             refreshGridColumns: updateColumnsVisibility,
                             refreshPageFunction: refreshDBPage,
                           ),
-                          Expanded(
-                            child: Padding(
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 10.0.w, vertical: 15.0.h),
-                                child: _buildDataGrid(
+      child: Column(
+        children: [
+          Expanded(child: _buildDataGrid(
                                   SfDataGrid(
                                     key: _key,
                                     columnWidthMode:
@@ -319,33 +272,16 @@ class _DBViewState extends State<DBView> {
                                     rowsPerPage: pageCount,
                                   ),
                                 )),
-                          ),
-                          SizedBox(
-                            height: 50.h,
-                            child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                    color: Colors.blue[50],
-                                    border: const Border(
-                                      bottom: BorderSide(color: Colors.black12),
-                                      left: BorderSide(color: Colors.black12),
-                                      right: BorderSide(color: Colors.black12),
-                                    )),
-                                child: widget.dbsModel.result!.isNotEmpty
+          EmsGridFooter(child: widget.dbsModel.result!.isNotEmpty
                                     ? DataGridPager(
                                         _dataSource,
                                         widget.dbsModel.result!.length,
                                         getPageIndex,
                                         getPageCount)
                                     : const SizedBox()),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          )
+        ],
+      ),
+    )
         : const LoadingScreen();
   }
 }

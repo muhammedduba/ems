@@ -91,11 +91,13 @@ class EmsGridPanel extends StatelessWidget {
     required this.title,
     required this.toolbar,
     required this.child,
+    this.trailing,
   });
 
   final String title;
   final Widget toolbar;
   final Widget child;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +119,16 @@ class EmsGridPanel extends StatelessWidget {
               children: [
                 Padding(
                   padding: const EdgeInsetsDirectional.fromSTEB(20, 18, 16, 6),
-                  child: Text(title, style: Theme.of(context).textTheme.headlineMedium),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(title,
+                            style: Theme.of(context).textTheme.headlineMedium),
+                      ),
+                      if (trailing != null)
+                        EmsEntrance(index: 3, child: trailing!),
+                    ],
+                  ),
                 ),
                 EmsEntrance(index: 2, offset: const Offset(0, 8), child: toolbar),
                 const SizedBox(height: 6),

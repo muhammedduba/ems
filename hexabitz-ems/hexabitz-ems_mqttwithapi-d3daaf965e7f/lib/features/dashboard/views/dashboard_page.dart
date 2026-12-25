@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/providers/chartTheme.dart';
 import 'package:ems/core/routes/routes.dart';
@@ -16,11 +17,13 @@ import 'package:ems/features/dashboard/models/user_dashboard_model.dart';
 import 'package:ems/features/dashboard/views/my_fields.dart';
 import 'package:ems/features/dashboard/views/storage_details.dart';
 import 'package:ems/features/dashboard/views/widgets/badge.dart';
+import 'package:ems/core/design/ems_motion.dart';
+import 'package:ems/core/design/ems_tokens.dart';
+import 'package:ems/core/ui_helpers/responsive.dart';
 import 'package:ems/features/dashboard/views/widgets/user_porfile_overlay.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:rebirth/rebirth.dart';
@@ -46,78 +49,41 @@ class _DashboardPageState extends State<DashboardPage> {
     getScreenSize(context);
     return BlocProvider(
       create: (context) => DashboardBloc()..add(FetchDashboardData()),
-      child: Scaffold(
-        drawer: const SideMenu(),
-        appBar: AppBar(
-          backgroundColor: AppColors.appBarColor,
-          title: Text(
-            StringsManager.dashboard.tr(),
-            style: Theme.of(context)
-                .textTheme
-                .displayLarge!
-                .apply(color: AppColors.white),
-          ),
-          centerTitle: true,
-          actions: [
-            Padding(
-              padding: const EdgeInsets.only(bottom: 0, right: 15),
-              child: Badge(
-                child: IconButton(
-                    onPressed: () {
-                      Navigator.of(context)
-                          .pushReplacementNamed(AppRoutes.Notifications_PAGE);
-                    },
-                    icon: const Icon(
-                      Icons.notifications,
-                      size: 35,
-                    )),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(right: 5),
-              child: InkWell(
-                borderRadius: BorderRadius.all(Radius.circular(25)),
+      child: EmsScaffold(
+      title: StringsManager.dashboard.tr(),
+      actions: [
+            BadgeWidget(
+              child: EmsIconAction(
+                icon: Icons.notifications_none_rounded,
+                tooltip: StringsManager.notifications.tr(),
                 onTap: () {
-                  showUserProfileOverlay(context);
+                  Navigator.of(context)
+                      .pushReplacementNamed(AppRoutes.Notifications_PAGE);
                 },
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.account_circle,
-                      size: 35,
-                    ),
-                    // SizedBox(
-                    //   width: 5,
-                    // ),
-                    // Text(
-                    //   AppSettings.clientModel!.username.toString(),
-                    //   style: TextStyle(fontWeight: FontWeight.bold),
-                    // ),
-                  ],
-                ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.only(right: 15),
-              child: IconButton(
-                  onPressed: () {
-                    _changeLanguage();
-                  },
-                  icon: Icon(
-                    Icons.language,
-                    size: 35,
-                  )),
+            EmsIconAction(
+              icon: Icons.account_circle_outlined,
+              tooltip: StringsManager.profile.tr(),
+              onTap: () {
+                showUserProfileOverlay(context);
+              },
+            ),
+            EmsIconAction(
+              icon: Icons.translate_rounded,
+              onTap: () {
+                _changeLanguage();
+              },
             ),
           ],
-        ),
-        body: Builder(
+      body: Builder(
           builder: (context) => BlocBuilder(
             bloc: BlocProvider.of<DashboardBloc>(context),
             builder: (context, state) {
               if (state is DashboardLoading) {
                 return const LoadingScreen();
               } else if (state is DashboardLoaded) {
-                // updateAppBar();
+                
                 if (BlocProvider.of<PermissionBloc>(context).rolesModelBloc ==
                     null) {
                   BlocProvider.of<PermissionBloc>(context)
@@ -141,7 +107,7 @@ class _DashboardPageState extends State<DashboardPage> {
             },
           ),
         ),
-      ),
+    ),
     );
   }
 
@@ -235,8 +201,9 @@ class _DashboardViewState extends State<DashboardView> {
   }
 
   Widget _dashBored() {
+    final compact = EmsBreakpoints.compactWidth(context);
     return Padding(
-      padding: const EdgeInsets.all(16.0),
+      padding: EdgeInsets.fromLTRB(compact ? 12 : 24, 4, compact ? 12 : 24, 0),
       child: Consumer<ThemeChart>(builder: (context, themeChart, child) {
         if (themeChart.formThemes == "Vertical") {
           return _verticalForm();
@@ -248,28 +215,36 @@ class _DashboardViewState extends State<DashboardView> {
 
   Widget _horizontalForm() {
     return ListView(
+      padding: const EdgeInsets.only(bottom: 32),
       children: [
         MyFiles(typeOfTheme: 1),
-        const SizedBox(height: 16),
-        StarageDetails(adminDashboard: widget.adminDashboard),
-/*        const SizedBox(height: 16),
-        const DashboardColumnSpacing(),
-        const SizedBox()*/
+        const SizedBox(height: 24),
+        EmsEntrance(
+          index: 6,
+          offset: const Offset(0, 24),
+          child: StarageDetails(adminDashboard: widget.adminDashboard),
+        ),
       ],
     );
   }
 
   Widget _verticalForm() {
+    if (Responsive.isMobile(context)) return _horizontalForm();
     return ListView(
+      padding: const EdgeInsets.only(bottom: 32),
       children: [
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-                width: MediaQuery.of(context).size.width * 0.4,
+                width: MediaQuery.of(context).size.width * 0.3,
                 child: MyFiles(typeOfTheme: 2)),
-            const SizedBox(width: 48),
+            const SizedBox(width: 24),
             Expanded(
-                child: StarageDetails(adminDashboard: widget.adminDashboard)),
+                child: EmsEntrance(
+                    index: 6,
+                    offset: const Offset(0, 24),
+                    child: StarageDetails(adminDashboard: widget.adminDashboard))),
           ],
         ),
       ],

@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_scaffold.dart';
 import 'dart:convert';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -28,20 +29,9 @@ class CurrentReportPage extends StatefulWidget {
 class _CurrentReportPageState extends State<CurrentReportPage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      drawer: const SideMenu(),
-      appBar: AppBar(
-        backgroundColor: AppColors.appBarColor,
-        title: Text(
-          StringsManager.current_report.tr(),
-          style: Theme.of(context)
-              .textTheme
-              .displayLarge!
-              .apply(color: AppColors.white),
-        ),
-        centerTitle: true,
-        // backgroundColor: secondaryColor,
-      ),
+    return EmsScaffold(
+      title: StringsManager.current_report.tr(),
+      showFooter: false,
       body: const CurrentReportView(),
     );
   }

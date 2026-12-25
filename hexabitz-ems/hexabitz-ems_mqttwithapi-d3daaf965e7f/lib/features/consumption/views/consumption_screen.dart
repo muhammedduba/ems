@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_scaffold.dart';
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
@@ -26,20 +27,8 @@ class ConsumptionPage extends StatelessWidget {
   Widget build(BuildContext context) {
     getScreenSize(context);
 
-    return Scaffold(
-      drawer: const SideMenu(),
-      appBar: AppBar(
-        title: Text(
-          StringsManager.consumption.tr(),
-          style: Theme.of(context)
-              .textTheme
-              .displayLarge!
-              .apply(color: AppColors.white),
-        ),
-        centerTitle: true,
-        backgroundColor: AppColors.appBarColor,
-      ),
-      bottomSheet: const CreditFooter(),
+    return EmsScaffold(
+      title: StringsManager.consumption.tr(),
       body: BlocProvider(
         create: (context) => ConsumptionBloc()..add(FetchConsumptionData()),
         child: Builder(

@@ -1,4 +1,5 @@
-import 'package:animate_do/animate_do.dart';
+import 'package:ems/core/design/ems_motion.dart';
+import 'package:ems/core/design/ems_tokens.dart';
 import 'package:ems/core/providers/reprting_provider.dart';
 import 'package:ems/core/routes/routes.dart';
 import 'package:ems/core/settings/app_settings.dart';
@@ -53,30 +54,51 @@ class _SplashScreenState extends State<SplashScreen> {
                 }
               },
               child: Scaffold(
-                  body: Container(
-                      decoration: const BoxDecoration(
-                          image: DecorationImage(
-                        image: AssetImage("assets/images/slide1.jpg"),
-                        fit: BoxFit.cover,
-                      )),
-                      child: Center(
-                        child: SlideInUp(
-                          duration: const Duration(milliseconds: 500),
-                          child: Container(
-                            margin: const EdgeInsets.only(
-                                top: 100, bottom: 30, left: 30, right: 30),
-                            child: SvgPicture.asset(
-                              'assets/images/svg/eco_build_Logo.svg',
-                              color: const Color.fromARGB(255, 255, 255, 255),
-                              height: 200,
-                              width: 200,
-                            ), /* Image.asset(
-                              "assets/images/eco_build_logo.png",
-                              scale: 3,
-                            ),*/
+                backgroundColor: EmsColors.night,
+                body: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 1.12, end: 1.0),
+                      duration: const Duration(milliseconds: 2400),
+                      curve: EmsMotion.settle,
+                      builder: (context, scale, child) =>
+                          Transform.scale(scale: scale, child: child),
+                      child: Image.asset("assets/images/slide1.jpg",
+                          fit: BoxFit.cover),
+                    ),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: RadialGradient(
+                          radius: 1.1,
+                          colors: [
+                            EmsColors.night.withValues(alpha: 0.55),
+                            EmsColors.night.withValues(alpha: 0.9),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Center(
+                      child: EmsEntrance(
+                        delay: const Duration(milliseconds: 150),
+                        duration: const Duration(milliseconds: 900),
+                        offset: const Offset(0, 28),
+                        scale: 0.9,
+                        child: Padding(
+                          padding: const EdgeInsets.all(30),
+                          child: SvgPicture.asset(
+                            'assets/images/svg/eco_build_Logo.svg',
+                            colorFilter: const ColorFilter.mode(
+                                Colors.white, BlendMode.srcIn),
+                            height: 160,
+                            width: 200,
                           ),
                         ),
-                      ))));
+                      ),
+                    ),
+                  ],
+                ),
+              ));
         },
       ),
     );

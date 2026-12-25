@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:ems/core/design/ems_panel.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/services/storage_service.dart';
@@ -35,20 +36,8 @@ class _ReadingsScreenState extends State<ReadingsScreen> {
   @override
   Widget build(BuildContext context) {
     getScreenSize(context);
-    return Scaffold(
-      drawer: const SideMenu(),
-      appBar: AppBar(
-        backgroundColor: AppColors.appBarColor,
-        title: Text(
-          StringsManager.readings.tr(),
-          style: Theme.of(context)
-              .textTheme
-              .displayLarge!
-              .apply(color: AppColors.white),
-        ),
-        centerTitle: true,
-        // backgroundColor: secondaryColor,
-      ),
+    return EmsScaffold(
+      title: StringsManager.readings.tr(),
       body: BlocProvider(
         create: (context) => ReadingBloc()..add(FetchReadingData()),
         child: Builder(
@@ -81,7 +70,6 @@ class _ReadingsScreenState extends State<ReadingsScreen> {
                   return const SizedBox();
                 })),
       ),
-      bottomSheet: const CreditFooter(),
     );
   }
 }
@@ -209,47 +197,9 @@ class _ReadingsViewState extends State<ReadingsView> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding:
-          EdgeInsets.only(bottom: 30.h, top: 10.h, left: 10.w, right: 10.w),
-      child: SizedBox(
-        child: DecoratedBox(
-          decoration: const BoxDecoration(
-            color: Colors.blue,
-            borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(4), topRight: Radius.circular(4)),
-          ),
-          child: Padding(
-            padding: EdgeInsets.only(top: 3.0.h),
-            child: SizedBox(
-              child: DecoratedBox(
-                decoration: const BoxDecoration(
-                    color: Colors.white,
-                    border: Border(
-                      bottom: BorderSide(color: Colors.black12),
-                      left: BorderSide(color: Colors.black12),
-                      right: BorderSide(color: Colors.black12),
-                    )),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding:
-                          EdgeInsets.symmetric(vertical: 8.h, horizontal: 5.w),
-                      child:  Text(
-                        StringsManager.readings.tr(),
-                        style: TextStyle(
-                            color: Colors.blue,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 20.0),
-                      ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 4.0.w),
-                      child: const Divider(color: Colors.black26),
-                    ),
-                    ReadingsMeterFilter(
+    return EmsGridPanel(
+      title: StringsManager.readings.tr(),
+      toolbar: ReadingsMeterFilter(
                       allMeters: widget.meters,
                       allReadings: widget.readings,
                       filterAndUpdate: switchAndUpdateSource,
@@ -258,11 +208,9 @@ class _ReadingsViewState extends State<ReadingsView> {
                             .add(RefreshReadingData());
                       },
                     ),
-                    Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 10.0.w, vertical: 15.0.h),
-                        child: _buildDataGrid(
+      child: Column(
+        children: [
+          Expanded(child: _buildDataGrid(
                           SfDataGrid(
                             key: _key,
                             allowSorting: true,
@@ -277,30 +225,12 @@ class _ReadingsViewState extends State<ReadingsView> {
                             selectionMode: SelectionMode.multiple,
                             rowsPerPage: pageCount,
                           ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 50.h,
-                      child: DecoratedBox(
-                          decoration: BoxDecoration(
-                              color: Colors.blue[50],
-                              border: const Border(
-                                bottom: BorderSide(color: Colors.black12),
-                                left: BorderSide(color: Colors.black12),
-                                right: BorderSide(color: Colors.black12),
-                              )),
-                          child: widget.readings.result!.isNotEmpty
+                        )),
+          EmsGridFooter(child: widget.readings.result!.isNotEmpty
                               ? DataGridPager(_dataSource, sourceLength,
                                   getPageIndex, getPageCount)
                               : const SizedBox()),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
+        ],
       ),
     );
   }

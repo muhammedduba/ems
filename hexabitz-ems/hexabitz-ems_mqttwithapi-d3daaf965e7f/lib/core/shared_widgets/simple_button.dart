@@ -1,4 +1,5 @@
-import 'package:ems/core/theme/app_colors.dart';
+import 'package:ems/core/design/ems_motion.dart';
+import 'package:ems/core/design/ems_tokens.dart';
 import 'package:flutter/material.dart';
 
 class SimpleButton extends StatefulWidget {
@@ -32,69 +33,73 @@ class SimpleButton extends StatefulWidget {
 }
 
 class _SimpleButtonState extends State<SimpleButton> {
+  bool _hover = false;
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-          border: Border.all(
-              color: widget.justBorder
-                  ? widget.borderColor ?? AppColors.mediumGrey
-                  : widget.backgroundColor ?? AppColors.greyBlueBackground,
-              width: 2),
-          borderRadius: BorderRadius.circular(widget.isRounded! ? 16 : 6)),
-      height: widget.height,
-      child: Padding(
-        padding: EdgeInsets.zero,
-        child: TextButton(
-          style: TextButton.styleFrom(
-            backgroundColor:
-                widget.backgroundColor ?? Theme.of(context).primaryColor,
-            disabledBackgroundColor: widget.noButton
-                ? widget.backgroundColor ?? Theme.of(context).primaryColor
-                : AppColors.darkGrey.withOpacity(0.65),
-            shape: RoundedRectangleBorder(
-                side: BorderSide(
-                    color: widget.borderColor ?? AppColors.mediumGrey,
-                    width: widget.justBorder ? 0 : 4),
-                borderRadius:
-                    BorderRadius.circular(widget.isRounded! ? 16 : 5)),
+    final enabled = widget.onPressed != null || widget.noButton;
+    final bg = widget.justBorder
+        ? Colors.transparent
+        : (enabled
+            ? (widget.backgroundColor ?? EmsColors.brandDeep)
+            : EmsColors.lineStrong);
+    final fg = widget.textColor ??
+        (widget.justBorder ? EmsColors.ink : Colors.white);
+    return MouseRegion(
+      cursor: widget.onPressed != null
+          ? SystemMouseCursors.click
+          : SystemMouseCursors.basic,
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: Pressable(
+        onTap: widget.onPressed,
+        pressedScale: 0.97,
+        child: AnimatedContainer(
+          duration: EmsMotion.base,
+          curve: EmsMotion.settle,
+          height: widget.height ?? 48,
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          decoration: BoxDecoration(
+            color: bg,
+            gradient: (!widget.justBorder &&
+                    enabled &&
+                    widget.backgroundColor == null)
+                ? LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: _hover
+                        ? const [EmsColors.brand, EmsColors.brandDeep]
+                        : const [EmsColors.brandDeep, Color(0xFF066F94)],
+                  )
+                : null,
+            borderRadius:
+                BorderRadius.circular(widget.isRounded! ? 16 : EmsRadius.md),
+            border: Border.all(
+                color: widget.justBorder
+                    ? (widget.borderColor ?? EmsColors.line)
+                    : Colors.transparent),
+            boxShadow: (!widget.justBorder && enabled)
+                ? [
+                    BoxShadow(
+                      color: EmsColors.brandDeep
+                          .withValues(alpha: _hover ? 0.32 : 0.2),
+                      blurRadius: _hover ? 22 : 14,
+                      offset: const Offset(0, 8),
+                    )
+                  ]
+                : const [],
           ),
-          onPressed: widget.onPressed,
-          child: Container(
-            child: widget.child ??
-                Text(
-                  widget.title,
-                  style: Theme.of(context)
-                      .textTheme
-                      .labelLarge!
-                      .apply(color: widget.textColor),
-                ),
-          ),
+          child: widget.child ??
+              Text(
+                widget.title,
+                style: Theme.of(context)
+                    .textTheme
+                    .labelLarge!
+                    .copyWith(color: fg, fontSize: 15),
+              ),
         ),
       ),
-      //  FlatButton(
-      //   onPressed: widget.onPressed,
-      //   color: widget.backgroundColor ?? Theme.of(context).primaryColor,
-      //   disabledColor: widget.noButton
-      //       ? widget.backgroundColor ?? Theme.of(context).primaryColor
-      //       : AppColors.darkGrey.withOpacity(0.65),
-      //   shape: RoundedRectangleBorder(
-      //       side: BorderSide(
-      //           color: widget.borderColor ?? AppColors.mediumGrey,
-      //           width: widget.justBorder ? 0 : 4),
-      //       borderRadius: BorderRadius.circular(widget.isRounded! ? 16 : 5)),
-      //   padding: EdgeInsets.zero,
-      //   child: Container(
-      //     child: widget.child ??
-      //         Text(
-      //           widget.title,
-      //           style: Theme.of(context)
-      //               .textTheme
-      //               .button!
-      //               .apply(color: widget.textColor),
-      //         ),
-      //   ),
-      // ),
     );
   }
 }

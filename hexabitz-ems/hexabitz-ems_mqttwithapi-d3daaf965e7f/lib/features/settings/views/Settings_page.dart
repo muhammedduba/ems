@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/error_widget.dart';
 import 'package:ems/core/shared_widgets/loading_screen.dart';
@@ -25,20 +26,10 @@ class SettingScreen extends StatefulWidget {
 class _SettingScreenState extends State<SettingScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        drawer: const SideMenu(),
-        appBar: AppBar(
-          backgroundColor: AppColors.appBarColor,
-          title: Text(
-            StringsManager.settings.tr(),
-            style: Theme.of(context)
-                .textTheme
-                .displayLarge!
-                .apply(color: AppColors.white),
-          ),
-          centerTitle: true,
-        ),
-        body: BlocProvider(
+    return EmsScaffold(
+      title: StringsManager.settings.tr(),
+      showFooter: false,
+      body: BlocProvider(
           create: (context) => SettingBloc()..add(FetchSettingData()),
           child: Builder(
             builder: (context) => BlocBuilder(
@@ -70,7 +61,8 @@ class _SettingScreenState extends State<SettingScreen> {
               },
             ),
           ),
-        ));
+        ),
+    );
   }
 }
 

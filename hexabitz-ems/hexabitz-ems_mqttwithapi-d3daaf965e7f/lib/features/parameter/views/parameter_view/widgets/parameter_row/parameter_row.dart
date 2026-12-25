@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_form.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/row_bottom_widget.dart';
@@ -198,11 +199,11 @@ class _ParameterRowState extends State<ParameterRow> {
 
   @override
   Widget build(BuildContext context) {
-    return Card(child: LayoutBuilder(
+    return EmsFormCard(child: LayoutBuilder(
       builder: (context, constraints) {
         return Column(
           children: [
-            Card(
+            EmsFormCard(
               child: Form(
                 key: _formKey,
                 autovalidateMode: AutovalidateMode.always,

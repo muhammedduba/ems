@@ -1,11 +1,11 @@
 {
-  "name": "ems",
-  "short_name": "ems",
+  "name": "EMS",
+  "short_name": "EMS",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#ffffffff",
-  "theme_color": "#hexcode",
-  "description": "A new Flutter project.",
+  "background_color": "#F3F5F8",
+  "theme_color": "#0C1726",
+  "description": "ECOBUILD energy management system dashboard",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [
