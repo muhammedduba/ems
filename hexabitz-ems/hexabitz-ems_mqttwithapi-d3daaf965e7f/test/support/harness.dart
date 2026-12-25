@@ -12,7 +12,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:ems_mock_server/ems_mock_server.dart';
+
 import 'fixtures.dart';
+import 'mock_api_adapter.dart';
 
 final demoClient = {
   'userId': 1,
@@ -105,4 +108,41 @@ Future<void> settle(WidgetTester tester, [Duration d = const Duration(millisecon
 void setSize(WidgetTester tester, Size size) {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
+}
+
+/// Signs in as admin on a fresh copy of the mock API (ems_mock_server) and
+/// routes every request to it.
+Future<EmsStore> setUpLiveSession({String lang = 'en'}) async {
+  MyInfoCard03.freezeGifs = true;
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (call) async => Directory.systemTemp.path);
+  final store = EmsStore();
+  final api = EmsApi(store);
+  final admin = store.all('users').first;
+  final token = store.issueToken(admin);
+  final client = {
+    'userId': admin['userId'],
+    'username': admin['username'],
+    'firstName': admin['firstName'],
+    'lastName': admin['lastName'],
+    'userRole': 1,
+    'token': token,
+  };
+  SharedPreferences.setMockInitialValues({
+    'token': token,
+    'clientModel': jsonEncode(client),
+    'URL': 'http://mock.local/api/',
+    'PREFS_KEY_LANG': lang,
+    'Admin_Theme': 'theme1',
+    'Users_Theme': 'theme1',
+    'Form_Theme': 'Horizontal',
+  });
+  AppSettings.token = token;
+  AppSettings.clientModel = ClientModel.fromJson(client);
+  AppSettings.userType = 1;
+  AppSettings.userId = 1;
+  ApiService.debugAdapter = MockApiAdapter(api);
+  return store;
 }

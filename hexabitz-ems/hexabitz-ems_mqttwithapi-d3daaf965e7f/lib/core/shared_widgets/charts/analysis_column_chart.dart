@@ -51,6 +51,15 @@ class AnalysisColumnSpacing extends StatefulWidget {
 }
 
 class _AnalysisColumnSpacingState extends State<AnalysisColumnSpacing> {
+  /// Room above the tallest bar or the benchmark, whichever is higher, so
+  /// the benchmark line and its label are never cut off.
+  double? _axisMax() {
+    var top = widget.benchmark.toDouble();
+    for (final v in [for (final d in widget.data) for (final b in d.graph?.details ?? const []) (b.value ?? 0).toDouble()]) {
+      if (v > top) top = v;
+    }
+    return top <= 0 ? null : top * 1.15;
+  }
   late final UserDashboard? userDashboard;
   late double _columnWidth;
   late double _columnSpacing;
@@ -461,6 +470,7 @@ class _AnalysisColumnSpacingState extends State<AnalysisColumnSpacing> {
         majorGridLines: const MajorGridLines(width: 0),
       ),
       primaryYAxis: NumericAxis(
+            maximum: _axisMax(),
           plotBands: <PlotBand>[
             PlotBand(
                 verticalTextPadding: '1%',
@@ -469,15 +479,17 @@ class _AnalysisColumnSpacingState extends State<AnalysisColumnSpacing> {
                 text: StringsManager.benchmark.tr(),
                 horizontalTextAlignment: TextAnchor.start,
                 textAngle: 0,
-                // verticalTextAlignment: TextAnchor.start,
+                verticalTextAlignment: TextAnchor.start,
                 start: widget.benchmark,
                 end: widget.benchmark,
                 textStyle: const TextStyle(
-                    color: Colors.red,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold),
-                borderColor: Colors.red,
-                borderWidth: 2)
+                      fontFamily: 'CAIRO',
+                      color: EmsColors.danger,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700),
+                  borderColor: EmsColors.danger,
+                  dashArray: const <double>[6, 4],
+                  borderWidth: 1.6)
           ],
           minimum: 0,
           //interval: 4,

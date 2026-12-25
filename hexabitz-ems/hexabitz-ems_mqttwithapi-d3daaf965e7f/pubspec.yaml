@@ -71,6 +71,10 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  # The stand-in API in this repo, used by the tests and screenshots.
+  shelf: ^1.4.2
+  ems_mock_server:
+    path: ../../ems_mock_server
   flutter_launcher_icons: ^0.14.4
   msix: ^3.18.0
 

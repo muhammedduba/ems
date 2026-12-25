@@ -47,6 +47,15 @@ class ColumnChart extends StatefulWidget {
 }
 
 class _ColumnChartState extends State<ColumnChart> {
+  /// Room above the tallest bar or the benchmark, whichever is higher, so
+  /// the benchmark line and its label are never cut off.
+  double? _axisMax() {
+    var top = widget.benchmark.toDouble();
+    for (final v in widget.data.values) {
+      if (v > top) top = v;
+    }
+    return top <= 0 ? null : top * 1.15;
+  }
   late List<_ChartData> data = [];
   late TooltipBehavior _tooltip;
 
@@ -396,6 +405,7 @@ class _ColumnChartState extends State<ColumnChart> {
             //name: "",
             maximumLabels: 1),
         primaryYAxis: NumericAxis(
+            maximum: _axisMax(),
             plotBands: <PlotBand>[
               PlotBand(
                   verticalTextPadding: '1%',
@@ -404,15 +414,17 @@ class _ColumnChartState extends State<ColumnChart> {
                   text: StringsManager.benchmark.tr(),
                   horizontalTextAlignment: TextAnchor.start,
                   textAngle: 0,
-                  // verticalTextAlignment: TextAnchor.start,
+                  verticalTextAlignment: TextAnchor.start,
                   start: widget.benchmark,
                   end: widget.benchmark,
                   textStyle: const TextStyle(
-                      color: Colors.red,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold),
-                  borderColor: Colors.red,
-                  borderWidth: 2)
+                      fontFamily: 'CAIRO',
+                      color: EmsColors.danger,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700),
+                  borderColor: EmsColors.danger,
+                  dashArray: const <double>[6, 4],
+                  borderWidth: 1.6)
             ],
             minimum: 0,
             // interval: 5,
