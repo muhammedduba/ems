@@ -1,7 +1,7 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:ems/core/design/ems_motion.dart';
 import 'package:ems/core/design/ems_tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Square outlined tool button with an optional label.
 class TableButton extends StatefulWidget {

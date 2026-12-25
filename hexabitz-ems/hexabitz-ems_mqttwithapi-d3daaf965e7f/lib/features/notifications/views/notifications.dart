@@ -10,7 +10,7 @@ import 'package:ems/features/notifications/blocks/notifications_bloc.dart';
 import 'package:ems/features/notifications/models/notification_model.dart';
 import 'package:ems/features/notifications/widgets/notification_tile.dart';
 import 'package:ems/features/notifications/widgets/notifications_filter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

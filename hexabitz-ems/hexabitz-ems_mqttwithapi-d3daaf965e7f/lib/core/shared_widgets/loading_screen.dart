@@ -4,7 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/design/ems_motion.dart';
 import 'package:ems/core/design/ems_tokens.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Loading state: three energy arcs (electricity, water, gas) chase each
 /// other around a soft ring, with the "Loading" label breathing below.

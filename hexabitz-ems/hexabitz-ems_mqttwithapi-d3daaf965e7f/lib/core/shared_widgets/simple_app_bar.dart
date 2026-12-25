@@ -1,5 +1,5 @@
 import 'package:ems/core/theme/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SimpleAppBar extends StatelessWidget {
   const SimpleAppBar({Key? key, required this.pageTitle}) : super(key: key);

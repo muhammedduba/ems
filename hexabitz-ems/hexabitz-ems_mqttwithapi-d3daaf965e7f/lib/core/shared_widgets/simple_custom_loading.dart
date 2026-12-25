@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomLoading extends StatefulWidget {
   const CustomLoading({Key? key, this.type = 0}) : super(key: key);

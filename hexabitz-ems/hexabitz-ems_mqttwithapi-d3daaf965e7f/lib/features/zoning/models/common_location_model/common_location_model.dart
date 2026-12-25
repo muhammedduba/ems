@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 
 class CommonLocationsModel {
@@ -71,7 +71,7 @@ class CommonLocationModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.options.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Name',
           width: visibility[0] ? double.nan : 0.0,
@@ -79,7 +79,7 @@ class CommonLocationModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Building Name',
           width: visibility[1] ? double.nan : 0.0,
@@ -87,7 +87,7 @@ class CommonLocationModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.building_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Description',
           width: visibility[2] ? double.nan : 0.0,
@@ -95,7 +95,7 @@ class CommonLocationModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.description.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
 /*      GridColumn(
           columnName: 'Building id',
           width: visibility[2] ? double.nan : 0.0,
@@ -103,7 +103,7 @@ class CommonLocationModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: const Text('Building id',
-                  style: TextStyle(fontWeight: FontWeight.bold)))),*/
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),*/
     ];
   }
 

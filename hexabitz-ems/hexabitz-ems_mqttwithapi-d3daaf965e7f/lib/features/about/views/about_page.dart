@@ -4,7 +4,7 @@ import 'package:ems/core/shared_widgets/side_menu.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
 import 'package:ems/core/theme/app_colors.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AboutPage extends StatelessWidget {

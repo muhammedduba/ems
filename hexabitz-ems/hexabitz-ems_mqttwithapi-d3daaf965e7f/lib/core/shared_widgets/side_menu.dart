@@ -7,7 +7,7 @@ import 'package:ems/core/theme/app_colors.dart';
 import 'package:ems/features/adminstration/bloc/permission_bloc/permission_bloc.dart';
 import 'package:ems/features/adminstration/models/permissions_model.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ems/core/design/ems_side_menu_parts.dart';
 export 'package:ems/core/design/ems_side_menu_parts.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

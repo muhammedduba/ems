@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../shared_widgets/credit_footer.dart';
 import '../shared_widgets/side_menu.dart';

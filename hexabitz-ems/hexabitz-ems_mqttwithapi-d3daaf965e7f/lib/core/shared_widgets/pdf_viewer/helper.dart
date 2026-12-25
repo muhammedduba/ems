@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import './mobile_helper.dart' if (dart.library.html) './web_helper.dart'
     as helper;
 

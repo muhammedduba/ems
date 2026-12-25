@@ -1,6 +1,6 @@
 import 'package:ems/features/zoning_diagram.dart/models/zoning_diagram_model.dart';
 import 'package:ems/features/zoning_diagram.dart/widgets/diagram_cell.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:graphview/GraphView.dart';
 
 class GraphWidget extends StatefulWidget {

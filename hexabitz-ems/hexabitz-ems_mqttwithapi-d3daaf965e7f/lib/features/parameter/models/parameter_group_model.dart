@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 
 import 'package:ems/core/shared_widgets/models/entryRow.dart';
@@ -85,7 +85,7 @@ class ParameterGroupModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: Text(StringsManager.options.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Name',
           width: visibility[0] ? double.nan : 0.0,
@@ -93,7 +93,7 @@ class ParameterGroupModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: Text(StringsManager.name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
 /*      GridColumn(
           columnName: 'Meter Type id',
           width: visibility[2] ? double.nan : 0.0,
@@ -101,7 +101,7 @@ class ParameterGroupModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: const Text('Meter Type id',
-                  style: TextStyle(fontWeight: FontWeight.bold)))),*/
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),*/
       GridColumn(
           columnName: 'Meter Type Name',
           width: visibility[1] ? double.nan : 0.0,
@@ -109,7 +109,7 @@ class ParameterGroupModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: Text(StringsManager.meter_type_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Start Register',
           width: visibility[2] ? double.nan : 0.0,
@@ -117,7 +117,7 @@ class ParameterGroupModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: Text(StringsManager.start_register.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'End Register',
           width: visibility[3] ? double.nan : 0.0,
@@ -125,7 +125,7 @@ class ParameterGroupModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: Text(StringsManager.end_register.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
     ];
   }
 

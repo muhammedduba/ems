@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Global navigator access so the side menu can live outside the Navigator
 /// (it stays still while only the page content transitions).

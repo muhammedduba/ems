@@ -4,7 +4,7 @@ import 'package:ems/core/design/ems_motion.dart';
 import 'package:ems/core/design/ems_tokens.dart';
 import 'package:ems/features/dashboard/views/widgets/change_password/change_password_overlay.dart';
 import 'package:ems/features/dashboard/views/widgets/change_user_credentials/change_credentials_overlay.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/strings_manager/strings_manager.dart';
 

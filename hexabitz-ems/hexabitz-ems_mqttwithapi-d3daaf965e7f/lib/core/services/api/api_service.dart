@@ -2,10 +2,15 @@ import 'package:ems/core/result/response_data.dart';
 import 'package:ems/core/result/result.dart';
 import 'package:ems/core/services/api/api_urls.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:ems/core/settings/app_settings.dart';
 import 'error_handler.dart';
 
 class ApiService {
+  /// Replaces the network layer in tests and screenshot runs only.
+  @visibleForTesting
+  static HttpClientAdapter? debugAdapter;
+
   static Future<FinalResult> sendRequest(
       {String? url,
       dynamic body,
@@ -33,6 +38,7 @@ class ApiService {
         contentType: Headers.jsonContentType);
 
     var dio = Dio(options);
+    if (debugAdapter != null) dio.httpClientAdapter = debugAdapter!;
     late Map<String, String> header;
     if (!isPublic) header = {'Authorization': "Bearer ${AppSettings.token}"};
     print('Headers : $header');

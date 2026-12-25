@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/settings/app_settings.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
 import 'package:ems/core/theme/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MyTotInfo {
   final String? svgSrc, title, title1;

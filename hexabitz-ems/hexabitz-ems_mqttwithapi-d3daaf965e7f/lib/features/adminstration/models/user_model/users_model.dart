@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 
 import 'package:ems/core/shared_widgets/models/entryRow.dart';
@@ -103,7 +103,7 @@ class UserModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: Text(StringsManager.options.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'User Name',
           width: visibility[0] ? double.nan : 0.0,
@@ -111,7 +111,7 @@ class UserModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: Text(StringsManager.username.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
 
 /*      GridColumn(
           columnName: 'Password',
@@ -120,7 +120,7 @@ class UserModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: const Text('Password',
-                  style: TextStyle(fontWeight: FontWeight.bold)))),*/
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),*/
       GridColumn(
           columnName: 'First Name',
           width: visibility[1] ? double.nan : 0.0,
@@ -128,7 +128,7 @@ class UserModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: Text(StringsManager.first_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Last Name',
           width: visibility[2] ? double.nan : 0.0,
@@ -136,7 +136,7 @@ class UserModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: Text(StringsManager.last_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Role Name',
           width: visibility[3] ? double.nan : 0.0,
@@ -144,7 +144,7 @@ class UserModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: Text(StringsManager.role.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
 /*      GridColumn(
           columnName: 'Building Id',
           width: visibility[6] ? double.nan : 0.0,
@@ -152,7 +152,7 @@ class UserModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: const Text('Building Id',
-                  style: TextStyle(fontWeight: FontWeight.bold)))),*/
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),*/
       GridColumn(
           columnName: 'Building Name',
           width: visibility[4] ? double.nan : 0.0,
@@ -160,7 +160,7 @@ class UserModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: Text(StringsManager.building_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
 /*      GridColumn(
           columnName: 'Apartment Id',
           width: visibility[8] ? double.nan : 0.0,
@@ -168,7 +168,7 @@ class UserModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: const Text('Apartment Id',
-                  style: TextStyle(fontWeight: FontWeight.bold)))),*/
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),*/
       GridColumn(
           columnName: 'Apartment Name',
           width: visibility[5] ? double.nan : 0.0,
@@ -176,7 +176,7 @@ class UserModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: Text(StringsManager.apartment_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
     ];
   }
 

@@ -1,5 +1,5 @@
 import 'package:ems/core/ui_helpers/responsive.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Indicator extends StatelessWidget {
   final Color color;

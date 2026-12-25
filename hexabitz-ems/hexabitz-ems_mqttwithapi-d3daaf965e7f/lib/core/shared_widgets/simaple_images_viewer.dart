@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Background slideshow: each picture drifts and zooms very slowly (Ken
 /// Burns) and dissolves into the next one.

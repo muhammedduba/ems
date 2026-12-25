@@ -5,7 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/simple_drop_down.dart';
 import 'package:ems/core/ui_helpers/responsive.dart';
 import 'package:ems/features/notifications/models/notification_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/strings_manager/strings_manager.dart';

@@ -5,7 +5,7 @@ import 'package:ems/core/design/ems_tokens.dart';
 import 'package:ems/core/ui_helpers/indicator.dart';
 import 'package:ems/core/ui_helpers/screen_utile.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
 
 //1

@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/simple_text_field.dart';
 import 'package:ems/core/theme/app_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/strings_manager/strings_manager.dart';
 

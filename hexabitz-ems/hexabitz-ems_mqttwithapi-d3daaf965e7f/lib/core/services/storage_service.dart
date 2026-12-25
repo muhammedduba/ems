@@ -1,5 +1,5 @@
 import 'package:ems/core/utilities/language_manager.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const String PREFS_KEY_LANG = 'PREFS_KEY_LANG';

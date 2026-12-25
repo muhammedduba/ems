@@ -1,6 +1,6 @@
 import 'package:ems/core/shared_widgets/grid_data_source.dart';
 import 'package:ems/core/ui_helpers/responsive.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ems/core/design/ems_tokens.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
@@ -22,7 +22,10 @@ class _DataGridPagerState extends State<DataGridPager> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    widget.dataSource.updateDataGridSource();
+    // Refresh the grid after this frame; doing it during build asserts.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.dataSource.updateDataGridSource();
+    });
   }
 
   @override

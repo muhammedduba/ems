@@ -22,7 +22,7 @@ import 'package:ems/features/analysis/models/multi_date_consumption_model.dart';
 import 'package:ems/features/analysis/models/multiple_meter_report_model.dart';
 import 'package:ems/features/analysis/models/parameter_report_model.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/strings_manager/strings_manager.dart';

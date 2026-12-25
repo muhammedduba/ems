@@ -1,6 +1,6 @@
 import 'package:ems/core/theme/app_colors.dart';
 import 'package:ems/features/dashboard/models/MyData.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class MeterInfoCard extends StatelessWidget {

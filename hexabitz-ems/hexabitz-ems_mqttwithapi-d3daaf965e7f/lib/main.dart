@@ -7,7 +7,7 @@ import 'package:ems/core/theme/app_theme.dart';
 import 'package:ems/core/utilities/language_manager.dart';
 import 'package:ems/features/adminstration/bloc/permission_bloc/permission_bloc.dart';
 import 'package:ems/features/reporting/blocs/report_bloc/report_bloc.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -75,7 +75,10 @@ class _MyAppState extends State<MyApp> {
                   BlocProvider<ReportBloc>(create: (context) => ReportBloc()),
                 ],
                 child: MaterialApp(
-                  localizationsDelegates: context.localizationDelegates,
+                  localizationsDelegates: [
+                    ...context.localizationDelegates,
+                    ...GlobalMaterialLocalizations.delegates,
+                  ],
                   supportedLocales: context.supportedLocales,
                   locale: context.locale,
                   title: 'EMS',
@@ -86,7 +89,10 @@ class _MyAppState extends State<MyApp> {
                     FlutterSmartDialog.observer,
                     EmsNav.observer,
                   ],
-                  builder: FlutterSmartDialog.init(),
+                  builder: FlutterSmartDialog.init(
+                    builder: (context, child) =>
+                        MaterialUiCompatibilityBridge(child: child!),
+                  ),
                   onGenerateRoute: AppRouter.generateRoutes,
                 ),
               ),

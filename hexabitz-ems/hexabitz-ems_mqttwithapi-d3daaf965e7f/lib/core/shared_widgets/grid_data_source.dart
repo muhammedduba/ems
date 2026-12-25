@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/edit_row_dialog.dart';
 import 'package:ems/core/shared_widgets/grid_options_row.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ems/core/design/ems_panel.dart';
 import 'package:ems/core/design/ems_tokens.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';

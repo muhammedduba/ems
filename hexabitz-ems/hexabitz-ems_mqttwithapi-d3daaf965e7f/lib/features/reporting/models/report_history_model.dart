@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 
 import '../../../core/strings_manager/strings_manager.dart';
@@ -35,7 +35,7 @@ class ReportHistoryModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Date',
           width: visibility[0] ? double.nan : 0.0,
@@ -43,7 +43,7 @@ class ReportHistoryModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.date.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
     ];
   }
 }

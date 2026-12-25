@@ -5,7 +5,7 @@ import 'package:ems/core/utilities/utilities.dart';
 import 'package:ems/features/meter/models/meter_type_model.dart';
 import 'package:ems/features/parameter/models/parameter_group_model.dart';
 import 'package:ems/features/parameter/views/parameter_group_view/widgets/parameter_group_row/parameter_group_row.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../../../core/strings_manager/strings_manager.dart';
 

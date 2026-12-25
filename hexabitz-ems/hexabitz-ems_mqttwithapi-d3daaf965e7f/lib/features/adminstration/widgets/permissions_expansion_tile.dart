@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/ui_helpers/responsive.dart';
 import 'package:ems/features/adminstration/bloc/permission_bloc/permission_bloc.dart';
 import 'package:ems/features/adminstration/models/permissions_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/strings_manager/strings_manager.dart';

@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 
 import 'package:ems/core/shared_widgets/models/entryRow.dart';
@@ -125,7 +125,7 @@ class InterfaceModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.options.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Name',
           width: visibility[0] ? double.nan : 0.0,
@@ -133,7 +133,7 @@ class InterfaceModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Serial Number',
           width: visibility[1] ? double.nan : 0.0,
@@ -141,7 +141,7 @@ class InterfaceModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.serial_number.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'is_initialized',
           width: visibility[2] ? double.nan : 0.0,
@@ -149,7 +149,7 @@ class InterfaceModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.is_initialized.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'interface_password',
           width: visibility[3] ? double.nan : 0.0,
@@ -157,7 +157,7 @@ class InterfaceModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.interface_password.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Port',
           width: visibility[4] ? double.nan : 0.0,
@@ -165,7 +165,7 @@ class InterfaceModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.port.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'mac_adress',
           width: visibility[5] ? double.nan : 0.0,
@@ -173,7 +173,7 @@ class InterfaceModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.mac_address.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'ipV4',
           width: visibility[6] ? double.nan : 0.0,
@@ -181,7 +181,7 @@ class InterfaceModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.ipv4.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'ipV6',
           width: visibility[7] ? double.nan : 0.0,
@@ -189,7 +189,7 @@ class InterfaceModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.ipv6.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Building Name',
           width: visibility[8] ? double.nan : 0.0,
@@ -197,7 +197,7 @@ class InterfaceModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.building_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Readings Interval',
           width: visibility[9] ? double.nan : 0.0,
@@ -205,7 +205,7 @@ class InterfaceModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.readings_interval.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Communication Options',
           width: visibility[10] ? double.nan : 0.0,
@@ -213,7 +213,7 @@ class InterfaceModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.communication_options.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Connection Type',
           width: visibility[11] ? double.nan : 0.0,
@@ -221,7 +221,7 @@ class InterfaceModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.connection_type.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'iP4 Server',
           width: visibility[11] ? double.nan : 0.0,
@@ -229,7 +229,7 @@ class InterfaceModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.ipv4_server.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
     ];
   }
 

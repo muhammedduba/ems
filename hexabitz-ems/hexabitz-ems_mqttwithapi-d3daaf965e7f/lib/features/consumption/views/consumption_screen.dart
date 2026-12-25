@@ -17,7 +17,7 @@ import 'package:ems/core/ui_helpers/screen_utile.dart';
 import 'package:ems/features/consumption/blocs/consumption_bloc/consumption_bloc.dart';
 import 'package:ems/features/consumption/models/consumption_data_model.dart';
 import 'package:ems/features/consumption/models/consumption_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ConsumptionPage extends StatelessWidget {

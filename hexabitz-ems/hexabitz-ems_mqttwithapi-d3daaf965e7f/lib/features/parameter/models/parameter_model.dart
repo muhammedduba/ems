@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 
 import '../../../core/strings_manager/strings_manager.dart';
@@ -84,7 +84,7 @@ class ParameterModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.options.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Name',
           width: visibility[0] ? double.nan : 0.0,
@@ -92,7 +92,7 @@ class ParameterModel {
               padding: const EdgeInsets.only(left: 16.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Parameter Type Name',
           width: visibility[1] ? double.nan : 0.0,
@@ -100,7 +100,7 @@ class ParameterModel {
               padding: const EdgeInsets.all(16.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.parameter_type_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
 /*      GridColumn(
           columnName: 'Parameter Unit id',
           width: visibility[3] ? double.nan : 0.0,
@@ -108,7 +108,7 @@ class ParameterModel {
               padding: const EdgeInsets.only(left: 16.0),
               alignment: Alignment.center,
               child: const Text('Parameter Unit id',
-                  style: TextStyle(fontWeight: FontWeight.bold)))),*/
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),*/
       GridColumn(
           columnName: 'parameter Group Name',
           width: visibility[2] ? double.nan : 0.0,
@@ -116,7 +116,7 @@ class ParameterModel {
               padding: const EdgeInsets.only(left: 16.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.parameter_group_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Parameter Unit Name',
           width: visibility[3] ? double.nan : 0.0,
@@ -124,7 +124,7 @@ class ParameterModel {
               padding: const EdgeInsets.only(left: 16.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.parameter_unit_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
 /*      GridColumn(
           columnName: 'parameter Group id',
           width: visibility[5] ? double.nan : 0.0,
@@ -132,7 +132,7 @@ class ParameterModel {
               padding: const EdgeInsets.only(left: 16.0),
               alignment: Alignment.center,
               child: const Text('parameter Group id',
-                  style: TextStyle(fontWeight: FontWeight.bold)))),*/
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),*/
 
       GridColumn(
           columnName: 'Is Energy',
@@ -141,7 +141,7 @@ class ParameterModel {
               padding: const EdgeInsets.only(left: 16.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.is_energy.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Multiply Value',
           width: visibility[5] ? double.nan : 0.0,
@@ -149,7 +149,7 @@ class ParameterModel {
               padding: const EdgeInsets.only(left: 16.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.multiply_value.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
 /*      GridColumn(
           columnName: 'Divide Number',
           width: visibility[9] ? double.nan : 0.0,
@@ -157,7 +157,7 @@ class ParameterModel {
               padding: const EdgeInsets.only(left: 16.0),
               alignment: Alignment.center,
               child: const Text('Divide Number',
-                  style: TextStyle(fontWeight: FontWeight.bold)))),*/
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),*/
 /*      GridColumn(
           columnName: 'Display as id',
           width: visibility[10] ? double.nan : 0.0,
@@ -165,7 +165,7 @@ class ParameterModel {
               padding: const EdgeInsets.only(left: 16.0),
               alignment: Alignment.center,
               child: const Text('Divide Number',
-                  style: TextStyle(fontWeight: FontWeight.bold)))),*/
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),*/
       GridColumn(
           columnName: 'Byte Order',
           width: visibility[6] ? double.nan : 0.0,
@@ -173,7 +173,7 @@ class ParameterModel {
               padding: const EdgeInsets.only(left: 8.0),
               alignment: Alignment.center,
               child:  Text(StringsManager.byte_order.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
     ];
   }
 

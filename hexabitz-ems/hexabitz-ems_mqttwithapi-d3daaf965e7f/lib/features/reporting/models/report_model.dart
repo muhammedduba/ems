@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 
@@ -80,7 +80,7 @@ class ReportModel {
       //         padding: const EdgeInsets.all(8.0),
       //         alignment: Alignment.center,
       //         child: const Text('Options',
-      //             style: TextStyle(fontWeight: FontWeight.bold)))),
+      //             style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Name',
           width: visibility[0] ? double.nan : 0.0,
@@ -89,7 +89,7 @@ class ReportModel {
               alignment: Alignment.center,
               child:  Text(
                 StringsManager.name.tr(),
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657)),
               ))),
 /*      GridColumn(
           columnName: 'Section id',
@@ -99,7 +99,7 @@ class ReportModel {
               alignment: Alignment.center,
               child: const Text(
                 'Section id',
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657)),
               ))),*/
       GridColumn(
           columnName: 'Date',
@@ -109,7 +109,7 @@ class ReportModel {
               alignment: Alignment.center,
               child:  Text(
                 StringsManager.date.tr(),
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657)),
               ))),
     ];
   }

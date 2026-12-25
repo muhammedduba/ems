@@ -5,7 +5,7 @@ import 'package:ems/core/settings/app_settings.dart';
 import 'package:ems/core/shared_widgets/save_pdf_file/save_pdf_file.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
 import 'package:ems/features/reporting/models/report_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';

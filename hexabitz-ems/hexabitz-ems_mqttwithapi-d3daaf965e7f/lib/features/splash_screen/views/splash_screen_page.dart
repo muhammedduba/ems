@@ -5,7 +5,7 @@ import 'package:ems/core/routes/routes.dart';
 import 'package:ems/core/settings/app_settings.dart';
 import 'package:ems/features/adminstration/bloc/permission_bloc/permission_bloc.dart';
 import 'package:ems/features/splash_screen/blocs/splash_screen_bloc.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';

@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 
 class ApartmentsModel {
@@ -76,7 +76,7 @@ class ApartmentModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: Text(StringsManager.options.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Name',
           width: visibility[0] ? double.nan : 0.0,
@@ -85,7 +85,7 @@ class ApartmentModel {
               alignment: Alignment.center,
               child: Text(
                 StringsManager.name.tr(),
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657)),
               ))),
 /*      GridColumn(
           columnName: 'Section id',
@@ -95,7 +95,7 @@ class ApartmentModel {
               alignment: Alignment.center,
               child: const Text(
                 'Section id',
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657)),
               ))),*/
       GridColumn(
           columnName: 'Section Name',
@@ -105,7 +105,7 @@ class ApartmentModel {
               alignment: Alignment.center,
               child: Text(
                 StringsManager.section_name.tr(),
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657)),
               ))),
       GridColumn(
           columnName: 'Room number',
@@ -115,7 +115,7 @@ class ApartmentModel {
               alignment: Alignment.center,
               child: Text(
                 StringsManager.room_number.tr(),
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657)),
               ))),
       GridColumn(
           columnName: 'Description',
@@ -126,7 +126,7 @@ class ApartmentModel {
               child: Text(
                 StringsManager.description.tr(),
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657)),
               ))),
     ];
   }

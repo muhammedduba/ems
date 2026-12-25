@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 
@@ -188,7 +188,7 @@ class MeterModel {
               padding: const EdgeInsets.all(8.0),
               alignment: Alignment.center,
               child: Text(StringsManager.options.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Name',
           width: visibility[0] ? double.nan : 0.0,
@@ -196,7 +196,7 @@ class MeterModel {
               padding: const EdgeInsets.all(5.0),
               alignment: Alignment.center,
               child: Text(StringsManager.name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Parent Meter Name',
           width: visibility[1] ? double.nan : 0.0,
@@ -204,7 +204,7 @@ class MeterModel {
               padding: const EdgeInsets.all(5.0),
               alignment: Alignment.center,
               child: Text(StringsManager.parent_meter_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Serial Number',
           width: visibility[2] ? double.nan : 0.0,
@@ -212,7 +212,7 @@ class MeterModel {
               padding: const EdgeInsets.all(5.0),
               alignment: Alignment.center,
               child: Text(StringsManager.serial_number.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Registration Date',
           width: visibility[3] ? double.nan : 0.0,
@@ -220,7 +220,7 @@ class MeterModel {
               padding: const EdgeInsets.all(5.0),
               alignment: Alignment.center,
               child: Text(StringsManager.registration_date.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Out of Service Date',
           width: visibility[4] ? double.nan : 0.0,
@@ -228,7 +228,7 @@ class MeterModel {
               padding: const EdgeInsets.all(5.0),
               alignment: Alignment.center,
               child: Text(StringsManager.out_of_service_date.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Mod Bus Address',
           width: visibility[5] ? double.nan : 0.0,
@@ -236,7 +236,7 @@ class MeterModel {
               padding: const EdgeInsets.all(5.0),
               alignment: Alignment.center,
               child: Text(StringsManager.mod_bus_address.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Building Name',
           width: visibility[6] ? double.nan : 0.0,
@@ -244,7 +244,7 @@ class MeterModel {
               padding: const EdgeInsets.all(5.0),
               alignment: Alignment.center,
               child: Text(StringsManager.building_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Apartment Name',
           width: visibility[7] ? double.nan : 0.0,
@@ -252,7 +252,7 @@ class MeterModel {
               padding: const EdgeInsets.all(5.0),
               alignment: Alignment.center,
               child: Text(StringsManager.apartment_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Common Location Name',
           width: visibility[8] ? double.nan : 0.0,
@@ -260,7 +260,7 @@ class MeterModel {
               padding: const EdgeInsets.all(5.0),
               alignment: Alignment.center,
               child: Text(StringsManager.common_location_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Tag Name',
           width: visibility[9] ? double.nan : 0.0,
@@ -268,7 +268,7 @@ class MeterModel {
               padding: const EdgeInsets.all(5.0),
               alignment: Alignment.center,
               child: Text(StringsManager.tag_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'DB Name',
           width: visibility[10] ? double.nan : 0.0,
@@ -276,7 +276,7 @@ class MeterModel {
               padding: const EdgeInsets.all(5.0),
               alignment: Alignment.center,
               child: Text(StringsManager.db_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Parameter Group Name',
           width: visibility[11] ? double.nan : 0.0,
@@ -284,7 +284,7 @@ class MeterModel {
               padding: const EdgeInsets.all(5.0),
               alignment: Alignment.center,
               child: Text(StringsManager.parameter_group_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Interface Name',
           width: visibility[12] ? double.nan : 0.0,
@@ -292,7 +292,7 @@ class MeterModel {
               padding: const EdgeInsets.all(5.0),
               alignment: Alignment.center,
               child: Text(StringsManager.interface_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
       GridColumn(
           columnName: 'Meter Type Name',
           width: visibility[13] ? double.nan : 0.0,
@@ -300,7 +300,7 @@ class MeterModel {
               padding: const EdgeInsets.all(5.0),
               alignment: Alignment.center,
               child: Text(StringsManager.meter_type_name.tr(),
-                  style: TextStyle(fontWeight: FontWeight.bold)))),
+                  style: const TextStyle(fontFamily: 'CAIRO', fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF3A4657))))),
     ];
   }
 

@@ -9,7 +9,7 @@ import 'package:ems/core/ui_helpers/responsive.dart';
 import 'package:ems/features/zoning/blocs/common_location_bloc/common_location_bloc.dart';
 import 'package:ems/features/zoning/models/building_model/building_model.dart';
 import 'package:ems/features/zoning/models/common_location_model/common_location_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CommonLocationRow extends StatefulWidget {

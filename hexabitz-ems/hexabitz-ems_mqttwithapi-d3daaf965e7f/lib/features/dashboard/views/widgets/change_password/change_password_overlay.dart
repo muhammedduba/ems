@@ -6,7 +6,7 @@ import 'package:ems/core/utilities/utilities.dart';
 import 'package:ems/features/dashboard/views/widgets/change_password/change_password_widget.dart';
 import 'package:ems/features/meter/views/interface_view/widgets/interface_row/interface_row.dart';
 import 'package:ems/features/zoning/models/building_model/building_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void showChangePasswordOverlay(BuildContext ctx) {
   getScreenSize(ctx);
