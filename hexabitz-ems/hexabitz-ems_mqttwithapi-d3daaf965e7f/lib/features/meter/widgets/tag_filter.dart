@@ -73,12 +73,13 @@ class _TagFilterState extends State<TagFilter> {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 4.w),
       child: SizedBox(
-        height: Responsive.isMobile(context) ? 200 : 130,
+        height: Responsive.isMobile(context) ? 220 : 150,
         width: double.infinity,
         child: DecoratedBox(
           decoration: BoxDecoration(
-              color: Colors.blue[50],
-              borderRadius: const BorderRadius.all(Radius.circular(5))),
+              color: EmsColors.surfaceSunk,
+              border: Border.all(color: EmsColors.line),
+              borderRadius: BorderRadius.circular(EmsRadius.md)),
           child: Flex(
             direction:
                 Responsive.isMobile(context) ? Axis.vertical : Axis.horizontal,
@@ -187,7 +188,7 @@ class _TagFilterState extends State<TagFilter> {
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 5.0.h),
                   child: const VerticalDivider(
-                    color: Colors.black26,
+                    color: EmsColors.line,
                   ),
                 ),
               Flexible(

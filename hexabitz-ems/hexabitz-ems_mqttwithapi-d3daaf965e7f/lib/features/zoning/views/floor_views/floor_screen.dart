@@ -1,19 +1,15 @@
 import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:ems/core/design/ems_panel.dart';
 import 'package:ems/core/design/ems_dialog.dart';
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/services/storage_service.dart';
 import 'package:ems/core/settings/app_settings.dart';
-import 'package:ems/core/shared_widgets/credit_footer.dart';
 import 'package:ems/core/shared_widgets/data_grid_pager.dart';
 import 'package:ems/core/shared_widgets/error_widget.dart';
 import 'package:ems/core/shared_widgets/grid_data_source.dart';
 import 'package:ems/core/shared_widgets/grid_toolbar.dart';
 import 'package:ems/core/shared_widgets/loading_screen.dart';
-import 'package:ems/core/shared_widgets/side_menu.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
-import 'package:ems/core/theme/app_colors.dart';
 import 'package:ems/core/ui_helpers/responsive.dart';
 import 'package:ems/core/ui_helpers/screen_utile.dart';
 import 'package:ems/features/adminstration/bloc/permission_bloc/permission_bloc.dart';
@@ -22,17 +18,14 @@ import 'package:ems/features/zoning/blocs/floor_bloc/floor_bloc.dart';
 import 'package:ems/features/zoning/models/building_model/building_model.dart';
 import 'package:ems/features/zoning/views/floor_views/widgets/floor_row/edit_floor_overlay.dart';
 import 'package:ems/features/zoning/views/floor_views/widgets/floor_row/floor_overlay.dart';
-import 'package:syncfusion_flutter_core/theme.dart';
 import 'package:ems/features/zoning/models/floor_model/floor_model.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:syncfusion_flutter_datagrid_export/export.dart';
 import 'package:syncfusion_flutter_xlsio/xlsio.dart' hide Column, Row, Border;
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 
 import '../../../../core/statics/statics.dart';
-import '../../../../core/ui_helpers/platform.dart';
 
 class FloorScreen extends StatefulWidget {
   const FloorScreen({Key? key}) : super(key: key);

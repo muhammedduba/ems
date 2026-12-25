@@ -175,14 +175,18 @@ class EmsDialogCard extends StatelessWidget {
             maxWidth: width,
             maxHeight: size.height * maxHeightFactor,
           ),
-          child: Material(
-            color: EmsColors.surface,
-            elevation: 0,
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(EmsRadius.xl)),
-            clipBehavior: Clip.antiAlias,
-            child: DecoratedBox(
-              decoration: const BoxDecoration(boxShadow: EmsShadows.dialog),
+          // The shadow sits behind the card, never over its content.
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(EmsRadius.xl),
+              boxShadow: EmsShadows.dialog,
+            ),
+            child: Material(
+              color: EmsColors.surface,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(EmsRadius.xl)),
+              clipBehavior: Clip.antiAlias,
               child: child,
             ),
           ),

@@ -11,7 +11,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 // ignore: depend_on_referenced_packages
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
-import 'package:cross_file/cross_file.dart';
 
 import '../ui_helpers/platform.dart';
 

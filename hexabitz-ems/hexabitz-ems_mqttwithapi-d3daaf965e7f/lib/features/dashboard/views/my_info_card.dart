@@ -318,6 +318,11 @@ class MyInfoCard03 extends StatelessWidget {
     required this.cardInfo,
   }) : super(key: key);
 
+  /// Swaps the GIFs for a flat colour; the screenshot tests set this,
+  /// because the test renderer never finishes decoding an animated GIF.
+  @visibleForTesting
+  static bool freezeGifs = false;
+
   final MyTotInfo cardInfo;
 
   @override
@@ -331,7 +336,10 @@ class MyInfoCard03 extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset(cardInfo.backgroundGif, fit: BoxFit.cover),
+            if (freezeGifs)
+              ColoredBox(color: cardInfo.backgroundColor ?? EmsColors.night)
+            else
+              Image.asset(cardInfo.backgroundGif, fit: BoxFit.cover),
             DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(

@@ -7,7 +7,6 @@ import 'package:ems/core/services/storage_service.dart';
 import 'package:ems/core/settings/app_settings.dart';
 import 'package:ems/features/account/models/client_model.dart';
 import 'package:ems/features/account/repositories/account_services.dart';
-import 'package:ems/features/dashboard/views/widgets/change_password/change_password_widget.dart';
 
 part 'account_event.dart';
 part 'account_state.dart';

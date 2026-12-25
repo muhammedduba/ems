@@ -1,7 +1,6 @@
 import 'package:ems/core/design/ems_dialog.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void showEditRowOverlay(BuildContext ctx, String pageName, int rowIndex,
     Function edit, Function reset, Function delete) async {

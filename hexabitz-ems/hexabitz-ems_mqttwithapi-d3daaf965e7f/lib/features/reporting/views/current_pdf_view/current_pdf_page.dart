@@ -2,11 +2,8 @@ import 'package:ems/core/design/ems_scaffold.dart';
 import 'dart:math';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:ems/core/shared_widgets/credit_footer.dart';
 import 'package:ems/core/shared_widgets/error_widget.dart';
 import 'package:ems/core/shared_widgets/loading_screen.dart';
-import 'package:ems/core/shared_widgets/side_menu.dart';
-import 'package:ems/core/theme/app_colors.dart';
 import 'package:ems/features/meter/bloc/meter_type_bloc/meter_type_bloc.dart';
 import 'package:ems/core/ui_helpers/screen_utile.dart';
 import 'package:ems/features/meter/models/meter_type_model.dart';
@@ -20,7 +17,6 @@ import '../../../../core/utilities/classes.dart';
 import '../../../analysis/models/multiple_meter_report_model.dart';
 import '../../models/controller.dart';
 import '../../models/report_chart_model.dart';
-import '../../models/report_model.dart';
 
 class CurrentPDFScreen extends StatefulWidget {
   const CurrentPDFScreen({Key? key}) : super(key: key);

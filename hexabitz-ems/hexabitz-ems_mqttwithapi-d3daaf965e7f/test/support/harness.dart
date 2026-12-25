@@ -6,6 +6,7 @@ import 'package:ems/core/services/api/api_service.dart';
 import 'package:ems/core/settings/app_settings.dart';
 import 'package:ems/features/account/models/client_model.dart';
 import 'package:ems/main.dart';
+import 'package:ems/features/dashboard/views/my_info_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -56,6 +57,7 @@ Future<void> loadFonts() async {
 
 /// Sets up a signed-in admin session against demo data.
 Future<FixtureAdapter> setUpSession({String lang = 'en'}) async {
+  MyInfoCard03.freezeGifs = true;
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
       .setMockMethodCallHandler(
           const MethodChannel('plugins.flutter.io/path_provider'),

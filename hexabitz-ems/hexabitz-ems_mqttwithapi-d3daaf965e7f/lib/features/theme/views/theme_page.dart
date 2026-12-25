@@ -1,17 +1,25 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:ems/core/design/ems_motion.dart';
+import 'package:ems/core/design/ems_panel.dart';
+import 'package:ems/core/design/ems_scaffold.dart';
+import 'package:ems/core/design/ems_tokens.dart';
 import 'package:ems/core/providers/chartTheme.dart';
 import 'package:ems/core/routes/routes.dart';
 import 'package:ems/core/services/storage_service.dart';
-import 'package:ems/core/shared_widgets/side_menu.dart';
-import 'package:ems/core/theme/app_colors.dart';
 import 'package:ems/core/ui_helpers/responsive.dart';
-import 'package:ems/core/ui_helpers/screen_utile.dart';
+import 'package:ems/features/dashboard/models/MyData.dart';
+import 'package:ems/features/dashboard/views/chart.dart';
+import 'package:ems/features/dashboard/views/my_info_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/strings_manager/strings_manager.dart';
-import '../../../core/ui_helpers/platform.dart';
 
+/// Lets the admin pick how the dashboard's two sections look.
+///
+/// The previews are the real dashboard widgets drawn small, so what you pick
+/// is exactly what the dashboard shows.
+// ignore: must_be_immutable
 class ThemePage extends StatefulWidget {
   ThemePage({Key? key}) : super(key: key);
   int? numOfThemeAdmin;
@@ -23,422 +31,357 @@ class ThemePage extends StatefulWidget {
 }
 
 class _ThemePageState extends State<ThemePage> {
+  void _pick(String key, String value) {
+    StorageService().write(key, value);
+    Navigator.of(context).pushReplacementNamed(AppRoutes.DASHBOARD_PAGE);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.dividerColor,
-      appBar: AppBar(
-        backgroundColor: AppColors.appBarColor,
-        title: Text(
-          StringsManager.themes.tr(),
-          style: Theme.of(context)
-              .textTheme
-              .displayLarge!
-              .apply(color: AppColors.white),
+    return EmsScaffold(
+      title: StringsManager.themes.tr(),
+      body: Consumer<ThemeChart>(builder: (context, themeChart, _) {
+        widget.numOfThemeAdmin =
+            int.tryParse(themeChart.adminThemes.replaceAll('theme', '')) ?? 1;
+        widget.numOfThemeUser =
+            int.tryParse(themeChart.usersThemes.replaceAll('theme', '')) ?? 1;
+        return SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              EmsEntrance(
+                child: EmsPanel(
+                  title: StringsManager.information_section_themes.tr(),
+                  icon: Icons.space_dashboard_outlined,
+                  child: _Options(
+                    selected: widget.numOfThemeAdmin!,
+                    count: 3,
+                    preview: (n) => _InfoPreview(theme: n),
+                    onPick: (n) {
+                      setState(() => widget.numOfThemeAdmin = n);
+                      _pick("Admin_Theme", "theme$n");
+                    },
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              EmsEntrance(
+                index: 3,
+                child: EmsPanel(
+                  title: StringsManager.meters_details_section_themes.tr(),
+                  icon: Icons.donut_large_rounded,
+                  child: _Options(
+                    selected: widget.numOfThemeUser!,
+                    count: 2,
+                    preview: (n) => _MetersPreview(theme: n),
+                    onPick: (n) {
+                      setState(() => widget.numOfThemeUser = n);
+                      _pick("Users_Theme", "theme$n");
+                    },
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      }),
+    );
+  }
+}
+
+class _Options extends StatelessWidget {
+  const _Options({
+    required this.selected,
+    required this.count,
+    required this.preview,
+    required this.onPick,
+  });
+
+  final int selected;
+  final int count;
+  final Widget Function(int) preview;
+  final ValueChanged<int> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, c) {
+      final mobile = Responsive.isMobile(context);
+      final perRow = mobile ? 1 : (c.maxWidth > 1180 ? 3 : 2);
+      final w = (c.maxWidth - 20 * (perRow - 1)) / perRow;
+      return Wrap(
+        spacing: 20,
+        runSpacing: 20,
+        children: [
+          for (var n = 1; n <= count; n++)
+            EmsEntrance(
+              index: n,
+              child: SizedBox(
+                width: w,
+                child: _ThemeOption(
+                  number: n,
+                  selected: selected == n,
+                  onTap: () => onPick(n),
+                  child: preview(n),
+                ),
+              ),
+            ),
+        ],
+      );
+    });
+  }
+}
+
+class _ThemeOption extends StatefulWidget {
+  const _ThemeOption({
+    required this.number,
+    required this.selected,
+    required this.onTap,
+    required this.child,
+  });
+
+  final int number;
+  final bool selected;
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  State<_ThemeOption> createState() => _ThemeOptionState();
+}
+
+class _ThemeOptionState extends State<_ThemeOption> {
+  bool _hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final sel = widget.selected;
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: Pressable(
+        onTap: widget.onTap,
+        pressedScale: 0.985,
+        child: AnimatedContainer(
+          duration: EmsMotion.slow,
+          curve: EmsMotion.settle,
+          transform: Matrix4.translationValues(0, _hover ? -4 : 0, 0),
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: sel ? EmsColors.brandSoft : EmsColors.surfaceSunk,
+            borderRadius: BorderRadius.circular(EmsRadius.xl),
+            border: Border.all(
+              color: sel
+                  ? EmsColors.brand
+                  : (_hover ? EmsColors.lineStrong : EmsColors.line),
+              width: sel ? 2 : 1,
+            ),
+            boxShadow: _hover || sel ? EmsShadows.lifted : const [],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(EmsRadius.lg),
+                child: AspectRatio(
+                  aspectRatio: 1100 / 560,
+                  child: IgnorePointer(
+                    child: ColoredBox(
+                      color: EmsColors.canvas,
+                      child: FittedBox(
+                        fit: BoxFit.contain,
+                        child: SizedBox(
+                          width: 1100,
+                          height: 560,
+                          child: Padding(
+                            padding: const EdgeInsets.all(20),
+                            child: widget.child,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(6, 12, 6, 4),
+                child: Row(
+                  children: [
+                    AnimatedContainer(
+                      duration: EmsMotion.base,
+                      width: 28,
+                      height: 28,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: sel ? EmsColors.brand : EmsColors.surface,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                            color: sel ? EmsColors.brand : EmsColors.line),
+                      ),
+                      child: AnimatedSwitcher(
+                        duration: EmsMotion.base,
+                        switchInCurve: EmsMotion.pop,
+                        transitionBuilder: (c, a) =>
+                            ScaleTransition(scale: a, child: c),
+                        child: sel
+                            ? const Icon(Icons.check_rounded,
+                                key: ValueKey('on'),
+                                size: 17,
+                                color: Colors.white)
+                            : Text('${widget.number}',
+                                key: const ValueKey('off'),
+                                style: const TextStyle(
+                                    fontFamily: 'CAIRO',
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 13,
+                                    color: EmsColors.inkSoft)),
+                      ),
+                    ),
+                    const Spacer(),
+                    AnimatedOpacity(
+                      opacity: _hover && !sel ? 1 : 0,
+                      duration: EmsMotion.base,
+                      child: const Icon(Icons.arrow_forward_rounded,
+                          size: 18, color: EmsColors.brandDeep),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
-        centerTitle: true,
-        // backgroundColor: secondaryColor,
       ),
-      drawer: const SideMenu(),
-      body: SingleChildScrollView(
-        child: Column(
+    );
+  }
+}
+
+/// The four totals, as they look in [theme].
+class _InfoPreview extends StatelessWidget {
+  const _InfoPreview({required this.theme});
+  final int theme;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget card(MyTotInfo info) => switch (theme) {
+          2 => MyInfoCard02(cardInfo: info),
+          3 => MyInfoCard03(cardInfo: info),
+          _ => MyInfoCard01(cardInfo: info),
+        };
+    return Column(
+      children: [
+        SizedBox(
+          height: 200,
+          child: Row(
+            children: [
+              for (var i = 0; i < demoMyData.length; i++) ...[
+                if (i > 0) const SizedBox(width: 16),
+                Expanded(child: card(demoMyData[i] as MyTotInfo)),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 18),
+        const Expanded(child: _SkeletonPanel()),
+      ],
+    );
+  }
+}
+
+/// The three meter gauges, as they look in [theme].
+class _MetersPreview extends StatelessWidget {
+  const _MetersPreview({required this.theme, this.dim = false});
+  final int theme;
+  final bool dim;
+
+  @override
+  Widget build(BuildContext context) {
+    const sample = [(1, 61250.0, 86400.0), (2, 1680.0, 3240.0), (3, 1820.0, 2000.0)];
+    return Opacity(
+      opacity: dim ? .55 : 1,
+      child: Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          color: EmsColors.surface,
+          borderRadius: EmsRadius.card,
+          border: Border.all(color: EmsColors.line),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _adminThemes(),
-            _userThemes(),
-            // _formTheme(),
+            for (var i = 0; i < sample.length; i++) ...[
+              if (i > 0) const SizedBox(width: 16),
+              Expanded(
+                child: Chart(
+                  meterType: sample[i].$1,
+                  consumption: sample[i].$2,
+                  maxConsumption: sample[i].$3,
+                  numOfTheme: theme,
+                ),
+              ),
+            ],
           ],
         ),
       ),
     );
   }
+}
 
-  Widget _adminThemes() {
-    return Consumer<ThemeChart>(builder: (context, themeChart, child) {
-      switch (themeChart.adminThemes) {
-        case "theme1":
-          widget.numOfThemeAdmin = 1;
-          break;
-        case "theme2":
-          widget.numOfThemeAdmin = 2;
-          break;
-        case "theme3":
-          widget.numOfThemeAdmin = 3;
-      }
-      return Center(
-        child: Card(
-          margin: Responsive.isMobile(context)
-              ? EdgeInsets.all(8.0)
-              : EdgeInsets.all(16.0),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-          elevation: 10,
-          color: const Color(0xFFF5F5F5),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.transparent,
-              border: Border.all(
-                width: 2,
-                color: AppColors.accentColor,
-              ),
-              borderRadius: const BorderRadius.all(Radius.circular(10)),
-            ),
-            child: Column(
-              //crossAxisAlignment: CrossAxisAlignment.start,
+/// A quiet stand-in for the rest of the dashboard under the totals.
+class _SkeletonPanel extends StatelessWidget {
+  const _SkeletonPanel();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget bar(double w, {double h = 14}) => Container(
+          width: w,
+          height: h,
+          decoration: BoxDecoration(
+            color: EmsColors.line,
+            borderRadius: BorderRadius.circular(h),
+          ),
+        );
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: EmsColors.surface,
+        borderRadius: EmsRadius.card,
+        border: Border.all(color: EmsColors.line),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          bar(180, h: 18),
+          const SizedBox(height: 28),
+          Expanded(
+            child: Row(
               children: [
-                Text(
-                  StringsManager.information_section_themes.tr(),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.slidMenuBackgroundColor,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 28,
+                for (var i = 0; i < 3; i++) ...[
+                  if (i > 0) const SizedBox(width: 24),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: AspectRatio(
+                            aspectRatio: 1,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                    color: EmsColors.line, width: 22),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        bar(120),
+                      ],
+                    ),
                   ),
-                ),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 24,
-                  direction: Responsive.isMobile(context)
-                      ? Axis.vertical
-                      : Axis.horizontal,
-                  children: [
-                    InkWell(
-                      onTap: () {
-                        setState(() {
-                          widget.numOfThemeAdmin = 1;
-                          StorageService().write("Admin_Theme", "theme1");
-                        });
-                        Navigator.of(context)
-                            .pushReplacementNamed(AppRoutes.DASHBOARD_PAGE);
-                      },
-                      child: Container(
-                        margin: EdgeInsets.all(8.0),
-                        height: Responsive.isMobile(context) ? 150 : 300,
-                        width: Responsive.isMobile(context)
-                            ? MediaQuery.of(context).size.width * 0.9
-                            : 650,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            width: 1.5,
-                            color: (widget.numOfThemeAdmin == 2)
-                                ? AppColors.errorLight
-                                : Colors.transparent,
-                          ),
-                        ),
-                        child: ClipRRect(
-                            child: Image.asset(
-                          "assets/images/admin_theme01.png",
-                          fit: CurrentPlatform.isMobile()
-                              ? BoxFit.fill
-                              : BoxFit.contain,
-                        )),
-                      ),
-                    ),
-                    InkWell(
-                      onTap: () {
-                        setState(() {
-                          widget.numOfThemeAdmin = 2;
-                          StorageService().write("Admin_Theme", "theme2");
-                        });
-                        Navigator.of(context)
-                            .pushReplacementNamed(AppRoutes.DASHBOARD_PAGE);
-                      },
-                      child: Container(
-                        margin: EdgeInsets.all(8.0),
-                        height: Responsive.isMobile(context) ? 150 : 300,
-                        width: Responsive.isMobile(context)
-                            ? MediaQuery.of(context).size.width * 0.9
-                            : 650,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            width: 1.5,
-                            color: (widget.numOfThemeAdmin == 2)
-                                ? AppColors.errorLight
-                                : Colors.transparent,
-                          ),
-                        ),
-                        child: ClipRRect(
-                            child: Image.asset(
-                          "assets/images/admin_theme02.png",
-                          fit: CurrentPlatform.isMobile()
-                              ? BoxFit.fill
-                              : BoxFit.contain,
-                        )),
-                      ),
-                    ),
-                    InkWell(
-                      onTap: () {
-                        setState(() {
-                          widget.numOfThemeAdmin = 3;
-                          StorageService().write("Admin_Theme", "theme3");
-                        });
-                        Navigator.of(context)
-                            .pushReplacementNamed(AppRoutes.DASHBOARD_PAGE);
-                      },
-                      child: Container(
-                        margin: EdgeInsets.all(8.0),
-                        height: Responsive.isMobile(context) ? 150 : 300,
-                        width: Responsive.isMobile(context)
-                            ? MediaQuery.of(context).size.width * 0.9
-                            : 650,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            width: 1.5,
-                            color: (widget.numOfThemeAdmin == 3)
-                                ? AppColors.errorLight
-                                : Colors.transparent,
-                          ),
-                        ),
-                        child: ClipRRect(
-                            child: Image.asset(
-                          "assets/images/admin_theme03.png",
-                          fit: CurrentPlatform.isMobile()
-                              ? BoxFit.fill
-                              : BoxFit.contain,
-                        )),
-                      ),
-                    ),
-                  ],
-                ),
+                ],
               ],
             ),
           ),
-        ),
-      );
-    });
+        ],
+      ),
+    );
   }
-
-  Widget _userThemes() {
-    return Consumer<ThemeChart>(builder: (context, themeChart, child) {
-      switch (themeChart.usersThemes) {
-        case "theme1":
-          widget.numOfThemeUser = 1;
-          break;
-        case "theme2":
-          widget.numOfThemeUser = 2;
-          break;
-      }
-      return Center(
-        child: Card(
-          margin: Responsive.isMobile(context)
-              ? EdgeInsets.all(8.0)
-              : EdgeInsets.all(16.0),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-          elevation: 10,
-          color: const Color(0xFFF5F5F5),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.transparent,
-              border: Border.all(
-                width: 2,
-                color: AppColors.accentColor,
-              ),
-              borderRadius: const BorderRadius.all(Radius.circular(10)),
-            ),
-            child: Column(
-              children: [
-                Text(
-                  StringsManager.meters_details_section_themes.tr(),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.slidMenuBackgroundColor,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 24,
-                  ),
-                ),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 24,
-                  direction: Responsive.isMobile(context)
-                      ? Axis.vertical
-                      : Axis.horizontal,
-                  children: [
-                    InkWell(
-                      onTap: () {
-                        setState(() {
-                          widget.numOfThemeUser = 1;
-                          StorageService().write("Users_Theme", "theme1");
-                        });
-                        Navigator.of(context)
-                            .pushReplacementNamed(AppRoutes.DASHBOARD_PAGE);
-                      },
-                      child: Container(
-                        margin: EdgeInsets.all(8.0),
-                        height: Responsive.isMobile(context) ? 150 : 300,
-                        width: Responsive.isMobile(context)
-                            ? MediaQuery.of(context).size.width * 0.9
-                            : 650,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            width: 1.5,
-                            color: (widget.numOfThemeUser == 1)
-                                ? AppColors.errorLight
-                                : Colors.transparent,
-                          ),
-                        ),
-                        child: ClipRRect(
-                            child: Image.asset(
-                          "assets/images/admin_theme01.png",
-                          fit: CurrentPlatform.isMobile()
-                              ? BoxFit.fill
-                              : BoxFit.contain,
-                        )),
-                      ),
-                    ),
-                    InkWell(
-                      onTap: () {
-                        setState(() {
-                          widget.numOfThemeUser = 2;
-                          StorageService().write("Users_Theme", "theme2");
-                        });
-                        Navigator.of(context)
-                            .pushReplacementNamed(AppRoutes.DASHBOARD_PAGE);
-                      },
-                      child: Container(
-                        margin: EdgeInsets.all(8.0),
-                        height: Responsive.isMobile(context) ? 150 : 300,
-                        width: Responsive.isMobile(context)
-                            ? MediaQuery.of(context).size.width * 0.9
-                            : 650,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            width: 1.5,
-                            color: (widget.numOfThemeUser == 2)
-                                ? AppColors.errorLight
-                                : Colors.transparent,
-                          ),
-                        ),
-                        child: ClipRRect(
-                            child: Image.asset(
-                          "assets/images/user_theme02.png",
-                          fit: CurrentPlatform.isMobile()
-                              ? BoxFit.fill
-                              : BoxFit.contain,
-                        )),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    });
-  }
-
-/*  Widget _formTheme() {
-    return Consumer<ThemeChart>(builder: (context, themeChart, child) {
-      switch (themeChart.formThemes) {
-        case "Horizontal":
-          widget.numOfFormTheme = 1;
-          break;
-        case "Vertical":
-          widget.numOfFormTheme = 2;
-          break;
-      }
-      return Center(
-        child: Card(
-          margin: EdgeInsets.all(16.0.h),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-          elevation: 10,
-          color: const Color(0xFFF5F5F5),
-          child: Container(
-            padding: EdgeInsets.all(8.0.h),
-            decoration: BoxDecoration(
-              color: Colors.transparent,
-              border: Border.all(
-                width: 2.h,
-                color: AppColors.accentColor,
-              ),
-              borderRadius: const BorderRadius.all(Radius.circular(10)),
-            ),
-            child: Column(
-              //crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Form Theme",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.slidMenuBackgroundColor,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 24.sp,
-                  ),
-                ),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 24.h,
-                  direction: Responsive.isMobile(context)
-                      ? Axis.vertical
-                      : Axis.horizontal,
-                  children: [
-                    InkWell(
-                      onTap: () {
-                        setState(() {
-                          widget.numOfFormTheme = 1;
-                          StorageService().write("Form_Theme", "Horizontal");
-                        });
-                        Navigator.of(context)
-                            .pushReplacementNamed(AppRoutes.DASHBOARD_PAGE);
-                      },
-                      child: Container(
-                        margin: EdgeInsets.all(8.0.h),
-                        height: Responsive.isMobile(context) ? 150.h : 200.h,
-                        width: Responsive.isMobile(context) ? 250.h : 350.h,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            width: 1.5.h,
-                            color: (widget.numOfFormTheme == 1)
-                                ? AppColors.errorLight
-                                : Colors.transparent,
-                          ),
-                        ),
-                        child: ClipRRect(
-                            child: Image.asset(
-                          "assets/images/admin_theme01.PNG",
-                          fit: BoxFit.cover,
-                        )),
-                      ),
-                    ),
-                    InkWell(
-                      onTap: () {
-                        setState(() {
-                          widget.numOfFormTheme = 2;
-                          StorageService().write("Form_Theme", "Vertical");
-                        });
-                        Navigator.of(context)
-                            .pushReplacementNamed(AppRoutes.DASHBOARD_PAGE);
-                      },
-                      child: Container(
-                        margin: EdgeInsets.all(8.0.h),
-                        height: Responsive.isMobile(context) ? 150.h : 200.h,
-                        width: Responsive.isMobile(context) ? 250.h : 350.h,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            width: 1.5.h,
-                            color: (widget.numOfFormTheme == 2)
-                                ? AppColors.errorLight
-                                : Colors.transparent,
-                          ),
-                        ),
-                        child: ClipRRect(
-                            child: Image.asset(
-                          "assets/images/Form_theme02.PNG",
-                          fit: BoxFit.cover,
-                        )),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    });
-  }*/
 }

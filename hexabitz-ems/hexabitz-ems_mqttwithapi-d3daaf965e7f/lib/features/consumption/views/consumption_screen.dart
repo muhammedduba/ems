@@ -7,15 +7,12 @@ import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/charts/column_chart.dart';
-import 'package:ems/core/shared_widgets/credit_footer.dart';
 import 'package:ems/core/shared_widgets/error_widget.dart';
 import 'package:ems/core/shared_widgets/loader.dart';
 import 'package:ems/core/shared_widgets/loading_screen.dart';
-import 'package:ems/core/shared_widgets/side_menu.dart';
 import 'package:ems/core/shared_widgets/simple_data_time_picker.dart';
 import 'package:ems/core/shared_widgets/simple_drop_down.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
-import 'package:ems/core/theme/app_colors.dart';
 import 'package:ems/core/ui_helpers/responsive.dart';
 import 'package:ems/core/ui_helpers/screen_utile.dart';
 import 'package:ems/features/consumption/blocs/consumption_bloc/consumption_bloc.dart';

@@ -7,7 +7,6 @@ import 'package:ems/core/shared_widgets/row_dropdown.dart';
 import 'package:ems/core/shared_widgets/row_textfield.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
 import 'package:ems/core/ui_helpers/responsive.dart';
-import 'package:ems/core/ui_helpers/screen_utile.dart';
 import 'package:ems/features/adminstration/bloc/user_bloc/user_bloc.dart';
 import 'package:ems/features/adminstration/models/user_model/users_model.dart';
 import 'package:ems/features/adminstration/views/user_view/user_row/user_row_bottom_widget.dart';
@@ -17,7 +16,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:form_field_validator/form_field_validator.dart';
 
-import '../../../../../core/ui_helpers/platform.dart';
 
 class UserRow extends StatefulWidget {
   const UserRow({

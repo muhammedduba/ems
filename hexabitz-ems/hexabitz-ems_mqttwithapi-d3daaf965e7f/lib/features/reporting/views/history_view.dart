@@ -5,8 +5,6 @@ import 'dart:typed_data';
 
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:ems/core/providers/reprting_provider.dart';
-import 'package:ems/core/shared_widgets/credit_footer.dart';
 import 'package:ems/core/shared_widgets/data_grid_pager.dart';
 import 'package:ems/core/shared_widgets/error_widget.dart';
 import 'package:ems/features/reporting/blocs/report_bloc/report_bloc.dart';
@@ -14,20 +12,13 @@ import 'package:ems/features/reporting/models/report_history_model.dart';
 
 import 'package:ems/core/shared_widgets/loading_screen.dart';
 import 'package:ems/features/reporting/models/report_model.dart';
-import 'package:ems/features/reporting/views/pdf/pdf_api.dart';
-import 'package:ems/features/reporting/views/reporting_settings_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:intl/intl.dart';
-import 'package:path_provider/path_provider.dart';
 
-import 'package:syncfusion_flutter_core/theme.dart';
 import 'package:ems/core/shared_widgets/grid_data_source.dart';
-import 'package:ems/core/shared_widgets/side_menu.dart';
 import 'package:ems/core/theme/app_colors.dart';
 import 'package:ems/core/ui_helpers/screen_utile.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 
 import '../../../core/routes/routes.dart';
@@ -35,7 +26,6 @@ import '../../../core/services/api/api_urls.dart';
 import '../../../core/settings/app_settings.dart';
 import '../../../core/statics/statics.dart';
 import '../../../core/strings_manager/strings_manager.dart';
-import '../../../core/ui_helpers/platform.dart';
 import '../../adminstration/bloc/permission_bloc/permission_bloc.dart';
 import '../../adminstration/models/permissions_model.dart';
 

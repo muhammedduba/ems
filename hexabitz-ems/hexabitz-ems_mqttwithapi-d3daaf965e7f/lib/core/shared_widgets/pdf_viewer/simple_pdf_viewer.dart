@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_tokens.dart';
 import 'dart:typed_data';
 
 import 'package:ems/core/theme/app_colors.dart';
@@ -1232,7 +1233,10 @@ class _PdfViewerState extends State<PdfViewer> {
               ]);
             }
             return SfPdfViewerTheme(
-              data: const SfPdfViewerThemeData(),
+              data: const SfPdfViewerThemeData(
+                backgroundColor: EmsColors.canvas,
+                progressBarColor: EmsColors.brand,
+              ),
               child: WillPopScope(
                 onWillPop: () async {
                   setState(() {

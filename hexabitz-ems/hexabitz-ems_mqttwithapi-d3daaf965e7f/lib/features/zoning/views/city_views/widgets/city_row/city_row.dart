@@ -1,8 +1,6 @@
 import 'package:ems/core/design/ems_form.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:ems/core/shared_widgets/error_widget.dart';
-import 'package:ems/core/shared_widgets/loader.dart';
 import 'package:ems/core/shared_widgets/row_bottom_widget.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
 import 'package:ems/core/ui_helpers/responsive.dart';

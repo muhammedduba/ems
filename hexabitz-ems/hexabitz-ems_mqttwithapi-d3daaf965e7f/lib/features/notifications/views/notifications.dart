@@ -2,11 +2,8 @@ import 'package:ems/core/design/ems_motion.dart';
 import 'package:ems/core/design/ems_panel.dart';
 import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:ems/core/shared_widgets/credit_footer.dart';
 import 'package:ems/core/shared_widgets/error_widget.dart';
 import 'package:ems/core/shared_widgets/loading_screen.dart';
-import 'package:ems/core/shared_widgets/side_menu.dart';
-import 'package:ems/core/theme/app_colors.dart';
 import 'package:ems/core/ui_helpers/screen_utile.dart';
 import 'package:ems/features/notifications/blocks/notifications_bloc.dart';
 import 'package:ems/features/notifications/models/notification_model.dart';
@@ -14,7 +11,6 @@ import 'package:ems/features/notifications/widgets/notification_tile.dart';
 import 'package:ems/features/notifications/widgets/notifications_filter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/strings_manager/strings_manager.dart';
 

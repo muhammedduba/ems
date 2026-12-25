@@ -3,7 +3,6 @@ import 'package:ems/core/routes/routes.dart';
 import 'package:ems/core/services/storage_service.dart';
 import 'package:ems/core/settings/app_settings.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
-import 'package:ems/core/theme/app_colors.dart';
 import 'package:ems/features/adminstration/bloc/permission_bloc/permission_bloc.dart';
 import 'package:ems/features/adminstration/models/permissions_model.dart';
 
@@ -11,7 +10,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ems/core/design/ems_side_menu_parts.dart';
 export 'package:ems/core/design/ems_side_menu_parts.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 
 import '../statics/statics.dart';

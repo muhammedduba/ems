@@ -1,7 +1,7 @@
+import 'package:ems/core/design/ems_motion.dart';
 import 'package:ems/core/design/ems_tokens.dart';
 import 'package:ems/core/design/ems_buttons.dart';
 import 'package:ems/core/design/ems_scaffold.dart';
-import 'dart:convert';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/providers/reprting_provider.dart';
@@ -12,8 +12,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:provider/provider.dart';
-import 'package:ems/core/shared_widgets/side_menu.dart';
-import 'package:ems/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../core/routes/routes.dart';
@@ -80,9 +78,19 @@ class _CurrentReportViewState extends State<CurrentReportView> {
                   Flexible(
                       flex: 1,
                       fit: FlexFit.tight,
-                      child: PdfViewer(
-                          pdfBytes: Uint8List.fromList(pdfBytes))), //Flexible
-                  const Divider(),
+                      child: EmsEntrance(
+                        child: Container(
+                          clipBehavior: Clip.antiAlias,
+                          decoration: BoxDecoration(
+                            color: EmsColors.surface,
+                            borderRadius: EmsRadius.card,
+                            border: Border.all(color: EmsColors.line),
+                            boxShadow: EmsShadows.card,
+                          ),
+                          child: PdfViewer(
+                              pdfBytes: Uint8List.fromList(pdfBytes)),
+                        ),
+                      )), //Flexible
 
                   SizedBox(
                     height: 20.h,
@@ -106,18 +114,14 @@ class _CurrentReportViewState extends State<CurrentReportView> {
                         child: const AutoSizeText(
                           'Save as HTML',
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 14),
+                          style: const TextStyle(fontSize: 14),
                         ),
                       ),
                     ),*/
-                    const SizedBox(
-                      width: 20,
-                    ), //SizedBox
-
                     SizedBox(
                       //width: 150.h,
                       child: ElevatedButton(
-                        style: EmsButtons.solid(EmsColors.warning),
+                        style: EmsButtons.solid(EmsColors.brandDeep),
                         onPressed: () async {
                           ReportFileModel report =
                               await reporting.savePDF(context);
@@ -146,7 +150,7 @@ class _CurrentReportViewState extends State<CurrentReportView> {
                         child:  AutoSizeText(
                           StringsManager.save_as_pdf.tr(),
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 14),
+                          style: const TextStyle(fontSize: 14),
                         ),
                       ),
                     ),
@@ -157,7 +161,7 @@ class _CurrentReportViewState extends State<CurrentReportView> {
                     SizedBox(
                       //width: 150.h,
                       child: ElevatedButton(
-                        style: EmsButtons.solid(EmsColors.brandDeep),
+                        style: EmsButtons.soft(EmsColors.danger),
                         onPressed: () {
                           reporting.removeReport();
                           SmartDialog.showLoading(
@@ -170,7 +174,7 @@ class _CurrentReportViewState extends State<CurrentReportView> {
                         child:  AutoSizeText(
                           StringsManager.clear_report.tr(),
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 14),
+                          style: const TextStyle(fontSize: 14),
                         ),
                       ),
                     ), //SizedBox
@@ -188,7 +192,7 @@ class _CurrentReportViewState extends State<CurrentReportView> {
                         child: const AutoSizeText(
                           'Go to Dashboard',
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 14),
+                          style: const TextStyle(fontSize: 14),
                         ),
                       ),
                     ),*/

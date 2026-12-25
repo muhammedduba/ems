@@ -1,12 +1,9 @@
 import 'package:ems/core/design/ems_scaffold.dart';
 import 'package:ems/core/design/ems_panel.dart';
 import 'package:ems/core/design/ems_dialog.dart';
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/services/storage_service.dart';
 import 'package:ems/core/settings/app_settings.dart';
-import 'package:ems/core/shared_widgets/credit_footer.dart';
-import 'package:ems/core/shared_widgets/data_grid_pager.dart';
 import 'package:ems/core/shared_widgets/error_widget.dart';
 import 'package:ems/core/shared_widgets/grid_data_source.dart';
 import 'package:ems/core/shared_widgets/grid_toolbar.dart';
@@ -20,21 +17,16 @@ import 'package:ems/features/parameter/models/parameter_unit_model.dart';
 import 'package:ems/features/parameter/models/parameters.dart';
 import 'package:ems/features/parameter/views/parameter_view/widgets/import_from_json_button.dart';
 import 'package:ems/features/parameter/views/parameter_view/widgets/parameter_row/parameter_row_overlay.dart';
-import 'package:syncfusion_flutter_core/theme.dart';
-import 'package:ems/core/shared_widgets/side_menu.dart';
-import 'package:ems/core/theme/app_colors.dart';
 import 'package:ems/core/ui_helpers/screen_utile.dart';
 import 'package:ems/features/parameter/blocs/parameter_bloc/parameter_bloc.dart';
 import 'package:ems/features/parameter/models/parameter_model.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:syncfusion_flutter_datagrid_export/export.dart';
 import 'package:syncfusion_flutter_xlsio/xlsio.dart' hide Column, Row, Border;
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 
 import '../../../../core/strings_manager/strings_manager.dart';
-import '../../../../core/ui_helpers/platform.dart';
 
 class ParameterPage extends StatelessWidget {
   const ParameterPage({Key? key}) : super(key: key);

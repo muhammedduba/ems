@@ -1,27 +1,17 @@
 import 'package:ems/core/design/ems_tokens.dart';
 import 'package:ems/core/design/ems_buttons.dart';
-import 'dart:convert';
 import 'dart:typed_data';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:ems/core/providers/reprting_provider.dart';
-import 'package:ems/core/shared_widgets/loading_screen.dart';
 import 'package:ems/core/shared_widgets/pdf_viewer/simple_pdf_viewer.dart';
-import 'package:ems/core/shared_widgets/simple_custom_loading.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:intl/intl.dart';
-import 'package:provider/provider.dart';
-import 'package:ems/core/shared_widgets/side_menu.dart';
 import 'package:ems/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../core/routes/routes.dart';
 import '../../../core/shared_widgets/save_pdf_file/save_pdf_file.dart';
 import '../../../core/strings_manager/strings_manager.dart';
-import '../blocs/report_bloc/report_bloc.dart';
-import '../models/report_model.dart';
 
 class CurrentDownloadReportPage extends StatefulWidget {
   final Uint8List documentBytes;

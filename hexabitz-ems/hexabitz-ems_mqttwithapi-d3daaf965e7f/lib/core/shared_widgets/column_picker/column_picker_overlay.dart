@@ -4,7 +4,6 @@ import 'package:ems/core/shared_widgets/column_picker/column_picker.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
 import 'package:ems/core/ui_helpers/screen_utile.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void showColumnPickerOverlay(BuildContext ctx, List<String> columns,
     Function refreshGridColumns, String visibilityListKey) async {
