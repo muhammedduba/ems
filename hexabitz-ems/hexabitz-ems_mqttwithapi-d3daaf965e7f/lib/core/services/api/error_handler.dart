@@ -4,16 +4,17 @@ import 'package:ems/core/result/result.dart';
 import 'error_types.dart';
 
 class ErrorHandler {
-  static FinalResult handleDioError<T>(DioError error) {
-    print("Dio error : " + error.message);
+  static FinalResult handleDioError<T>(DioException error) {
+    print("Dio error : " + (error.message ?? ''));
 
-    if (error.type == DioErrorType.other ||
-        error.type == DioErrorType.response) {
+    if (error.type == DioExceptionType.unknown ||
+        error.type == DioExceptionType.connectionError ||
+        error.type == DioExceptionType.badResponse) {
       if (error is SocketException) {
         return FinalResult(error: BaseError(code: error.response!.statusCode));
       }
 
-      if (error.type == DioErrorType.response) {
+      if (error.type == DioExceptionType.badResponse) {
         if (error.response!.statusCode == 400) {
           return FinalResult(
               error: BaseError(
@@ -34,12 +35,12 @@ class ErrorHandler {
                           '"Something went wrong!.."'
                       : "Something went wrong!.."));
         }
-      } else if (error.type == DioErrorType.connectTimeout ||
-          error.type == DioErrorType.sendTimeout ||
-          error.type == DioErrorType.receiveTimeout) {
+      } else if (error.type == DioExceptionType.connectionTimeout ||
+          error.type == DioExceptionType.sendTimeout ||
+          error.type == DioExceptionType.receiveTimeout) {
         return FinalResult(
             error: BaseError(errorType: ErrorType.internetConnectionError));
-      } else if (error.type == DioErrorType.cancel) {
+      } else if (error.type == DioExceptionType.cancel) {
         return FinalResult(
             error: BaseError(errorType: ErrorType.internetConnectionError));
       } else {

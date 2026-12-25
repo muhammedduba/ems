@@ -1,5 +1,6 @@
+import 'package:ems/core/design/ems_panel.dart';
+import 'package:ems/core/design/ems_dialog.dart';
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/services/storage_service.dart';
 import 'package:ems/core/settings/app_settings.dart';
@@ -18,7 +19,6 @@ import 'package:ems/features/parameter/models/parameter_unit_model.dart';
 import 'package:ems/features/parameter/models/parameters.dart';
 import 'package:ems/features/parameter/views/parameter_view/widgets/import_from_json_button.dart';
 import 'package:ems/features/parameter/views/parameter_view/widgets/parameter_row/parameter_row_overlay.dart';
-import 'package:flutter_platform_alert/flutter_platform_alert.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 import 'package:ems/core/shared_widgets/side_menu.dart';
 import 'package:ems/core/theme/app_colors.dart';
@@ -48,7 +48,7 @@ class ParameterPage extends StatelessWidget {
           StringsManager.parameter.tr(),
           style: Theme.of(context)
               .textTheme
-              .headline1!
+              .displayLarge!
               .apply(color: AppColors.white),
         ),
         centerTitle: true,
@@ -133,42 +133,15 @@ class _ParameterScreenState extends State<ParameterScreen> {
   }
 
   void deleteRow(int rowIndex) async {
-    if (!CurrentPlatform.isWeb()) {
-      await FlutterPlatformAlert.playAlertSound();
-
-      await FlutterPlatformAlert.showCustomAlert(
-              windowTitle: StringsManager.warning.tr(),
-              text: StringsManager.are_you_sure_you_want_to_delete_this_parameter.tr(),
-              positiveButtonTitle: StringsManager.delete.tr(),
-              negativeButtonTitle: StringsManager.cancel.tr(),
-              options: FlutterPlatformAlertOption(
-                  additionalWindowTitleOnWindows: StringsManager.delete_parameter.tr(),
-                  showAsLinksOnWindows: false))
-          .then((value) {
-        if (value == CustomButton.positiveButton) {
+    if (await EmsDialog.confirm(context,
+          title: StringsManager.delete_parameter.tr(),
+          message: StringsManager.are_you_sure_you_want_to_delete_this_parameter.tr(),
+          confirmLabel: StringsManager.delete.tr(),
+          cancelLabel: StringsManager.cancel.tr())) {
           BlocProvider.of<ParameterBloc>(context).add(DeleteParameter(
               parameterId:
                   widget.parameters.result!.reversed.toList()[rowIndex].id));
         }
-      });
-    } else {
-      AwesomeDialog(
-        width: 400,
-        context: context,
-        animType: AnimType.scale,
-        dialogType: DialogType.warning,
-        title: StringsManager.delete_parameter.tr(),
-        desc: StringsManager.are_you_sure_you_want_to_delete_this_parameter.tr(),
-        titleTextStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-        descTextStyle: TextStyle(fontSize: 18),
-        btnOkOnPress: () {
-          BlocProvider.of<ParameterBloc>(context).add(DeleteParameter(
-              parameterId:
-                  widget.parameters.result!.reversed.toList()[rowIndex].id));
-        },
-        btnCancelOnPress: () {},
-      )..show();
-    }
   }
 
   void getPageCount(int count) {
@@ -249,13 +222,8 @@ class _ParameterScreenState extends State<ParameterScreen> {
     return bytes;
   }
 
-  SfDataGridTheme _buildDataGrid(SfDataGrid grid) {
-    return SfDataGridTheme(
-        data: SfDataGridThemeData(
-            brightness: Brightness.light,
-            headerHoverColor: Colors.white.withOpacity(0.3),
-            headerColor: Colors.blue[300]),
-        child: grid);
+  Widget _buildDataGrid(SfDataGrid grid) {
+    return EmsGridTheme(child: grid);
   }
 
   @override

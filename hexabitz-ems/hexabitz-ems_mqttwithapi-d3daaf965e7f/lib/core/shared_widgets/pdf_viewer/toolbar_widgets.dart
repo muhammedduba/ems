@@ -156,7 +156,7 @@ class SearchToolbarState extends State<SearchToolbar> {
                 Navigator.of(context).pop();
               },
               style: TextButton.styleFrom(
-                primary: Colors.transparent,
+                foregroundColor: Colors.transparent,
               ),
               child: Text(
                 widget.languageCode == 'ar' ? 'لا' : 'NO',
@@ -175,7 +175,7 @@ class SearchToolbarState extends State<SearchToolbar> {
                 Navigator.of(context).pop();
               },
               style: TextButton.styleFrom(
-                primary: Colors.transparent,
+                foregroundColor: Colors.transparent,
               ),
               child: Text(
                 widget.languageCode == 'ar' ? 'نعم' : 'YES',

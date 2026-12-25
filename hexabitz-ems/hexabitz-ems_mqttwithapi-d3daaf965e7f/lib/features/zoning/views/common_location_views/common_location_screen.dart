@@ -1,5 +1,6 @@
+import 'package:ems/core/design/ems_panel.dart';
+import 'package:ems/core/design/ems_dialog.dart';
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/services/storage_service.dart';
 import 'package:ems/core/settings/app_settings.dart';
@@ -23,7 +24,6 @@ import 'package:ems/features/zoning/models/common_location_model/common_location
 import 'package:ems/features/zoning/views/common_location_views/widgets/common_location_row/common_location_overlay.dart';
 import 'package:ems/features/zoning/views/common_location_views/widgets/common_location_row/edit_common_location_overlay.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_platform_alert/flutter_platform_alert.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -47,7 +47,7 @@ class CommonLocationScreen extends StatelessWidget {
           StringsManager.common_location.tr(),
           style: Theme.of(context)
               .textTheme
-              .headline1!
+              .displayLarge!
               .apply(color: AppColors.white),
         ),
         centerTitle: true,
@@ -130,19 +130,11 @@ class _CommonLocationViewState extends State<CommonLocationView> {
   }
 
   void deleteRow(int rowIndex) async {
-    if (!CurrentPlatform.isWeb()) {
-      await FlutterPlatformAlert.playAlertSound();
-
-      await FlutterPlatformAlert.showCustomAlert(
-              windowTitle: StringsManager.warning.tr(),
-              text: StringsManager.are_you_sure_you_want_to_delete_this_common_location.tr(),
-              positiveButtonTitle: StringsManager.delete.tr(),
-              negativeButtonTitle: StringsManager.cancel.tr(),
-              options: FlutterPlatformAlertOption(
-                  additionalWindowTitleOnWindows: StringsManager.delete_common_location.tr(),
-                  showAsLinksOnWindows: false))
-          .then((value) {
-        if (value == CustomButton.positiveButton) {
+    if (await EmsDialog.confirm(context,
+          title: StringsManager.delete_common_location.tr(),
+          message: StringsManager.are_you_sure_you_want_to_delete_this_common_location.tr(),
+          confirmLabel: StringsManager.delete.tr(),
+          cancelLabel: StringsManager.cancel.tr())) {
           BlocProvider.of<CommonLocationBloc>(context).add(
               DeleteCommonLocationData(
                   commonLocationModelId: widget
@@ -150,28 +142,6 @@ class _CommonLocationViewState extends State<CommonLocationView> {
                       .toList()[rowIndex]
                       .id));
         }
-      });
-    } else {
-      AwesomeDialog(
-        width: 400,
-        context: context,
-        animType: AnimType.scale,
-        dialogType: DialogType.warning,
-        title: StringsManager.delete_common_location.tr(),
-        desc: StringsManager.are_you_sure_you_want_to_delete_this_common_location.tr(),
-        titleTextStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-        descTextStyle: TextStyle(fontSize: 18),
-        btnOkOnPress: () {
-          BlocProvider.of<CommonLocationBloc>(context).add(
-              DeleteCommonLocationData(
-                  commonLocationModelId: widget
-                      .commonLocationsModel.result!.reversed
-                      .toList()[rowIndex]
-                      .id));
-        },
-        btnCancelOnPress: () {},
-      )..show();
-    }
   }
 
   void getPageCount(int count) {
@@ -255,13 +225,8 @@ class _CommonLocationViewState extends State<CommonLocationView> {
     return bytes;
   }
 
-  SfDataGridTheme _buildDataGrid(SfDataGrid grid) {
-    return SfDataGridTheme(
-        data: SfDataGridThemeData(
-            brightness: Brightness.light,
-            headerHoverColor: Colors.white.withOpacity(0.3),
-            headerColor: Colors.blue[300]),
-        child: grid);
+  Widget _buildDataGrid(SfDataGrid grid) {
+    return EmsGridTheme(child: grid);
   }
 
   @override

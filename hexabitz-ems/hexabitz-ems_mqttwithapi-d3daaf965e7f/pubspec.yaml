@@ -18,80 +18,59 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 0.0.2+1
 
 environment:
-  sdk: ">=2.16.2 <3.0.0"
+  sdk: ^3.10.0
+  flutter: ">=3.38.0"
 
-# Dependencies specify other packages that your package needs in order to work.
-# To automatically upgrade your package dependencies to the latest versions
-# consider running `flutter pub upgrade --major-versions`. Alternatively,
-# dependencies can be manually updated by changing the version numbers below to
-# the latest version available on pub.dev. To see which dependencies have newer
-# versions available, run `flutter pub outdated`.
 dependencies:
   flutter:
     sdk: flutter
 
-  dio: ^4.0.6
-  flutter_bloc: ^8.0.1
-  shared_preferences: ^2.0.13
-  flutter_screenutil: ^5.8.4
-  animate_do: ^2.1.0
-
-
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.2
-  line_awesome_flutter: ^2.0.0
+  dio: ^5.11.1
+  bloc: ^9.2.3
+  flutter_bloc: ^9.1.4
+  shared_preferences: ^2.5.6
+  flutter_screenutil: ^5.9.3
+  animate_do: ^5.4.1
+  cupertino_icons: ^1.0.9
   form_field_validator: ^1.1.0
-  font_awesome_flutter: ^10.1.0
-  syncfusion_flutter_datagrid: ^20.1.57
-  syncfusion_flutter_gauges: ^20.1.56
-  syncfusion_flutter_charts: ^20.1.56
-  fl_chart: ^0.50.6
-  datetime_picker_formfield: ^2.0.0
-  provider: ^6.0.2
-  pdf: ^3.7.4
-  path_provider: ^2.0.9
-  open_filex: ^4.1.1
-  webview_flutter: ^3.0.2
-  graphview: ^1.1.1
-
-  window_size:
-    git:
-      url:  https://github.com/google/flutter-desktop-embedding.git
-      path: plugins/window_size
-      ref: #896
-  flutter_svg: ^1.0.3
+  font_awesome_flutter: ^11.0.0
+  syncfusion_flutter_core: ^36.1.30
+  syncfusion_flutter_datagrid: ^36.1.30
+  syncfusion_flutter_gauges: ^36.1.30
+  syncfusion_flutter_charts: ^36.1.30
+  syncfusion_flutter_pdf: ^36.1.30
+  syncfusion_flutter_xlsio: ^36.1.30
+  syncfusion_flutter_datagrid_export: ^36.1.30
+  syncfusion_flutter_pdfviewer: ^36.1.30
+  fl_chart: ^1.3.2
+  provider: ^6.1.6
+  pdf: ^3.14.0
+  path_provider: ^2.1.7
+  path_provider_platform_interface: ^2.1.2
+  open_filex: ^5.0.0
+  graphview: ^1.5.1
+  flutter_svg: ^2.2.0
   auto_size_text: ^3.0.0
-  progress_indicators: ^1.0.0
-  search_choices: ^2.2.5
-  file_picker:  ^5.0.0
-  syncfusion_flutter_pdf: ^20.1.56-beta
-  syncfusion_flutter_xlsio: ^20.1.56-beta
-  syncfusion_flutter_datagrid_export: ^20.1.56-beta
-  msix: ^3.6.2
-  url_launcher: ^6.1.3
-  dropdown_search: ^5.0.6
-  accordion: ^2.4.0
+  search_choices: ^2.3.1
+  file_picker: ^13.6.3
+  url_launcher: ^6.3.3
   expandable: ^5.0.1
-  responsive_framework: ^0.2.0
-  vector_math: ^2.1.2
-  zoom_widget: ^0.2.1
-  image: ^3.2.0
-  uuid: ^3.0.6
-  syncfusion_flutter_pdfviewer: ^20.2.38-beta
-  intl: ^0.18.0
-  share_plus: ^7.0.2
-  flutter_smart_dialog: ^4.5.3+8
-  flutter_platform_alert: ^0.3.0
-  awesome_dialog: ^3.1.0
-  cross_file: ^0.3.3+2
-  easy_localization: ^3.0.2
+  image: ^4.14.0
+  intl: ^0.20.2
+  share_plus: ^13.3.1
+  flutter_smart_dialog: ^5.3.2
+  cross_file: ^0.3.5
+  easy_localization: ^3.0.8
   rebirth: ^1.0.2
+  http: ^1.6.0
+  http_parser: ^4.1.2
 
 dev_dependencies:
-  flutter_launcher_icons: ^0.10.0
   flutter_test:
     sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  msix: ^3.18.0
 
 flutter_icons:
 #  android: true
@@ -108,12 +87,6 @@ flutter_icons:
     image_path: "assets/images/icon.png"
     icon_size: 80 # min:48, max:256, default: 48
 
-  # The "flutter_lints" package below contains a set of recommended lints to
-  # encourage good coding practices. The lint set provided by the package is
-  # activated in the `analysis_options.yaml` file located at the root of your
-  # package. See that file for information about deactivating specific lint
-  # rules and activating additional ones.
-  flutter_lints: ^1.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

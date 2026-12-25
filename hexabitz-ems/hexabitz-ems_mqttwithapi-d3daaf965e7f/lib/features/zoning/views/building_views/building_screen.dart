@@ -1,5 +1,6 @@
+import 'package:ems/core/design/ems_panel.dart';
+import 'package:ems/core/design/ems_dialog.dart';
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/services/storage_service.dart';
 import 'package:ems/core/settings/app_settings.dart';
@@ -20,7 +21,6 @@ import 'package:ems/features/zoning/models/building_model/building_model.dart';
 import 'package:ems/features/zoning/models/city_model/city_model.dart';
 import 'package:ems/features/zoning/views/building_views/widgets/building_row/edit_building_row_overlay.dart';
 import 'package:ems/features/zoning/views/building_views/widgets/building_row/new_building_row_overlay.dart';
-import 'package:flutter_platform_alert/flutter_platform_alert.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 import 'package:ems/core/ui_helpers/screen_utile.dart';
 import 'package:flutter/material.dart';
@@ -47,7 +47,7 @@ class BuildingScreen extends StatelessWidget {
           StringsManager.building.tr(),
           style: Theme.of(context)
               .textTheme
-              .headline1!
+              .displayLarge!
               .apply(color: AppColors.white),
         ),
         centerTitle: true,
@@ -126,44 +126,16 @@ class _BuildingViewState extends State<BuildingView> {
   }
 
   void deleteRow(int rowIndex) async {
-    if (!CurrentPlatform.isWeb()) {
-      await FlutterPlatformAlert.playAlertSound();
-
-      await FlutterPlatformAlert.showCustomAlert(
-              windowTitle: StringsManager.warning.tr(),
-              text: StringsManager.are_you_sure_you_want_to_delete_this_building.tr(),
-              positiveButtonTitle: StringsManager.delete.tr(),
-              negativeButtonTitle: StringsManager.cancel.tr(),
-              options: FlutterPlatformAlertOption(
-                  additionalWindowTitleOnWindows: StringsManager.delete_building.tr(),
-                  showAsLinksOnWindows: false))
-          .then((value) {
-        if (value == CustomButton.positiveButton) {
+    if (await EmsDialog.confirm(context,
+          title: StringsManager.delete_building.tr(),
+          message: StringsManager.are_you_sure_you_want_to_delete_this_building.tr(),
+          confirmLabel: StringsManager.delete.tr(),
+          cancelLabel: StringsManager.cancel.tr())) {
           BlocProvider.of<BuildingBloc>(context).add(DeleteBuildingData(
               buildingId: widget.buildingsModel.result!.reversed
                   .toList()[rowIndex]
                   .id));
         }
-      });
-    } else {
-      AwesomeDialog(
-        width: 400,
-        context: context,
-        animType: AnimType.scale,
-        dialogType: DialogType.warning,
-        title:StringsManager.delete_building.tr(),
-        desc: StringsManager.are_you_sure_you_want_to_delete_this_building.tr(),
-        titleTextStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-        descTextStyle: TextStyle(fontSize: 18),
-        btnOkOnPress: () {
-          BlocProvider.of<BuildingBloc>(context).add(DeleteBuildingData(
-              buildingId: widget.buildingsModel.result!.reversed
-                  .toList()[rowIndex]
-                  .id));
-        },
-        btnCancelOnPress: () {},
-      )..show();
-    }
   }
 
   void getPageCount(int count) {
@@ -244,13 +216,8 @@ class _BuildingViewState extends State<BuildingView> {
     });
   }
 
-  SfDataGridTheme _buildDataGrid(SfDataGrid grid) {
-    return SfDataGridTheme(
-        data: SfDataGridThemeData(
-            brightness: Brightness.light,
-            headerHoverColor: Colors.white.withOpacity(0.3),
-            headerColor: Colors.blue[300]),
-        child: grid);
+  Widget _buildDataGrid(SfDataGrid grid) {
+    return EmsGridTheme(child: grid);
   }
 
   @override

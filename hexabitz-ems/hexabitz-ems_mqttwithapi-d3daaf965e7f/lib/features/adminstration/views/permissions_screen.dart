@@ -32,7 +32,7 @@ class _PermissionsScreenState extends State<PermissionsScreen> {
             StringsManager.permissions.tr(),
             style: Theme.of(context)
                 .textTheme
-                .headline1!
+                .displayLarge!
                 .apply(color: AppColors.white),
           ),
           centerTitle: true,

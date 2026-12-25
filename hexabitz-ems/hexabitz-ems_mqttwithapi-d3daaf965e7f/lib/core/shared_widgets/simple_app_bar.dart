@@ -13,7 +13,7 @@ class SimpleAppBar extends StatelessWidget {
         pageTitle,
         style: Theme.of(context)
             .textTheme
-            .headline1!
+            .displayLarge!
             .apply(color: AppColors.white),
       ),
       centerTitle: true,

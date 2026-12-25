@@ -1,6 +1,7 @@
 import 'package:ems/core/shared_widgets/grid_data_source.dart';
 import 'package:ems/core/ui_helpers/responsive.dart';
 import 'package:flutter/material.dart';
+import 'package:ems/core/design/ems_tokens.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 
@@ -30,23 +31,30 @@ class _DataGridPagerState extends State<DataGridPager> {
       textDirection: TextDirection.ltr,
       child: SfDataPagerTheme(
         data: SfDataPagerThemeData(
-            itemBorderWidth: 0.5,
-            itemColor: Colors.white,
-            disabledItemColor: Colors.grey.shade300,
-            itemBorderColor: Colors.grey.shade400,
-            itemBorderRadius: BorderRadius.circular(5),
-            selectedItemColor: Colors.blue.shade400),
+            itemBorderWidth: 1,
+            itemColor: EmsColors.surface,
+            backgroundColor: Colors.transparent,
+            disabledItemColor: EmsColors.canvas,
+            itemBorderColor: EmsColors.line,
+            itemBorderRadius: BorderRadius.circular(EmsRadius.xs),
+            selectedItemColor: EmsColors.brandDeep,
+            selectedItemTextStyle: const TextStyle(
+                color: Colors.white, fontWeight: FontWeight.w700),
+            itemTextStyle: const TextStyle(color: EmsColors.inkSoft),
+            disabledItemTextStyle: const TextStyle(color: EmsColors.faint)),
         child: SfDataPager(
           key: widget.key,
-          itemWidth: Responsive.isMobile(context) ? 40.0 : 50.0,
+          itemWidth: Responsive.isMobile(context) ? 36.0 : 40.0,
+          itemHeight: 36,
           firstPageItemVisible: Responsive.isMobile(context) ? false : true,
           lastPageItemVisible: Responsive.isMobile(context) ? false : true,
           visibleItemsCount: 5,
           initialPageIndex: 0,
           availableRowsPerPage: const [10, 20, 60, 100, 200],
-          navigationItemWidth: 75,
+          navigationItemWidth: 40,
+          navigationItemHeight: 36,
           delegate: widget.dataSource,
-          itemPadding: const EdgeInsets.all(8.0),
+          itemPadding: const EdgeInsets.all(4.0),
           onRowsPerPageChanged: (int? rowsPerPage) {
             widget.getPageCount(rowsPerPage);
             setState(() {

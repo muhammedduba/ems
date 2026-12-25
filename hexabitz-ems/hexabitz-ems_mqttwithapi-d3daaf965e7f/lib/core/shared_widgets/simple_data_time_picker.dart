@@ -1,8 +1,10 @@
-import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';
-import 'package:ems/core/theme/app_colors.dart';
-import 'package:intl/intl.dart';
+import 'package:ems/core/design/ems_motion.dart';
+import 'package:ems/core/design/ems_tokens.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
+/// Date and time field: tap to pick a day, then a time; the clear button
+/// empties it. Same inputs and callbacks as the old DateTimeField version.
 class SimpleDataTimePicker extends StatefulWidget {
   final bool enable;
   final Function(DateTime?) onSelected;
@@ -31,159 +33,117 @@ class SimpleDataTimePicker extends StatefulWidget {
 }
 
 class _SimpleDataTimePickerState extends State<SimpleDataTimePicker> {
-  ColorScheme colorScheme = ColorScheme(
-      background: AppColors.white,
-      primary: AppColors.appBarColor,
-      secondary: const Color.fromRGBO(44, 84, 162, 1),
-      primaryContainer: AppColors.primaryColor,
-      onBackground: AppColors.white,
-      onPrimary: AppColors.white,
-      onSurface: Colors.black,
-      onSecondary: AppColors.white,
-      onError: Colors.red,
-      secondaryContainer: AppColors.white,
-      surface: AppColors.white,
-      error: Colors.red,
-      brightness: Brightness.light);
-  TextTheme textTheme = TextTheme(
-      headline1: TextStyle(
-          fontSize: 28.0, fontWeight: FontWeight.w700, color: AppColors.black),
-      headline2: TextStyle(
-          fontSize: 24.0, fontWeight: FontWeight.bold, color: AppColors.black),
-      headline3: TextStyle(
-          fontSize: 21.0, fontWeight: FontWeight.bold, color: AppColors.black),
-      headline4: TextStyle(
-          fontSize: 28.0, fontWeight: FontWeight.bold, color: AppColors.black),
-      headline5: TextStyle(
-          fontSize: 14.0, fontWeight: FontWeight.bold, color: AppColors.black),
-      headline6: TextStyle(
-          fontSize: 14.0,
-          fontWeight: FontWeight.normal,
-          color: AppColors.black),
-      caption: TextStyle(
-          fontSize: 18.0,
-          fontWeight: FontWeight.normal,
-          color: AppColors.black),
-      overline: TextStyle(
-          fontSize: 14.0,
-          fontWeight: FontWeight.normal,
-          color: AppColors.black),
-      bodyText1: TextStyle(
-          fontSize: 19.0,
-          fontWeight: FontWeight.normal,
-          color: AppColors.black),
-      bodyText2: TextStyle(
-          fontSize: 14.0, fontWeight: FontWeight.w300, color: AppColors.black),
-      button: TextStyle(
-          fontSize: 18.0,
-          fontWeight: FontWeight.w600,
-          color: AppColors.buttonTextColor));
+  static final DateFormat _format = DateFormat("yyyy-MM-dd HH:mm");
+  late final TextEditingController _controller =
+      widget.textEditingController ?? TextEditingController();
+  DateTime? _value;
 
   @override
   void initState() {
     super.initState();
+    _controller.addListener(_onText);
+    _value = _tryParse(_controller.text);
+  }
+
+  void _onText() {
+    if (mounted) setState(() => _value = _tryParse(_controller.text));
+  }
+
+  DateTime? _tryParse(String s) {
+    try {
+      return s.isEmpty ? null : _format.parse(s);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.removeListener(_onText);
+    if (widget.textEditingController == null) _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pick() async {
+    if (!widget.enable) return;
+    final first = widget.startDatetime ?? DateTime(2000);
+    final last = widget.endDatetime ?? DateTime(2100);
+    var initial = widget.initialDate ?? _value ?? DateTime.now();
+    if (initial.isBefore(first)) initial = first;
+    if (initial.isAfter(last)) initial = last;
+    final date = await showDatePicker(
+        context: context, firstDate: first, initialDate: initial, lastDate: last);
+    if (date == null || !mounted) return;
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(_value ?? DateTime.now()),
+    );
+    final picked = time == null
+        ? date
+        : DateTime(date.year, date.month, date.day, time.hour, time.minute);
+    _controller.text = _format.format(picked);
+    widget.onSelected(picked);
+  }
+
+  void _clear() {
+    _controller.clear();
+    widget.onSelected(null);
   }
 
   @override
   Widget build(BuildContext context) {
+    final hasLabel = widget.label?.isNotEmpty ?? false;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 8.0),
       child: Flex(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: widget.isVertical
+            ? CrossAxisAlignment.start
+            : CrossAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         direction: widget.isVertical ? Axis.vertical : Axis.horizontal,
         children: [
-          (widget.label?.isNotEmpty ?? false)
-              ? Flexible(
-                  flex: 1,
-                  fit: FlexFit.loose,
-                  child: Text(
-                    widget.label!,
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyText1!
-                        .copyWith(fontWeight: FontWeight.bold, fontSize: 16),
-                    textAlign: TextAlign.left,
-                  ),
-                )
-              : const SizedBox(),
-          (widget.label?.isNotEmpty ?? false)
-              ? const SizedBox(
-                  width: 5,
-                )
-              : const SizedBox(),
+          if (hasLabel)
+            Flexible(
+              flex: 1,
+              fit: FlexFit.loose,
+              child: Padding(
+                padding: EdgeInsets.only(
+                    bottom: widget.isVertical ? 6 : 0,
+                    right: widget.isVertical ? 0 : 8),
+                child: Text(
+                  widget.label!,
+                  style: Theme.of(context).textTheme.labelMedium,
+                ),
+              ),
+            ),
           Flexible(
             flex: 1,
             fit: FlexFit.loose,
             child: SizedBox(
-              height: 30,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: widget.enable ? Colors.white : const Color(0xffcbcaca),
-                  //  border: Border.all(color: Colors.black26),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 0, bottom: 0),
-                  child: DateTimeField(
-                    enabled: widget.enable,
-                    style: const TextStyle(height: 1),
-                    controller: widget.textEditingController,
-                    decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.calendar_month),
-                      isDense: true,
-                      enabled: widget.enable,
-                      enabledBorder: const OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.zero),
-                        borderSide: BorderSide(
-                          color: Colors.black45,
-                          width: 1.0,
-                        ),
-                      ),
-                      disabledBorder: const OutlineInputBorder(
-                        borderRadius: BorderRadius.all(Radius.zero),
-                        borderSide: BorderSide(
-                          color: Colors.grey,
-                          width: 1.0,
-                        ),
-                      ),
-                    ),
-                    format: DateFormat("yyyy-MM-dd HH:mm"),
-                    onChanged: widget.onSelected,
-                    onShowPicker: (context, currentValue) async {
-                      final date = await showDatePicker(
-                          context: context,
-                          builder: (context, child) {
-                            return Theme(
-                              data: ThemeData.from(
-                                  colorScheme: colorScheme,
-                                  textTheme:
-                                      textTheme), // This will change to light theme.
-                              child: child!,
-                            );
-                          },
-                          firstDate: widget.startDatetime!,
-                          initialDate: widget.initialDate ?? DateTime.now(),
-                          lastDate: widget.endDatetime!);
-                      if (date != null) {
-                        final time = await showTimePicker(
-                          builder: (context, child) {
-                            return Theme(
-                              data: ThemeData.from(
-                                  colorScheme: colorScheme,
-                                  textTheme:
-                                      textTheme), // This will change to light theme.
-                              child: child!,
-                            );
-                          },
-                          context: context,
-                          initialTime: TimeOfDay.fromDateTime(
-                              currentValue ?? DateTime.now()),
-                        );
-                        return DateTimeField.combine(date, time);
-                      } else {
-                        return currentValue;
-                      }
-                    },
+              height: 44,
+              child: TextField(
+                controller: _controller,
+                readOnly: true,
+                enabled: widget.enable,
+                onTap: _pick,
+                mouseCursor: SystemMouseCursors.click,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: widget.enable ? EmsColors.ink : EmsColors.muted),
+                decoration: InputDecoration(
+                  hintText: widget.defaultText.isEmpty ? null : widget.defaultText,
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                  prefixIcon: const Icon(Icons.calendar_month_rounded, size: 18),
+                  suffixIcon: AnimatedSwitcher(
+                    duration: EmsMotion.fast,
+                    transitionBuilder: (c, a) =>
+                        ScaleTransition(scale: a, child: FadeTransition(opacity: a, child: c)),
+                    child: (_value != null && widget.enable)
+                        ? IconButton(
+                            key: const ValueKey('clear'),
+                            icon: const Icon(Icons.close_rounded, size: 18),
+                            onPressed: _clear,
+                          )
+                        : const SizedBox(key: ValueKey('none'), width: 8),
                   ),
                 ),
               ),

@@ -3,6 +3,8 @@ import 'package:ems/core/strings_manager/strings_manager.dart';
 import 'package:ems/core/ui_helpers/responsive.dart';
 import 'package:ems/core/ui_helpers/screen_utile.dart';
 import 'package:flutter/material.dart';
+import 'package:ems/core/design/ems_motion.dart';
+import 'package:ems/core/design/ems_tokens.dart';
 
 class CustomSearchBar extends StatefulWidget {
   const CustomSearchBar({
@@ -60,47 +62,58 @@ class _CustomSearchBarState extends State<CustomSearchBar> {
     super.dispose();
   }
 
+  void _run() {
+    if (widget.fromGrid) {
+      gridSearch();
+    } else {
+      normalSearch();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    getScreenSize(context);
-    return SizedBox(
+    final mobile = Responsive.isMobile(context);
+    return AnimatedContainer(
+      duration: EmsMotion.base,
+      curve: EmsMotion.settle,
       height: 40,
-      width: Responsive.isMobile(context) ? 192 : 200,
+      width: mobile ? 240 : (_searchText.isNotEmpty ? 300 : 260),
       child: TextField(
-        style: const TextStyle(height: 1.7),
         textAlignVertical: TextAlignVertical.center,
         maxLines: 1,
         controller: _searchController,
+        onSubmitted: (_) => _run(),
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: EmsColors.ink),
         decoration: InputDecoration(
-          contentPadding: const EdgeInsets.fromLTRB(5.0, 1.0, 5.0, 1.0),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 8),
           isDense: true,
-          labelText: StringsManager.search.tr(),
           hintText: StringsManager.search.tr(),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(999)),
+          enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(999),
+              borderSide: const BorderSide(color: EmsColors.line)),
+          focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(999),
+              borderSide: const BorderSide(color: EmsColors.brand, width: 1.6)),
           prefixIcon: IconButton(
-            icon: const Icon(Icons.search),
-            onPressed: () {
-              if (widget.fromGrid) {
-                gridSearch();
-              } else {
-                normalSearch();
-              }
-            },
+            icon: const Icon(Icons.search_rounded, size: 20),
+            onPressed: _run,
           ),
-          suffixIcon: _searchText.isNotEmpty
-              ? IconButton(
-                  icon: const Icon(Icons.clear),
-                  onPressed: () {
-                    setState(() {
-                      _searchController.clear();
-                      widget.refresh(widget.searchData);
-                    });
-                  },
-                )
-              : null,
-          border: const OutlineInputBorder(
-            borderRadius: BorderRadius.all(
-              Radius.circular(5.0),
-            ),
+          suffixIcon: AnimatedSwitcher(
+            duration: EmsMotion.fast,
+            transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
+            child: _searchText.isNotEmpty
+                ? IconButton(
+                    key: const ValueKey('x'),
+                    icon: const Icon(Icons.close_rounded, size: 18),
+                    onPressed: () {
+                      setState(() {
+                        _searchController.clear();
+                        widget.refresh(widget.searchData);
+                      });
+                    },
+                  )
+                : const SizedBox(key: ValueKey('n')),
           ),
         ),
       ),

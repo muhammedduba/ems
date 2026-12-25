@@ -14,7 +14,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:provider/provider.dart';
 import 'package:rebirth/rebirth.dart';
-import 'package:responsive_framework/responsive_framework.dart';
+import 'package:ems/core/design/ems_nav.dart';
 
 void main() async {
   // WidgetsFlutterBinding.ensureInitialized();
@@ -81,20 +81,12 @@ class _MyAppState extends State<MyApp> {
                   title: 'EMS',
                   debugShowCheckedModeBanner: false,
                   theme: AppTheme.mainTheme,
-                  navigatorObservers: [FlutterSmartDialog.observer],
-                  builder: FlutterSmartDialog.init(
-                    builder: (context, child) => ResponsiveWrapper.builder(
-                        child,
-                        defaultScale: false,
-                        breakpoints: [
-                          const ResponsiveBreakpoint.resize(450,
-                              name: MOBILE, scaleFactor: 0.85),
-                          const ResponsiveBreakpoint.resize(850, name: TABLET),
-                          const ResponsiveBreakpoint.resize(1200,
-                              name: DESKTOP, scaleFactor: 0.9),
-                        ],
-                        background: Container(color: const Color(0xFFF5F5F5))),
-                  ),
+                  navigatorKey: EmsNav.key,
+                  navigatorObservers: [
+                    FlutterSmartDialog.observer,
+                    EmsNav.observer,
+                  ],
+                  builder: FlutterSmartDialog.init(),
                   onGenerateRoute: AppRouter.generateRoutes,
                 ),
               ),

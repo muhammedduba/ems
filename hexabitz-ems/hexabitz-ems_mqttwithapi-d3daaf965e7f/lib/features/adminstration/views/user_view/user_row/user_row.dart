@@ -1,5 +1,5 @@
+import 'package:ems/core/design/ems_dialog.dart';
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/settings/app_settings.dart';
 import 'package:ems/core/shared_widgets/row_dropdown.dart';
@@ -14,7 +14,6 @@ import 'package:ems/features/zoning/models/apartment_model/apartment_model.dart'
 import 'package:ems/features/zoning/models/building_model/building_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_platform_alert/flutter_platform_alert.dart';
 import 'package:form_field_validator/form_field_validator.dart';
 
 import '../../../../../core/ui_helpers/platform.dart';
@@ -349,42 +348,15 @@ class _UserRowState extends State<UserRow> {
   }
 
   Future<void> endApartmentOwnership() async {
-    if (!CurrentPlatform.isWeb()) {
-      await FlutterPlatformAlert.playAlertSound();
-
-      await FlutterPlatformAlert.showCustomAlert(
-              windowTitle: StringsManager.warning.tr(),
-              text: StringsManager.are_you_sure_you_want_to_end_apartment_ownership.tr(),
-              positiveButtonTitle: StringsManager.delete.tr(),
-              negativeButtonTitle: StringsManager.cancel.tr(),
-              options: FlutterPlatformAlertOption(
-                  additionalWindowTitleOnWindows: StringsManager.end_user_property.tr(),
-                  showAsLinksOnWindows: false))
-          .then((value) {
-        if (value == CustomButton.positiveButton) {
+    if (await EmsDialog.confirm(context,
+          title: StringsManager.end_user_property.tr(),
+          message: StringsManager.are_you_sure_you_want_to_end_apartment_ownership.tr(),
+          confirmLabel: StringsManager.delete.tr(),
+          cancelLabel: StringsManager.cancel.tr())) {
           BlocProvider.of<UserBloc>(widget.viewContext).add(EndConsumerProperty(
               consumerId: widget.user.id,
               apartmentId: widget.user.apartmentId));
           Navigator.of(context).pop();
         }
-      });
-    } else {
-      AwesomeDialog(
-        width: 400,
-        context: context,
-        animType: AnimType.scale,
-        dialogType: DialogType.warning,
-        title: StringsManager.end_apartment_ownership.tr(),
-        desc: StringsManager.are_you_sure_you_want_to_end_apartment_ownership.tr(),
-        titleTextStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-        descTextStyle: TextStyle(fontSize: 18),
-        btnOkOnPress: () {
-          BlocProvider.of<UserBloc>(widget.viewContext).add(EndConsumerProperty(
-              consumerId: widget.user.id,
-              apartmentId: widget.user.apartmentId));
-        },
-        btnCancelOnPress: () {},
-      )..show();
-    }
   }
 }

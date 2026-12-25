@@ -94,7 +94,7 @@ class MyInfoCard01 extends StatelessWidget {
                 cardInfo.title!,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.headline3!.copyWith(
+                style: Theme.of(context).textTheme.displaySmall!.copyWith(
                       fontSize: (CurrentPlatform.isMobile()) ? 12 : 18,
                       color: AppColors.white,
                     ),
@@ -114,7 +114,7 @@ class MyInfoCard01 extends StatelessWidget {
                     cardInfo.numOfTot.toString(),
                     style: Theme.of(context)
                         .textTheme
-                        .headline1!
+                        .displayLarge!
                         .copyWith(color: AppColors.white),
                   ),
                 ),
@@ -216,7 +216,7 @@ class MyInfoCard02 extends StatelessWidget {
             cardInfo.numOfTot.toString(),
             style: Theme.of(context)
                 .textTheme
-                .headline1!
+                .displayLarge!
                 .copyWith(color: Colors.white, fontSize: 24.sp),
             textAlign: TextAlign.center,
           ),
@@ -253,7 +253,7 @@ class MyInfoCard03 extends StatelessWidget {
               cardInfo.title!,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.headline3!.copyWith(
+              style: Theme.of(context).textTheme.displaySmall!.copyWith(
                     fontSize: Responsive.isMobile(context)
                         ? 8.sp
                         : Responsive.isTablet(context)
@@ -264,7 +264,7 @@ class MyInfoCard03 extends StatelessWidget {
             ),
             AutoSizeText(
               cardInfo.numOfTot.toString(),
-              style: Theme.of(context).textTheme.headline1!.copyWith(
+              style: Theme.of(context).textTheme.displayLarge!.copyWith(
                     color: AppColors.white,
                     fontSize: Responsive.isMobile(context)
                         ? 8.sp
@@ -335,7 +335,7 @@ class MyInfoCard03 extends StatelessWidget {
               //       cardInfo.title!,
               //       maxLines: 1,
               //       overflow: TextOverflow.ellipsis,
-              //       style: Theme.of(context).textTheme.headline3!.copyWith(
+              //       style: Theme.of(context).textTheme.displaySmall!.copyWith(
               //             fontSize: Responsive.isMobile(context)
               //                 ? 14.sp
               //                 : Responsive.isTablet(context)
@@ -356,7 +356,7 @@ class MyInfoCard03 extends StatelessWidget {
                   child: Center(
                     child: AutoSizeText(
                       cardInfo.numOfTot.toString(),
-                      style: Theme.of(context).textTheme.headline1!.copyWith(
+                      style: Theme.of(context).textTheme.displayLarge!.copyWith(
                             color: AppColors.white,
                             fontSize: Responsive.isMobile(context)
                                 ? 14.sp

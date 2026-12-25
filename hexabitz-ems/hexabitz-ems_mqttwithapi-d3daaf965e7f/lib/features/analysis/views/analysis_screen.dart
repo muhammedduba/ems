@@ -41,7 +41,7 @@ class AnalysisPage extends StatelessWidget {
           StringsManager.analysis.tr(),
           style: Theme.of(context)
               .textTheme
-              .headline1!
+              .displayLarge!
               .apply(color: AppColors.white),
         ),
         centerTitle: true,
@@ -1341,7 +1341,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                           MaterialStateProperty.all<Color>(Colors.grey)),
                   child: Text(
                     StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyText1!.copyWith(
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                         color: Colors.white,
                         // fontWeight: FontWeight.bold,
                         fontSize: 18),
@@ -1379,7 +1379,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                   },
                   child: Text(
                     StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyText1!.copyWith(
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                         color: Colors.white,
                         // fontWeight: FontWeight.bold,
                         fontSize: 18),
@@ -1405,7 +1405,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                     MaterialStateProperty.all<Color>(Colors.redAccent)),
             child: Text(
               StringsManager.reset.tr(),
-              style: Theme.of(context).textTheme.bodyText1!.copyWith(
+              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                   color: Colors.white,
                   // fontWeight: FontWeight.bold,
                   fontSize: 18),
@@ -1434,7 +1434,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                           MaterialStateProperty.all<Color>(Colors.grey)),
                   child: Text(
                     StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyText1!.copyWith(
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                         color: Colors.white,
                         // fontWeight: FontWeight.bold,
                         fontSize: 18),
@@ -1471,7 +1471,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                   },
                   child: Text(
                     StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyText1!.copyWith(
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                         color: Colors.white,
                         // fontWeight: FontWeight.bold,
                         fontSize: 18),
@@ -1497,7 +1497,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                     MaterialStateProperty.all<Color>(Colors.redAccent)),
             child: Text(
               StringsManager.reset.tr(),
-              style: Theme.of(context).textTheme.bodyText1!.copyWith(
+              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                   color: Colors.white,
                   // fontWeight: FontWeight.bold,
                   fontSize: 18),
@@ -1526,7 +1526,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                           MaterialStateProperty.all<Color>(Colors.grey)),
                   child: Text(
                     StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyText1!.copyWith(
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                         color: Colors.white,
                         // fontWeight: FontWeight.bold,
                         fontSize: 18),
@@ -1564,7 +1564,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                   },
                   child: Text(
                     StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyText1!.copyWith(
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                         color: Colors.white,
                         // fontWeight: FontWeight.bold,
                         fontSize: 18),
@@ -1589,7 +1589,7 @@ class _AnalysisViewState extends State<AnalysisView> {
                     MaterialStateProperty.all<Color>(Colors.redAccent)),
             child: Text(
               StringsManager.reset.tr(),
-              style: Theme.of(context).textTheme.bodyText1!.copyWith(
+              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                   color: Colors.white,
                   // fontWeight: FontWeight.bold,
                   fontSize: 18),

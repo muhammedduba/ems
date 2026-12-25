@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
@@ -19,9 +20,11 @@ class SavePdfImpl extends BaseSavePdf {
       String name = StringsManager.report.tr() +
           DateTime.now().day.toString() +
           DateTime.now().millisecond.toString();
-      String? outputFile = await FilePicker.platform.saveFile(
+      final Uri? outputFile = await FilePicker.saveFile(
         dialogTitle: StringsManager.please_select_an_output_file.tr(),
-        fileName: name,
+        fileName: '$name.pdf',
+        bytes: Uint8List.fromList(List<int>.from(pdfBytes)),
+        mimeType: 'application/pdf',
       );
       if (outputFile == null) {
         // User canceled the picker
@@ -48,8 +51,6 @@ class SavePdfImpl extends BaseSavePdf {
         await file1.writeAsBytes(pdfBytes, flush: true);
       }
 
-      final File file2 = File('$outputFile.pdf');
-      await file2.writeAsBytes(pdfBytes, flush: true);
       ScaffoldMessenger.of(context).removeCurrentSnackBar();
       ScaffoldMessenger.of(context).showSnackBar( SnackBar(
         behavior: SnackBarBehavior.floating,
@@ -71,10 +72,7 @@ class SavePdfImpl extends BaseSavePdf {
       final file = await File(path).create();
       await file.writeAsBytes(pdfBytes);
 
-      await Share.shareFiles(
-        [path],
-        //  mimeTypes: ["image/png"],
-      );
+      await SharePlus.instance.share(ShareParams(files: [XFile(path)]));
       ScaffoldMessenger.of(context).removeCurrentSnackBar();
       ScaffoldMessenger.of(context).showSnackBar( SnackBar(
           behavior: SnackBarBehavior.floating,

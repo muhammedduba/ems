@@ -9,7 +9,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:provider/provider.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 import 'package:ems/core/shared_widgets/side_menu.dart';
 import 'package:ems/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -37,7 +36,7 @@ class _CurrentReportPageState extends State<CurrentReportPage> {
           StringsManager.current_report.tr(),
           style: Theme.of(context)
               .textTheme
-              .headline1!
+              .displayLarge!
               .apply(color: AppColors.white),
         ),
         centerTitle: true,
@@ -61,7 +60,6 @@ class _CurrentReportViewState extends State<CurrentReportView> {
   //String username = 'Admin';
   //dynamic currentTime = DateFormat.jm().format(DateTime.now());
   DateTime now = DateTime.now();
-  late WebViewController _controller;
   List<int> pdfBytes = [];
   bool isBuild = false;
 
@@ -219,13 +217,6 @@ class _CurrentReportViewState extends State<CurrentReportView> {
           )
         : const LoadingScreen();
     //);
-  }
-
-  _loadHtmlFromAssets() async {
-    String fileText = await rootBundle.loadString('assets/report.html');
-    _controller.loadUrl(Uri.dataFromString(fileText,
-            mimeType: 'text/html', encoding: Encoding.getByName('utf-8'))
-        .toString());
   }
 
   Future<void> getPdfBytes() async {

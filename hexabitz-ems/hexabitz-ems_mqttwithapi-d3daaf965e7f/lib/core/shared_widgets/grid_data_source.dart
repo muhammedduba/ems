@@ -3,6 +3,8 @@ import 'package:ems/core/shared_widgets/edit_row_dialog.dart';
 import 'package:ems/core/shared_widgets/grid_options_row.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
 import 'package:flutter/material.dart';
+import 'package:ems/core/design/ems_panel.dart';
+import 'package:ems/core/design/ems_tokens.dart';
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 
 import '../../features/adminstration/models/permissions_model.dart';
@@ -42,10 +44,10 @@ class GridDataSource extends DataGridSource {
   DataGridRowAdapter buildRow(DataGridRow row) {
     return DataGridRowAdapter(
         cells: row.getCells().map<Widget>((e) {
+      final isState = e.columnName == StringsManager.is_initialized.tr();
       return Container(
-        color: Colors.blue[50],
         alignment: Alignment.center,
-        //padding: const EdgeInsets.all(8.0),
+        padding: const EdgeInsets.symmetric(horizontal: 8),
         child: e.columnName == 'buttonColumn'
             ? GridOptionsRow(
                 pageName: pageName,
@@ -55,31 +57,22 @@ class GridDataSource extends DataGridSource {
                 editRow: editRow,
                 content: content,
                 resetRow: resetRow)
-            //SizedBox(
-            //     child: ElevatedButton(
-            //         onPressed: () {
-            //           int index = dynamicGridData
-            //               .indexWhere((element) => element.id == e.value);
-            //           print(index);
-            //           showEditRowOverlay(
-            //               ctx, pageName, index, editRow, resetRow, deleteRow);
-            //         },
-            //         style: ButtonStyle(
-            //             backgroundColor: MaterialStateColor.resolveWith(
-            //                 (states) => Colors.green.shade600)),
-            //         child: Icon(
-            //           Icons.more_horiz,
-            //         )),
-            //   )
-            : Text(
-                e.value.toString(),
-                style: e.columnName == StringsManager.is_initialized.tr()
-                    ? TextStyle(
-                        color: (e.value == true)
-                            ? Colors.green.shade600
-                            : Colors.redAccent)
-                    : const TextStyle(),
-              ),
+            : isState
+                ? EmsPill(
+                    label: e.value.toString(),
+                    color: (e.value == true)
+                        ? EmsColors.success
+                        : EmsColors.danger)
+                : Text(
+                    e.value.toString(),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(ctx)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(color: EmsColors.ink),
+                  ),
       );
     }).toList());
   }

@@ -33,7 +33,7 @@ class ConsumptionPage extends StatelessWidget {
           StringsManager.consumption.tr(),
           style: Theme.of(context)
               .textTheme
-              .headline1!
+              .displayLarge!
               .apply(color: AppColors.white),
         ),
         centerTitle: true,
@@ -548,7 +548,7 @@ class _ConsumptionViewState extends State<ConsumptionView> {
                           MaterialStateProperty.all<Color>(Colors.grey)),
                   child: Text(
                     StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyText1!.copyWith(
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                         color: Colors.white,
                         // fontWeight: FontWeight.bold,
                         fontSize: 18),
@@ -585,7 +585,7 @@ class _ConsumptionViewState extends State<ConsumptionView> {
                   },
                   child: Text(
                     StringsManager.view_data.tr(),
-                    style: Theme.of(context).textTheme.bodyText1!.copyWith(
+                    style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                         color: Colors.white,
                         // fontWeight: FontWeight.bold,
                         fontSize: 18),
@@ -610,7 +610,7 @@ class _ConsumptionViewState extends State<ConsumptionView> {
                     MaterialStateProperty.all<Color>(Colors.redAccent)),
             child: Text(
               StringsManager.reset.tr(),
-              style: Theme.of(context).textTheme.bodyText1!.copyWith(
+              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                   color: Colors.white,
                   // fontWeight: FontWeight.bold,
                   fontSize: 18),

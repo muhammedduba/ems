@@ -40,7 +40,7 @@ class _CurrentPDFScreenState extends State<CurrentPDFScreen> {
           StringsManager.current_pdf.tr(),
           style: Theme.of(context)
               .textTheme
-              .headline1!
+              .displayLarge!
               .apply(color: AppColors.white),
         ),
         centerTitle: true,

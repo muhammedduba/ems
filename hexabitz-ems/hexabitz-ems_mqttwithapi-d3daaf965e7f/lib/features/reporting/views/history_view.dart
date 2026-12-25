@@ -1,7 +1,8 @@
+import 'package:ems/core/design/ems_panel.dart';
+import 'package:ems/core/design/ems_dialog.dart';
 import 'dart:typed_data';
 
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/providers/reprting_provider.dart';
 import 'package:ems/core/shared_widgets/credit_footer.dart';
@@ -15,7 +16,6 @@ import 'package:ems/features/reporting/models/report_model.dart';
 import 'package:ems/features/reporting/views/pdf/pdf_api.dart';
 import 'package:ems/features/reporting/views/reporting_settings_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_platform_alert/flutter_platform_alert.dart';
 
 import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
@@ -65,7 +65,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
           StringsManager.history.tr(),
           style: Theme.of(context)
               .textTheme
-              .headline1!
+              .displayLarge!
               .apply(color: AppColors.white),
         ),
         centerTitle: true,
@@ -187,13 +187,8 @@ class _HistoryViewState extends State<HistoryView> {
     pageIndex = index;
   }
 
-  SfDataGridTheme _buildDataGrid(SfDataGrid grid) {
-    return SfDataGridTheme(
-        data: SfDataGridThemeData(
-            brightness: Brightness.light,
-            headerHoverColor: Colors.white.withOpacity(0.3),
-            headerColor: Colors.blue[300]),
-        child: grid);
+  Widget _buildDataGrid(SfDataGrid grid) {
+    return EmsGridTheme(child: grid);
   }
 
   @override
@@ -335,25 +330,11 @@ class _HistoryViewState extends State<HistoryView> {
                                     int rowIndex) {
                                     return GestureDetector(
                                       onTap: () async {
-                                        if (!CurrentPlatform.isWeb()) {
-                                          await FlutterPlatformAlert
-                                              .playAlertSound();
-
-                                          await FlutterPlatformAlert.showCustomAlert(
-                                                  windowTitle: StringsManager.warning.tr(),
-                                                  text:
-                                                  StringsManager.are_you_sure_you_want_to_delete_this_report.tr(),
-                                                  positiveButtonTitle: StringsManager.delete.tr(),
-                                                  negativeButtonTitle: StringsManager.cancel.tr(),
-                                                  options:
-                                                      FlutterPlatformAlertOption(
-                                                          additionalWindowTitleOnWindows:
-                                                          StringsManager.delete_report.tr(),
-                                                          showAsLinksOnWindows:
-                                                              false))
-                                              .then((value) {
-                                            if (value ==
-                                                CustomButton.positiveButton) {
+                                        if (await EmsDialog.confirm(context,
+          title: StringsManager.delete_report.tr(),
+          message: StringsManager.are_you_sure_you_want_to_delete_this_report.tr(),
+          confirmLabel: StringsManager.delete.tr(),
+          cancelLabel: StringsManager.cancel.tr())) {
                                               BlocProvider.of<ReportBloc>(
                                                       context)
                                                   .add(
@@ -366,37 +347,6 @@ class _HistoryViewState extends State<HistoryView> {
                                                         .id),
                                               );
                                             }
-                                          });
-                                        } else {
-                                          AwesomeDialog(
-                                            width: 400,
-                                            context: context,
-                                            animType: AnimType.scale,
-                                            dialogType: DialogType.warning,
-                                            title: StringsManager.delete_report.tr(),
-                                            desc:
-                                            StringsManager.are_you_sure_you_want_to_delete_this_report.tr(),
-                                            titleTextStyle: TextStyle(
-                                                fontSize: 20,
-                                                fontWeight: FontWeight.bold),
-                                            descTextStyle:
-                                                TextStyle(fontSize: 18),
-                                            btnOkOnPress: () {
-                                              BlocProvider.of<ReportBloc>(
-                                                      context)
-                                                  .add(
-                                                DeleteReportData(
-                                                    reportId: widget
-                                                        .reportsHistory
-                                                        .result![rowIndex +
-                                                            (pageIndex *
-                                                                pageCount)]
-                                                        .id),
-                                              );
-                                            },
-                                            btnCancelOnPress: () {},
-                                          )..show();
-                                        }
                                       },
                                       child: Container(
                                         color: Colors.redAccent,

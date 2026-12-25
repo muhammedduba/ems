@@ -66,7 +66,7 @@ class _SimpleButtonState extends State<SimpleButton> {
                   widget.title,
                   style: Theme.of(context)
                       .textTheme
-                      .button!
+                      .labelLarge!
                       .apply(color: widget.textColor),
                 ),
           ),

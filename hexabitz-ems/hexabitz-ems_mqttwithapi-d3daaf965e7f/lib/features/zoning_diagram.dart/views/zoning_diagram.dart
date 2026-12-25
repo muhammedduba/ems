@@ -39,7 +39,7 @@ class ZoningDiagramScreen extends StatelessWidget {
           StringsManager.zoning_diagram.tr(),
           style: Theme.of(context)
               .textTheme
-              .headline1!
+              .displayLarge!
               .apply(color: AppColors.white),
         ),
         centerTitle: true,

@@ -28,8 +28,8 @@ class ApiService {
 
     var options = BaseOptions(
         baseUrl: externalService ? "" : ApiUrls.BASE_URL,
-        connectTimeout: 40000,
-        receiveTimeout: 40000,
+        connectTimeout: const Duration(seconds: 40),
+        receiveTimeout: const Duration(seconds: 40),
         contentType: Headers.jsonContentType);
 
     var dio = Dio(options);
@@ -86,7 +86,7 @@ class ApiService {
             break;
           }
       }
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       print(
           "------------------------ API Exception --------------------------------------");
 

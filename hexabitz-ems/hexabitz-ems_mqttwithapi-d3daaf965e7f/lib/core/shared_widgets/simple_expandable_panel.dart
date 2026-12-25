@@ -96,7 +96,7 @@ class _SimpleExpandablePanelState extends State<SimpleExpandablePanel>
                         Text(widget.title,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline1!
+                                .displayLarge!
                                 .copyWith(fontSize: 16, color: Colors.white)),
                         RotationTransition(
                           turns: tween,

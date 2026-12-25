@@ -29,7 +29,7 @@ class NotificationsScreen extends StatelessWidget {
           StringsManager.notifications.tr(),
           style: Theme.of(context)
               .textTheme
-              .headline1!
+              .displayLarge!
               .apply(color: AppColors.white),
         ),
         centerTitle: true,

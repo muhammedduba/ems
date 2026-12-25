@@ -54,7 +54,7 @@ class _DashboardPageState extends State<DashboardPage> {
             StringsManager.dashboard.tr(),
             style: Theme.of(context)
                 .textTheme
-                .headline1!
+                .displayLarge!
                 .apply(color: AppColors.white),
           ),
           centerTitle: true,

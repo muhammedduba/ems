@@ -14,7 +14,7 @@ class LinkButton extends StatelessWidget {
       child: GestureDetector(
         onTap: onPressed,
           child: Text(title??'',
-            style: textStyle??Theme.of(context).textTheme.button!.apply(
+            style: textStyle??Theme.of(context).textTheme.labelLarge!.apply(
               color: textColor,
               decoration: TextDecoration.underline
             ),

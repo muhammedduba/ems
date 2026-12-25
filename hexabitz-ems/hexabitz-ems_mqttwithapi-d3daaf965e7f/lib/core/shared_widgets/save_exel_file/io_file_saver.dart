@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:ems/core/shared_widgets/save_exel_file/adstract_save.dart';
 import 'package:file_picker/file_picker.dart';
@@ -14,25 +15,17 @@ class SaveImpl extends BaseSave {
       var path = '$tempPath/file.xlsx';
       final file = await File(path).create();
       await file.writeAsBytes(content);
-      await Share.shareFiles(
-        [path],
-        //  mimeTypes: ["image/png"],
-      );
+      await SharePlus.instance.share(ShareParams(files: [XFile(path)]));
     } else {
       //NOT running on the web! You can check for additional platforms here.
       print('not web');
-      String? selectedDirectory = await FilePicker.platform.saveFile(
-          fileName:
-              '$pageName ${DateTime.now().toString().replaceAll(RegExp(r'[<>:\/\\|?*"]'), '-')}',
-          allowedExtensions: ['.xlsx'],
-          type: FileType.custom);
-
-      if (selectedDirectory == null) {
-        // User canceled the picker
-        return;
-      }
-      var path = selectedDirectory;
-      await File(path! + '.xlsx').writeAsBytes(content);
+      await FilePicker.saveFile(
+        fileName:
+            '$pageName ${DateTime.now().toString().replaceAll(RegExp(r'[<>:\/\\|?*"]'), '-')}.xlsx',
+        bytes: Uint8List.fromList(List<int>.from(content)),
+        mimeType:
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      );
     }
   }
 }

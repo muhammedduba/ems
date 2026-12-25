@@ -26,7 +26,7 @@ class _ReportingSettingsPageState extends State<ReportingSettingsPage> {
           StringsManager.report_settings.tr(),
           style: Theme.of(context)
               .textTheme
-              .headline1!
+              .displayLarge!
               .apply(color: AppColors.white),
         ),
         centerTitle: true,

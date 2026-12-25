@@ -18,16 +18,9 @@ class ImportFromJson extends StatefulWidget {
 }
 
 class _ImportFromJsonState extends State<ImportFromJson> {
-  Future<PlatformFile> getPath() async {
-    FilePickerResult? selectedDirectory = await FilePicker.platform.pickFiles(
-        allowMultiple: false,
-        allowedExtensions: ['json'],
-        type: FileType.custom);
-
-    if (selectedDirectory == null) {
-      // User canceled the picker
-    }
-    return selectedDirectory!.files[0];
+  Future<PlatformFile?> getPath() {
+    return FilePicker.pickFile(
+        allowedExtensions: ['json'], type: FileType.custom);
   }
 
   void setParametersFromJson(Map<String, dynamic> jsonData) {
@@ -41,9 +34,9 @@ class _ImportFromJsonState extends State<ImportFromJson> {
     return ElevatedButton(
       onPressed: () async {
         var file = await getPath();
-        // Uri path = Uri.file(file.path!, windows: true);
+        if (file == null) return;
         final XFile response = CurrentPlatform.isWeb()
-            ? await XFile.fromData(file.bytes!)
+            ? XFile.fromData(await file.readAsBytes())
             : XFile(file.path!);
         final Map<String, dynamic> data =
             await jsonDecode(await response.readAsString());

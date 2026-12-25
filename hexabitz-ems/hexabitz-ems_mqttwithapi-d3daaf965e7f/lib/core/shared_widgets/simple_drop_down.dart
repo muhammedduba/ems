@@ -105,7 +105,7 @@ class _SimpleDropDownState extends State<SimpleDropDown> {
                     widget.label!,
                     style: Theme.of(context)
                         .textTheme
-                        .bodyText1!
+                        .bodyLarge!
                         .copyWith(fontWeight: FontWeight.bold, fontSize: 16),
                     textAlign: TextAlign.left,
                   ),
@@ -137,7 +137,7 @@ class _SimpleDropDownState extends State<SimpleDropDown> {
                             child: Text(widget.defaultText,
                                 style: Theme.of(context)
                                     .textTheme
-                                    .bodyText1!
+                                    .bodyLarge!
                                     .apply(color: AppColors.greyBlueBackground)
                                     .copyWith(fontSize: 16)),
                           ),
@@ -167,6 +167,6 @@ class _SimpleDropDownState extends State<SimpleDropDown> {
                     iconSize: 15,
                     style: Theme.of(context)
                         .textTheme
-                        .bodyText1!
+                        .bodyLarge!
                         .apply(color: AppColors.greyBlueBackground)
                         .copyWith(fontSize: 16),*/

@@ -1232,7 +1232,7 @@ class _PdfViewerState extends State<PdfViewer> {
               ]);
             }
             return SfPdfViewerTheme(
-              data: SfPdfViewerThemeData(brightness: Brightness.light),
+              data: const SfPdfViewerThemeData(),
               child: WillPopScope(
                 onWillPop: () async {
                   setState(() {
@@ -1351,7 +1351,7 @@ class ToolbarState extends State<Toolbar> {
   void didChangeDependencies() {
     _isWeb = isDesktop && !Responsive.isMobile(context);
     _pdfViewerThemeData = SfPdfViewerTheme.of(context);
-    _isLight = _pdfViewerThemeData!.brightness == Brightness.light;
+    _isLight = Theme.of(context).brightness == Brightness.light;
     _color = _isLight
         ? Colors.black.withOpacity(0.54)
         : Colors.white.withOpacity(0.65);

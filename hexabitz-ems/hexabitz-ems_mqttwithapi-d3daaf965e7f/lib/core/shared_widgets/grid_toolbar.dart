@@ -1,8 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/save_exel_file/save_file.dart';
 import 'package:ems/core/strings_manager/strings_manager.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:ems/core/design/ems_motion.dart';
+import 'package:ems/core/design/ems_tokens.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -72,18 +73,6 @@ class _GridToolbarState extends State<GridToolbar> {
     super.initState();
   }
 
-  Future<String?> getPath() async {
-    String? selectedDirectory = await FilePicker.platform.saveFile(
-        fileName: 'new file',
-        allowedExtensions: ['.xlsx'],
-        type: FileType.custom);
-
-    if (selectedDirectory == null) {
-      // User canceled the picker
-    }
-    return selectedDirectory;
-  }
-
   // downloadFile(String url) {
   //   dhtml.AnchorElement anchorElement = dhtml.AnchorElement(href: url);
   //   anchorElement.download =
@@ -130,32 +119,27 @@ class _GridToolbarState extends State<GridToolbar> {
   }
 
   Widget _getControlButton() {
-    return Row(
+    final mobile = Responsive.isMobile(context);
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         if ((widget.pageName != 'Meter Type' &&
                 widget.pageName != 'Parameter') &&
             _isAddable)
-          Padding(
-            padding: const EdgeInsets.only(right: 7),
-            child: TableButton(
-              child: const Icon(Icons.add_outlined, color: Colors.green),
-              label: Responsive.isMobile(context)
-                  ? ""
-                  : '${StringsManager.new_.tr()} ',
-              onPressedFunction: () {
-                widget.newRowFunction();
-              },
+          FilledButton.icon(
+            onPressed: () => widget.newRowFunction(),
+            icon: const Icon(Icons.add_rounded, size: 20),
+            label: Text(mobile ? '' : StringsManager.new_.tr()),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(40, 40),
+              padding: EdgeInsets.symmetric(horizontal: mobile ? 10 : 16),
             ),
           ),
-        Padding(
-          padding: const EdgeInsets.only(right: 7),
-          child: TableButton(
-            onPressedFunction: widget.refreshPageFunction,
-            child: const Icon(
-              Icons.refresh_rounded,
-              color: Colors.blue,
-            ),
-          ),
+        _SpinOnTap(
+          onTap: () => widget.refreshPageFunction(),
+          child: const Icon(Icons.refresh_rounded, color: EmsColors.brandDeep),
         ),
         TableButton(
           onPressedFunction: () {
@@ -165,67 +149,42 @@ class _GridToolbarState extends State<GridToolbar> {
                 widget.refreshGridColumns,
                 widget.pageName + '_visibility_List');
           },
-          child: const Icon(
+          child: const FaIcon(
             FontAwesomeIcons.tableColumns,
-            color: Colors.black54,
+            color: EmsColors.inkSoft,
+            size: 16,
           ),
         ),
-        SizedBox(
-          height: 30.h,
-          child: const VerticalDivider(
-            color: Colors.black26,
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(right: 7),
-          child: TableButton(
-            onPressedFunction: () async {
-              late List<int> xlsxBytes;
-              String? path;
+        Container(width: 1, height: 24, color: EmsColors.line),
+        TableButton(
+          onPressedFunction: () async {
+            if (isLoading) return;
+            late List<int> xlsxBytes;
+            setState(() {
+              isLoading = true;
+            });
+            await widget.getEXL().then((List<int> value) {
               setState(() {
-                isLoading = true;
+                isLoading = false;
               });
-              await widget.getEXL().then((List<int> value) {
-                setState(() {
-                  isLoading = false;
-                });
-                xlsxBytes = value;
-              });
-              save.save(xlsxBytes, widget.pageName);
-              // if (kIsWeb) {
-              //   //running on the web!
-              //   print('on web');
-              //   //path = await _localPath;
-              //   //await File(path + '.xlsx').writeAsBytes(xlsxBytes);
-              //   final content = base64Encode(xlsxBytes);
-              //   final anchor = dhtml.AnchorElement(
-              //       href:
-              //           "data:application/octet-stream;charset=utf-16le;base64,$content")
-              //     ..setAttribute("download", "file.xlsx")
-              //     ..click();
-              //   //downloadFile(path);
-              // } else if (Platform.isIOS || Platform.isAndroid) {
-              //   Directory tempDir = await getTemporaryDirectory();
-              //   String tempPath = tempDir.path;
-              //   path = '$tempPath/file.xlsx';
-              //   final file = await File(path).create();
-              //   await file.writeAsBytes(xlsxBytes);
-              //   await Share.shareFiles(
-              //     [path],
-              //     //  mimeTypes: ["image/png"],
-              //   );
-              // } else {
-              //   //NOT running on the web! You can check for additional platforms here.
-              //   print('not web');
-              //   path = await getPath();
-              //   await File(path! + '.xlsx').writeAsBytes(xlsxBytes);
-              // }
-            },
-            child: const Icon(
-              FontAwesomeIcons.solidFileExcel,
-              color: Colors.green,
-              size: 25,
-            ),
+              xlsxBytes = value;
+            });
+            save.save(xlsxBytes, widget.pageName);
+          },
+          child: AnimatedSwitcher(
+            duration: EmsMotion.fast,
+            child: isLoading
+                ? const SizedBox.square(
+                    key: ValueKey('l'),
+                    dimension: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const FaIcon(
+                    FontAwesomeIcons.solidFileExcel,
+                    key: ValueKey('x'),
+                    color: EmsColors.success,
+                    size: 17,
+                  ),
           ),
         ),
       ],
@@ -234,39 +193,58 @@ class _GridToolbarState extends State<GridToolbar> {
 
   @override
   Widget build(BuildContext context) {
-    getScreenSize(context);
+    final search = CustomSearchBar(
+      searchData: widget.searchData,
+      searchResult: widget.searchResult,
+      refresh: widget.refreshGrid,
+      fromGrid: widget.fromGrid,
+    );
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 5.0.w, vertical: 5.0.h),
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 6, 16, 6),
       child: Responsive.isMobile(context)
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(right: 7),
-                  child: CustomSearchBar(
-                    searchData: widget.searchData,
-                    searchResult: widget.searchResult,
-                    refresh: widget.refreshGrid,
-                    fromGrid: widget.fromGrid,
-                  ),
-                ),
-                _getControlButton()
+                search,
+                const SizedBox(height: 10),
+                _getControlButton(),
               ],
             )
           : Row(
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(right: 7),
-                  child: CustomSearchBar(
-                    searchData: widget.searchData,
-                    searchResult: widget.searchResult,
-                    refresh: widget.refreshGrid,
-                    fromGrid: widget.fromGrid,
-                  ),
-                ),
-                _getControlButton()
+                search,
+                const Spacer(),
+                _getControlButton(),
               ],
             ),
+    );
+  }
+}
+
+/// Icon button whose icon turns once, softly, each time it is pressed.
+class _SpinOnTap extends StatefulWidget {
+  const _SpinOnTap({required this.onTap, required this.child});
+  final VoidCallback onTap;
+  final Widget child;
+  @override
+  State<_SpinOnTap> createState() => _SpinOnTapState();
+}
+
+class _SpinOnTapState extends State<_SpinOnTap> {
+  double _turns = 0;
+  @override
+  Widget build(BuildContext context) {
+    return TableButton(
+      onPressedFunction: () {
+        setState(() => _turns += 1);
+        widget.onTap();
+      },
+      child: AnimatedRotation(
+        turns: _turns,
+        duration: const Duration(milliseconds: 700),
+        curve: EmsMotion.settle,
+        child: widget.child,
+      ),
     );
   }
 }

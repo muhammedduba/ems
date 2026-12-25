@@ -1,3 +1,4 @@
+import 'package:ems/core/design/ems_panel.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/services/storage_service.dart';
 import 'package:ems/core/shared_widgets/credit_footer.dart';
@@ -42,7 +43,7 @@ class _ReadingsScreenState extends State<ReadingsScreen> {
           StringsManager.readings.tr(),
           style: Theme.of(context)
               .textTheme
-              .headline1!
+              .displayLarge!
               .apply(color: AppColors.white),
         ),
         centerTitle: true,
@@ -160,13 +161,8 @@ class _ReadingsViewState extends State<ReadingsView> {
     return bytes;
   }
 
-  SfDataGridTheme _buildDataGrid(SfDataGrid grid) {
-    return SfDataGridTheme(
-        data: SfDataGridThemeData(
-            brightness: Brightness.light,
-            headerHoverColor: Colors.white.withOpacity(0.3),
-            headerColor: Colors.blue[300]),
-        child: grid);
+  Widget _buildDataGrid(SfDataGrid grid) {
+    return EmsGridTheme(child: grid);
   }
 
   Future<void> getVisibilityData() async {

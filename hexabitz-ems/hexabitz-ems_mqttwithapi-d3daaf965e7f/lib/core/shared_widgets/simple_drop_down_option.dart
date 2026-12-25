@@ -65,7 +65,7 @@ class _SimpleDropDownOptionState extends State<SimpleDropDownOption> {
                         : Alignment.centerLeft,
                     child: Text(
                       e,
-                      style: Theme.of(context).textTheme.bodyText2,
+                      style: Theme.of(context).textTheme.bodyMedium,
                     )),
                 value: e,
               );
@@ -83,7 +83,7 @@ class _SimpleDropDownOptionState extends State<SimpleDropDownOption> {
                         minFontSize: 4,
                         style: Theme.of(context)
                             .textTheme
-                            .bodyText1!
+                            .bodyLarge!
                             .apply(color: AppColors.accentColor),
                       ),
                     );
@@ -102,7 +102,7 @@ class _SimpleDropDownOptionState extends State<SimpleDropDownOption> {
                     child: Text(widget.defaultText,
                         style: Theme.of(context)
                             .textTheme
-                            .bodyText1!
+                            .bodyLarge!
                             .apply(color: AppColors.greyBlueBackground)),
                   ),
             underline: Padding(

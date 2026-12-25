@@ -35,7 +35,7 @@ class LoaderWidget extends StatelessWidget {
                         StringsManager.loading_please_wait.tr(),
                         style: Theme.of(context)
                             .textTheme
-                            .headline5!
+                            .headlineSmall!
                             .apply(color: color ?? AppColors.primaryColor),
                       ))),
             ],
@@ -57,7 +57,7 @@ class LoaderWidget extends StatelessWidget {
               StringsManager.loading_please_wait.tr(),
               style: Theme.of(context)
                   .textTheme
-                  .headline5!
+                  .headlineSmall!
                   .apply(color: color ?? AppColors.primaryColor),
             ),
           )

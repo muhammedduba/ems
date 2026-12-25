@@ -1,5 +1,6 @@
+import 'package:ems/core/design/ems_panel.dart';
+import 'package:ems/core/design/ems_dialog.dart';
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/services/storage_service.dart';
 import 'package:ems/core/settings/app_settings.dart';
@@ -22,7 +23,6 @@ import 'package:ems/features/parameter/blocs/parameter_group_bloc/parameter_grou
 import 'package:ems/features/parameter/models/parameter_group_model.dart';
 import 'package:ems/features/parameter/views/parameter_group_view/widgets/parameter_group_row/edit_parameter_group_overlay.dart';
 import 'package:ems/features/parameter/views/parameter_group_view/widgets/parameter_group_row/parameter_group_row_overlay.dart';
-import 'package:flutter_platform_alert/flutter_platform_alert.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -46,7 +46,7 @@ class ParameterGroupPage extends StatelessWidget {
           StringsManager.parameter_group.tr(),
           style: Theme.of(context)
               .textTheme
-              .headline1!
+              .displayLarge!
               .apply(color: AppColors.white),
         ),
         centerTitle: true,
@@ -124,46 +124,17 @@ class _ParameterGroupScreenState extends State<ParameterGroupScreen> {
   }
 
   void deleteRow(int rowIndex) async {
-    if (!CurrentPlatform.isWeb()) {
-      await FlutterPlatformAlert.playAlertSound();
-
-      await FlutterPlatformAlert.showCustomAlert(
-              windowTitle: StringsManager.warning.tr(),
-              text: StringsManager.are_you_sure_you_want_to_delete_this_parameter_group.tr(),
-              positiveButtonTitle: StringsManager.delete.tr(),
-              negativeButtonTitle: StringsManager.cancel.tr(),
-              options: FlutterPlatformAlertOption(
-                  additionalWindowTitleOnWindows: StringsManager.delete_parameter_group.tr(),
-                  showAsLinksOnWindows: false))
-          .then((value) {
-        if (value == CustomButton.positiveButton) {
+    if (await EmsDialog.confirm(context,
+          title: StringsManager.delete_parameter_group.tr(),
+          message: StringsManager.are_you_sure_you_want_to_delete_this_parameter_group.tr(),
+          confirmLabel: StringsManager.delete.tr(),
+          cancelLabel: StringsManager.cancel.tr())) {
           BlocProvider.of<ParameterGroupBloc>(context).add(DeleteParameterGroup(
               parameterGroupModelId: widget
                   .parameterGroupsModel.result!.reversed
                   .toList()[rowIndex]
                   .id));
         }
-      });
-    } else {
-      AwesomeDialog(
-        width: 400,
-        context: context,
-        animType: AnimType.scale,
-        dialogType: DialogType.warning,
-        title: StringsManager.delete_parameter_group.tr(),
-        desc: StringsManager.are_you_sure_you_want_to_delete_this_parameter_group.tr(),
-        titleTextStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-        descTextStyle: TextStyle(fontSize: 18),
-        btnOkOnPress: () {
-          BlocProvider.of<ParameterGroupBloc>(context).add(DeleteParameterGroup(
-              parameterGroupModelId: widget
-                  .parameterGroupsModel.result!.reversed
-                  .toList()[rowIndex]
-                  .id));
-        },
-        btnCancelOnPress: () {},
-      )..show();
-    }
   }
 
   void getPageCount(int count) {
@@ -247,13 +218,8 @@ class _ParameterGroupScreenState extends State<ParameterGroupScreen> {
     return bytes;
   }
 
-  SfDataGridTheme _buildDataGrid(SfDataGrid grid) {
-    return SfDataGridTheme(
-        data: SfDataGridThemeData(
-            brightness: Brightness.light,
-            headerHoverColor: Colors.white.withOpacity(0.3),
-            headerColor: Colors.blue[300]),
-        child: grid);
+  Widget _buildDataGrid(SfDataGrid grid) {
+    return EmsGridTheme(child: grid);
   }
 
   @override

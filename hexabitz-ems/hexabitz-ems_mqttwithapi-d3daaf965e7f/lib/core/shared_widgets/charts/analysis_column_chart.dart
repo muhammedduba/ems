@@ -188,10 +188,10 @@ class _AnalysisColumnSpacingState extends State<AnalysisColumnSpacing> {
   }
 
   Future<List<int>> _readImageData() async {
-    final ui.Image data =
+    final ui.Image? data =
         await _cartesianChartKey.currentState!.toImage(pixelRatio: 1);
     final ByteData? bytes =
-        await data.toByteData(format: ui.ImageByteFormat.png);
+        await data!.toByteData(format: ui.ImageByteFormat.png);
     //_pngToJpg(bytes!.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes));
     return bytes!.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes);
 /*    return _pngToJpg(
@@ -213,7 +213,7 @@ class _AnalysisColumnSpacingState extends State<AnalysisColumnSpacing> {
         },
         child: Text(
           StringsManager.add_to_report.tr(),
-          style: Theme.of(context).textTheme.bodyText1!.copyWith(
+          style: Theme.of(context).textTheme.bodyLarge!.copyWith(
               color: Colors.white,
               // fontWeight: FontWeight.bold,
               fontSize: 14),
@@ -245,7 +245,7 @@ class _AnalysisColumnSpacingState extends State<AnalysisColumnSpacing> {
           },
           child: Text(
             StringsManager.view_report.tr(),
-            style: Theme.of(context).textTheme.bodyText1!.copyWith(
+            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                 color: Colors.white,
                 // fontWeight: FontWeight.bold,
                 fontSize: 14),
@@ -269,7 +269,7 @@ class _AnalysisColumnSpacingState extends State<AnalysisColumnSpacing> {
         },
         child: Text(
           StringsManager.save_report.tr(),
-          style: Theme.of(context).textTheme.bodyText1!.copyWith(
+          style: Theme.of(context).textTheme.bodyLarge!.copyWith(
               color: Colors.white,
               // fontWeight: FontWeight.bold,
               fontSize: 14),

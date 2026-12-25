@@ -109,7 +109,7 @@ class _SignInPageState extends State<SignInPage> {
                                   textAlign: TextAlign.center,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .bodyText1!
+                                      .bodyLarge!
                                       .apply(
                                           color: AppColors.darkYellow,
                                           fontSizeDelta: -2)

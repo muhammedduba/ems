@@ -1,7 +1,7 @@
+import 'package:ems/core/design/ems_dialog.dart';
 import 'dart:async';
 
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ems/core/shared_widgets/row_bottom_widget.dart';
 import 'package:ems/core/shared_widgets/row_dropdown.dart';
@@ -23,7 +23,6 @@ import 'package:ems/features/zoning/models/db_model/db_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_platform_alert/flutter_platform_alert.dart';
 
 import '../../../../../../core/strings_manager/strings_manager.dart';
 
@@ -189,43 +188,13 @@ class _MeterRowState extends State<MeterRow> {
   }
 
   void addMeterWithParent() async {
-    if (!CurrentPlatform.isWeb()) {
-      await FlutterPlatformAlert.playAlertSound();
-
-      await FlutterPlatformAlert.showCustomAlert(
-        windowTitle: StringsManager.warning.tr(),
-        text:
-            '${StringsManager.the_parent_meter_with_two_dots.tr()} $parentMeterName ${StringsManager.will_be_out_of_service_and_will_be_replaced_by_this_meter.tr()}',
-        positiveButtonTitle: StringsManager.add_with_parent.tr(),
-        negativeButtonTitle: StringsManager.cancel.tr(),
-        options: FlutterPlatformAlertOption(
-            additionalWindowTitleOnWindows:
-                StringsManager.add_meter_with_parent.tr(),
-            showAsLinksOnWindows: false),
-      ).then(
-        (value) {
-          if (value == CustomButton.positiveButton) {
+    if (await EmsDialog.confirm(context,
+          title: StringsManager.add_meter_with_parent.tr(),
+          message: '${StringsManager.the_parent_meter_with_two_dots.tr()} $parentMeterName ${StringsManager.will_be_out_of_service_and_will_be_replaced_by_this_meter.tr()}',
+          confirmLabel: StringsManager.add_with_parent.tr(),
+          cancelLabel: StringsManager.cancel.tr())) {
             addMeter();
           }
-        },
-      );
-    } else {
-      AwesomeDialog(
-        width: 400,
-        context: context,
-        animType: AnimType.scale,
-        dialogType: DialogType.warning,
-        title: StringsManager.warning.tr(),
-        desc:
-            '${StringsManager.the_parent_meter_with_two_dots.tr()} $parentMeterName ${StringsManager.will_be_out_of_service_and_will_be_replaced_by_this_meter.tr()}',
-        titleTextStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-        descTextStyle: TextStyle(fontSize: 18),
-        btnOkOnPress: () {
-          addMeter();
-        },
-        btnCancelOnPress: () {},
-      )..show();
-    }
   }
 
   void setMeterData() {

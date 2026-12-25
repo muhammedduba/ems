@@ -28,6 +28,7 @@ import 'package:ems/features/zoning/views/section_views/section.dart';
 import 'package:ems/features/zoning/views/smdb_views/smdb_screen.dart';
 import 'package:ems/features/zoning_diagram.dart/views/zoning_diagram.dart';
 import 'package:flutter/material.dart';
+import 'package:ems/core/design/ems_page_route.dart';
 import 'package:ems/core/routes/routes.dart';
 import 'package:ems/features/splash_screen/views/splash_screen_page.dart';
 import '../../features/reporting/views/current_download_report_page.dart';
@@ -44,160 +45,196 @@ class AppRouter {
     switch (settings.name) {
       case AppRoutes.SPLASH_SCREEN_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const SplashScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const SplashScreen());
         }
 
       case AppRoutes.ZONING_DIAGRAM_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const ZoningDiagramScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const ZoningDiagramScreen());
         }
 
       case AppRoutes.ZONING_CITY_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const CityScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const CityScreen());
         }
 
       case AppRoutes.ZONING_BUILDING_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const BuildingScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const BuildingScreen());
         }
 
       case AppRoutes.ZONING_APARTMENT_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const ApartmentScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const ApartmentScreen());
         }
       case AppRoutes.ZONING_COMMON_LOCATION_ROUTE:
         {
-          return MaterialPageRoute(
+          return EmsPageRoute(
+              settings: settings,
               builder: (_) => const CommonLocationScreen());
         }
       case AppRoutes.ZONING_FLOOR_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const FloorScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const FloorScreen());
         }
       case AppRoutes.ZONING_SECTION_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const SectionScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const SectionScreen());
         }
       case AppRoutes.ZONING_MDB_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const MDBScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const MDBScreen());
         }
       case AppRoutes.ZONING_SMDB_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const SMDBScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const SMDBScreen());
         }
       case AppRoutes.ZONING_DB_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const DBScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const DBScreen());
         }
       case AppRoutes.INTERFACE_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const InterfaceScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const InterfaceScreen());
         }
       case AppRoutes.METER_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const MeterScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const MeterScreen());
         }
       case AppRoutes.METER_TYPE_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const MeterTypeScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const MeterTypeScreen());
         }
       case AppRoutes.TAG_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const TagScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const TagScreen());
         }
       case AppRoutes.PARAMETER_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const ParameterPage());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const ParameterPage());
         }
       case AppRoutes.PARAMETER_GROUP_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const ParameterGroupPage());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const ParameterGroupPage());
         }
       case AppRoutes.PARAMETER_UNIT_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const ParameterUnitScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const ParameterUnitScreen());
         }
 
       case AppRoutes.SIGN_IN_PAGE:
         {
-          return MaterialPageRoute(builder: (_) => const SignInPage());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const SignInPage());
         }
 
       case AppRoutes.DASHBOARD_PAGE:
         {
-          return MaterialPageRoute(builder: (_) => const DashboardPage());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const DashboardPage());
         }
       case AppRoutes.PROFILE_PAGE:
         {
-          return MaterialPageRoute(builder: (_) => const ProfileScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const ProfileScreen());
         }
       case AppRoutes.USERS_PAGE:
         {
-          return MaterialPageRoute(builder: (_) => const UserScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const UserScreen());
         }
       case AppRoutes.PERMISSIONS_PAGE:
         {
-          return MaterialPageRoute(builder: (_) => const PermissionsScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const PermissionsScreen());
         }
 
       case AppRoutes.CONSUMPTIONS_PAGE:
         {
-          return MaterialPageRoute(builder: (_) => const ConsumptionPage());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const ConsumptionPage());
         }
       case AppRoutes.Reporting_SETTINGS_PAGE:
         {
-          return MaterialPageRoute(
+          return EmsPageRoute(
+              settings: settings,
               builder: (_) => const ReportingSettingsPage());
         }
       case AppRoutes.Current_Report_PAGE:
         {
-          return MaterialPageRoute(builder: (_) => const CurrentReportPage());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const CurrentReportPage());
         }
       case AppRoutes.Notifications_PAGE:
         {
-          return MaterialPageRoute(builder: (_) => const NotificationsScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const NotificationsScreen());
         }
 
       case AppRoutes.ANALYSIS_PAGE:
         {
-          return MaterialPageRoute(builder: (_) => const AnalysisPage());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const AnalysisPage());
         }
       case AppRoutes.THEME_PAGE:
         {
-          return MaterialPageRoute(builder: (_) => ThemePage());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => ThemePage());
         }
       case AppRoutes.SETTINGS_PAGE:
         {
-          return MaterialPageRoute(builder: (_) => const SettingScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const SettingScreen());
         }
       case AppRoutes.ABOUT_PAGE:
         {
-          return MaterialPageRoute(builder: (_) => const AboutPage());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const AboutPage());
         }
       case AppRoutes.Reporting_HISTORY_PAGE:
         {
-          return MaterialPageRoute(builder: (_) => const HistoryScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const HistoryScreen());
         }
       case AppRoutes.REAGINGS_ROUTE:
         {
-          return MaterialPageRoute(builder: (_) => const ReadingsScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const ReadingsScreen());
         }
       case AppRoutes.Current_PDF_PAGE:
         {
-          return MaterialPageRoute(builder: (_) => const CurrentPDFScreen());
+          return EmsPageRoute(
+              settings: settings,builder: (_) => const CurrentPDFScreen());
         }
 
       case AppRoutes.Current_DOWNLOAD_PDF_PAGE:
         {
-          return MaterialPageRoute(
+          return EmsPageRoute(
+              settings: settings,
               builder: (_) => CurrentDownloadReportPage(
                     documentBytes: arguments['documentBytes'],
                   ));
         }
       default:
-        return MaterialPageRoute(
+        return EmsPageRoute(
+              settings: settings,
             builder: (_) => Scaffold(
                   body: Center(
                       child: Text('No route defined for ${settings.name}.')),
